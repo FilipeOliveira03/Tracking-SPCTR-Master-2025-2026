@@ -10,18 +10,21 @@ from tapnet.tapnext.tapnext_torch import TAPNext
 from tapnet.tapnext.tapnext_torch_utils import restore_model_from_jax_checkpoint
 
 # Caminhos
-probe_frames_folder = '/media/public_data/datasets/internal/image/tracking/FixPoint/unannotated_data/frames/small_specimen/raw_video_frames/0'
+probe_frames_folder = '/media/public_data/datasets/internal/image/tracking/FixPoint/unannotated_data/frames/large_round_specimen/raw_video_frames/1'
 ckpt_path = '/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/bootstapnext_ckpt.npz'
-output_video_path = '/home/student/pythonproject_sem2/project_fixpoint/model/tap_next/tap_next_videos/output_tracking_alta_resolucao.mp4'
+output_video_path = '/home/student/pythonproject_sem2/project_fixpoint/data/video/tracking_output/tracking_grid_points.mp4'
 
 
 MODEL_RES = (256, 256)
 OUTPUT_RES = (1024, 1024)
 grid_size = 20
+INITIAL_FRAME = 5100
 
 
-def load_frames(folder_path, model_res, output_res):
+def load_frames(folder_path, model_res, output_res, start_frame = 0):
     frame_files = sorted([f for f in os.listdir(folder_path) if f.lower().endswith('.jpg')])
+
+    frame_files = frame_files[start_frame:start_frame+500]
 
     frames_np = []
     frames_orig = []
@@ -42,9 +45,15 @@ def load_frames(folder_path, model_res, output_res):
     return video_tensor, frames_orig
 
 
-def generate_query_points(y,x):
+def generate_query_points(resolution, grid_size):
+    h, w = resolution
+    y_coords = np.linspace(0, h - 1, grid_size)
+    x_coords = np.linspace(0, w - 1, grid_size)
 
-    points = [[0.0, float(y), float(x)]]
+    points = []
+    for y in y_coords:
+        for x in x_coords:
+            points.append([0.0, y, x])
 
     query_points = torch.tensor(points, dtype=torch.float32).unsqueeze(0)
     return query_points
@@ -63,9 +72,12 @@ def create_video(frames, tracks, occluded, output_path, fps=24, model_res=MODEL_
     scale_y = output_res[1] / model_res[1]
 
     print(f"Gerando vídeo em {output_res[0]}x{output_res[1]}...")
-    for t in tqdm.tqdm(range(len(frames))):
+    for i, t in enumerate(tqdm.tqdm(range(len(frames)))):
         frame = frames[t].copy()
         frame = cv2.cvtColor(frame, cv2.COLOR_RGB2BGR)
+
+        cv2.putText(frame, str(f'frame: {INITIAL_FRAME + i}'), (20, 50),
+                    cv2.FONT_HERSHEY_SIMPLEX, 1.2, (0, 255, 0), 2)
 
         for p in range(num_points):
             if not occluded[p, t]:
@@ -76,6 +88,9 @@ def create_video(frames, tracks, occluded, output_path, fps=24, model_res=MODEL_
                 color = tuple(int(c) for c in colors[p])
                 raio = max(3, int(3 * scale_x))
                 cv2.circle(frame, (x, y), raio, color, -1)
+
+
+
 
         out.write(frame)
 
@@ -124,7 +139,7 @@ if __name__ == "__main__":
     model.eval()
 
     print("Carregando Frames...")
-    video_tensor, orig_frames = load_frames(probe_frames_folder, MODEL_RES, OUTPUT_RES)
+    video_tensor, orig_frames = load_frames(probe_frames_folder, MODEL_RES, OUTPUT_RES, INITIAL_FRAME)
     video_tensor = video_tensor.cuda()
 
     print("Gerando Pontos...")
