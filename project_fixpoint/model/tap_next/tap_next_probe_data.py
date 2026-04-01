@@ -16,15 +16,20 @@ output_video_path = '/home/student/pythonproject_sem2/project_fixpoint/data/vide
 
 
 MODEL_RES = (256, 256)
-OUTPUT_RES = (1024, 1024)
+OUTPUT_RES = (2048, 1536)
 grid_size = 20
-INITIAL_FRAME = 5100
+INITIAL_FRAME = 128
+NUMBER_TOTAL_FRAMES = 500
+chunk_size = 70
+
+initial_point_y = 563.96
+initial_point_x = 1822.79
 
 
 def load_frames(folder_path, model_res, output_res, start_frame = 0):
     frame_files = sorted([f for f in os.listdir(folder_path) if f.lower().endswith('.jpg')])
 
-    frame_files = frame_files[start_frame:start_frame+500]
+    frame_files = frame_files[start_frame:start_frame+NUMBER_TOTAL_FRAMES]
 
     frames_np = []
     frames_orig = []
@@ -45,18 +50,12 @@ def load_frames(folder_path, model_res, output_res, start_frame = 0):
     return video_tensor, frames_orig
 
 
-def generate_query_points(resolution, grid_size):
-    h, w = resolution
-    y_coords = np.linspace(0, h - 1, grid_size)
-    x_coords = np.linspace(0, w - 1, grid_size)
+def generate_first_single_query_point(y, x):
+    point = [[0.0, float(y), float(x)]]
 
-    points = []
-    for y in y_coords:
-        for x in x_coords:
-            points.append([0.0, y, x])
+    query_point = torch.tensor(point, dtype=torch.float32).unsqueeze(0)
 
-    query_points = torch.tensor(points, dtype=torch.float32).unsqueeze(0)
-    return query_points
+    return query_point
 
 
 def create_video(frames, tracks, occluded, output_path, fps=24, model_res=MODEL_RES, output_res=OUTPUT_RES):
@@ -86,11 +85,8 @@ def create_video(frames, tracks, occluded, output_path, fps=24, model_res=MODEL_
                 y = int(tracks[p, t, 1] * scale_y)
 
                 color = tuple(int(c) for c in colors[p])
-                raio = max(3, int(3 * scale_x))
+                raio = 8
                 cv2.circle(frame, (x, y), raio, color, -1)
-
-
-
 
         out.write(frame)
 
@@ -132,21 +128,67 @@ def run_tracking_only(model, video_tensor, query_points):
 
 
 if __name__ == "__main__":
-    print("Inicializando Modelo...")
+    print("Initializing model")
     model = TAPNext(image_size=MODEL_RES)
     model = restore_model_from_jax_checkpoint(model, ckpt_path)
-    model = model.cuda()
-    model.eval()
+    model = model.cuda().eval()
 
-    print("Carregando Frames...")
+    print("Loading Frames")
     video_tensor, orig_frames = load_frames(probe_frames_folder, MODEL_RES, OUTPUT_RES, INITIAL_FRAME)
     video_tensor = video_tensor.cuda()
 
-    print("Gerando Pontos...")
-    query_points = generate_query_points(MODEL_RES, grid_size).cuda()
+    first_img_path = os.path.join(probe_frames_folder, os.listdir(probe_frames_folder)[0])
+    with Image.open(first_img_path) as img:
+        orig_w, orig_h = img.size
 
-    print("Correndo Inferência...")
-    tracks, occluded = run_tracking_only(model, video_tensor, query_points)
+    scale_y_model = MODEL_RES[0] / orig_h
+    scale_x_model = MODEL_RES[1] / orig_w
 
-    print("Processando Vídeo...")
-    create_video(orig_frames, tracks, occluded, output_video_path, model_res=MODEL_RES, output_res=OUTPUT_RES)
+    window_size = 70  # Tamanho de cada bloco
+    step = 60  # Onde a próxima janela começa (gera os 10 frames de overlap)
+    total_frames = video_tensor.shape[1]
+
+    list_tracks = []
+    list_occluded = []
+
+    curr_y = initial_point_y * scale_y_model
+    curr_x = initial_point_x * scale_x_model
+
+    print(f"\nIniciando Tracking: Janela {window_size}, Passo {step}...")
+
+    for start_idx in range(0, total_frames - 1, step):
+        end_idx = start_idx + window_size
+
+        if end_idx > total_frames:
+            end_idx = total_frames
+
+        if end_idx - start_idx < 2:
+            break
+
+        print(f">> Processando: {start_idx} até {end_idx}")
+
+        query_points = generate_first_single_query_point(curr_y, curr_x).cuda()
+
+        video_chunk = video_tensor[:, start_idx: end_idx]
+
+        tracks_chunk, occluded_chunk = run_tracking_only(model, video_chunk, query_points)
+
+        if end_idx < total_frames:
+            list_tracks.append(tracks_chunk[:, :step])
+            list_occluded.append(occluded_chunk[:, :step])
+
+            last_point = tracks_chunk[0, step]
+            curr_x, curr_y = last_point[0], last_point[1]
+        else:
+            list_tracks.append(tracks_chunk)
+            list_occluded.append(occluded_chunk)
+
+
+    final_tracks = np.concatenate(list_tracks, axis=1)
+    final_occluded = np.concatenate(list_occluded, axis=1)
+
+    print(f"\nTracking concluído. Total de frames: {final_tracks.shape[1]}")
+
+    # --- VÍDEO FINAL ---
+    create_video(orig_frames, final_tracks, final_occluded, output_video_path,
+                 model_res=MODEL_RES, output_res=OUTPUT_RES)
