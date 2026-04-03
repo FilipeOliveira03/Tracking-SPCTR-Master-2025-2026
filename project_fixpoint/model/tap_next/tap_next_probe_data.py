@@ -1,5 +1,6 @@
 import os
 import cv2
+import pandas as pd
 import torch
 import numpy as np
 import tqdm
@@ -9,21 +10,45 @@ from PIL import Image
 from tapnet.tapnext.tapnext_torch import TAPNext
 from tapnet.tapnext.tapnext_torch_utils import restore_model_from_jax_checkpoint
 
-# Caminhos
-probe_frames_folder = '/media/public_data/datasets/internal/image/tracking/FixPoint/unannotated_data/frames/large_round_specimen/raw_video_frames/1'
-ckpt_path = '/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/bootstapnext_ckpt.npz'
-output_video_path = '/home/student/pythonproject_sem2/project_fixpoint/data/video/tracking_output/tracking_grid_points.mp4'
+from paths.get_path import *
 
+type_tumor_list = get_type_tumor_list()
+
+number_video_list = get_number_video_list()
+
+video_information = {
+    f'{type_tumor_list[0]}_{number_video_list[1]}' : {
+        'initial_frame' : 128,
+        'initial_point_y' : 563.96,
+        'initial_point_x' : 1822.79,
+    },
+    f'{type_tumor_list[1]}_{number_video_list[1]}' : {
+        'initial_frame' : 87,
+        'initial_point_y' : 287.80,
+        'initial_point_x' : 1321.20,
+    },
+}
+
+type_tumor_idx = 1
+video_idx = 1
+
+probe_frames_folder = get_raw_frames_path(type_tumor_idx, video_idx)
+ckpt_path = get_weights_tapnext()
+output_video_path = get_predictions_video_path(type_tumor_idx, video_idx)
+
+output_dir = os.path.dirname(output_video_path)
+os.makedirs(output_dir, exist_ok=True)
 
 MODEL_RES = (256, 256)
 OUTPUT_RES = (2048, 1536)
-grid_size = 20
-INITIAL_FRAME = 128
-NUMBER_TOTAL_FRAMES = 500
-chunk_size = 70
+NUMBER_TOTAL_FRAMES = 1000
+POINT_MARKING_RANGE = 20
+window_size = 140
+step = window_size - 10
 
-initial_point_y = 563.96
-initial_point_x = 1822.79
+INITIAL_FRAME = video_information[f'{type_tumor_list[type_tumor_idx]}_{number_video_list[video_idx]}']['initial_frame']
+initial_point_y = video_information[f'{type_tumor_list[type_tumor_idx]}_{number_video_list[video_idx]}']['initial_point_y']
+initial_point_x = video_information[f'{type_tumor_list[type_tumor_idx]}_{number_video_list[video_idx]}']['initial_point_x']
 
 
 def load_frames(folder_path, model_res, output_res, start_frame = 0):
@@ -65,33 +90,40 @@ def create_video(frames, tracks, occluded, output_path, fps=24, model_res=MODEL_
 
     num_points = tracks.shape[0]
     np.random.seed(42)
-    colors = np.random.randint(0, 255, (num_points, 3), dtype=np.uint8)
 
     scale_x = output_res[0] / model_res[0]
     scale_y = output_res[1] / model_res[1]
 
-    print(f"Gerando vídeo em {output_res[0]}x{output_res[1]}...")
-    for i, t in enumerate(tqdm.tqdm(range(len(frames)))):
-        frame = frames[t].copy()
+    print(f"Generating {POINT_MARKING_RANGE} frames...")
+    for i in tqdm.tqdm(range(len(frames))):
+        frame = frames[i].copy()
         frame = cv2.cvtColor(frame, cv2.COLOR_RGB2BGR)
 
-        cv2.putText(frame, str(f'frame: {INITIAL_FRAME + i}'), (20, 50),
+        cv2.putText(frame, f'frame: {INITIAL_FRAME + i}', (20, 50),
                     cv2.FONT_HERSHEY_SIMPLEX, 1.2, (0, 255, 0), 2)
 
         for p in range(num_points):
-            if not occluded[p, t]:
+            radius = 5
+            color = (0, 255, 0)
 
-                x = int(tracks[p, t, 0] * scale_x)
-                y = int(tracks[p, t, 1] * scale_y)
+            # fixed marks
+            # for m in range(POINT_MARKING_RANGE, i + 1, POINT_MARKING_RANGE):
+            #     if not occluded[p, m]:
+            #         mx = int(tracks[p, m, 0] * scale_x)
+            #         my = int(tracks[p, m, 1] * scale_y)
+            #         # Marca branca com contorno da cor do ponto
+            #         cv2.circle(frame, (mx, my), radius, (255, 255, 255), -1)
+            #         cv2.circle(frame, (mx, my), radius, color, 1)
 
-                color = tuple(int(c) for c in colors[p])
-                raio = 8
-                cv2.circle(frame, (x, y), raio, color, -1)
+            if not occluded[p, i]:
+                x = int(tracks[p, i, 0] * scale_x)
+                y = int(tracks[p, i, 1] * scale_y)
+                cv2.circle(frame, (x, y), radius, color, -1)
 
         out.write(frame)
 
     out.release()
-    print(f"Vídeo guardado: {output_path}")
+    print(f"Saved on: {output_path}")
 
 
 def run_tracking_only(model, video_tensor, query_points):
@@ -144,8 +176,6 @@ if __name__ == "__main__":
     scale_y_model = MODEL_RES[0] / orig_h
     scale_x_model = MODEL_RES[1] / orig_w
 
-    window_size = 70  # Tamanho de cada bloco
-    step = 60  # Onde a próxima janela começa (gera os 10 frames de overlap)
     total_frames = video_tensor.shape[1]
 
     list_tracks = []
@@ -154,7 +184,7 @@ if __name__ == "__main__":
     curr_y = initial_point_y * scale_y_model
     curr_x = initial_point_x * scale_x_model
 
-    print(f"\nIniciando Tracking: Janela {window_size}, Passo {step}...")
+    print(f"\nTracking: window {window_size}, step {step}...")
 
     for start_idx in range(0, total_frames - 1, step):
         end_idx = start_idx + window_size
@@ -165,7 +195,7 @@ if __name__ == "__main__":
         if end_idx - start_idx < 2:
             break
 
-        print(f">> Processando: {start_idx} até {end_idx}")
+        print(f"processing from: {start_idx} until {end_idx}")
 
         query_points = generate_first_single_query_point(curr_y, curr_x).cuda()
 
@@ -187,8 +217,39 @@ if __name__ == "__main__":
     final_tracks = np.concatenate(list_tracks, axis=1)
     final_occluded = np.concatenate(list_occluded, axis=1)
 
-    print(f"\nTracking concluído. Total de frames: {final_tracks.shape[1]}")
+    print(f"Tracking done.")
 
-    # --- VÍDEO FINAL ---
+    # --- NOVO: GUARDAR PREDIÇÕES EM CSV ---
+    csv_output_path = output_video_path.replace('.mp4', '_predictions.csv')
+    results = []
+
+    # Escalas para voltar à resolução original (2048x1536)
+    scale_x = OUTPUT_RES[0] / MODEL_RES[0]
+    scale_y = OUTPUT_RES[1] / MODEL_RES[1]
+
+    # NOTA: Se já tiveres um ficheiro de Ground Truth, carrega-o aqui para comparar
+    # Exemplo: gt_data = pd.read_csv('teu_ficheiro_annotations.csv')
+
+    for i in range(final_tracks.shape[1]):
+        # O modelo devolve [x, y] por causa do [..., ::-1] no run_tracking_only
+        pred_x_scaled = final_tracks[0, i, 0] * scale_x
+        pred_y_scaled = final_tracks[0, i, 1] * scale_y
+
+        is_occluded = final_occluded[0, i]
+
+        results.append({
+            'point_id': 0,
+            'frame': INITIAL_FRAME + i,
+            'x': pred_x_scaled,
+            'y': pred_y_scaled,
+            'visibility': 2 if is_occluded else 1,
+        })
+
+    df_preds = pd.DataFrame(results)
+    df_preds.to_csv(csv_output_path, index=False)
+    print(f"Predictions saved on: {csv_output_path}")
+    # ---------------------------------------
+
     create_video(orig_frames, final_tracks, final_occluded, output_video_path,
                  model_res=MODEL_RES, output_res=OUTPUT_RES)
+
