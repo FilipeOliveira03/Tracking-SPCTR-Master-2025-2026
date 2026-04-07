@@ -17,24 +17,35 @@ type_tumor_list = get_type_tumor_list()
 number_video_list = get_number_video_list()
 
 video_information = {
-    f'{type_tumor_list[0]}_{number_video_list[1]}' : {
-        'initial_frame' : 128,
-        'initial_point_y' : 563.96,
-        'initial_point_x' : 1822.79,
+    f'{type_tumor_list[0]}_{number_video_list[1]}' : { #large_round_specimen
+        'initial_frame' : 120,
+        'initial_point_y' : 700,
+        'initial_point_x' : 2034,
     },
-    f'{type_tumor_list[1]}_{number_video_list[1]}' : {
-        'initial_frame' : 87,
-        'initial_point_y' : 287.80,
-        'initial_point_x' : 1321.20,
+    f'{type_tumor_list[0]}_{number_video_list[2]}' : { #large_round_specimen
+        'initial_frame' : 67,
+        'initial_point_y' : 676,
+        'initial_point_x' : 2047,
+    },
+    f'{type_tumor_list[1]}_{number_video_list[1]}' : { #small_specimen
+            'initial_frame' : 73,
+            'initial_point_y' : 50,
+            'initial_point_x' : 1435,
+    },
+    f'{type_tumor_list[1]}_{number_video_list[2]}' : { #small_specimen
+            'initial_frame' : 9,
+            'initial_point_y' : 160,
+            'initial_point_x' : 1996,
     },
 }
 
-type_tumor_idx = 1
-video_idx = 1
+model_name = 'tapnextpp'
+
+type_tumor_idx, video_idx = 0, 2
 
 probe_frames_folder = get_raw_frames_path(type_tumor_idx, video_idx)
-ckpt_path = get_weights_tapnext()
-output_video_path = get_predictions_video_path(type_tumor_idx, video_idx)
+ckpt_path = get_weights_tapnextpp()
+output_video_path = get_predictions_video_path(model_name, type_tumor_idx, video_idx)
 
 output_dir = os.path.dirname(output_video_path)
 os.makedirs(output_dir, exist_ok=True)
@@ -43,8 +54,8 @@ MODEL_RES = (256, 256)
 OUTPUT_RES = (2048, 1536)
 NUMBER_TOTAL_FRAMES = 1000
 POINT_MARKING_RANGE = 20
-window_size = 140
-step = window_size - 10
+window_size = 1024
+step = window_size - 20
 
 INITIAL_FRAME = video_information[f'{type_tumor_list[type_tumor_idx]}_{number_video_list[video_idx]}']['initial_frame']
 initial_point_y = video_information[f'{type_tumor_list[type_tumor_idx]}_{number_video_list[video_idx]}']['initial_point_y']
@@ -162,8 +173,9 @@ def run_tracking_only(model, video_tensor, query_points):
 if __name__ == "__main__":
     print("Initializing model")
     model = TAPNext(image_size=MODEL_RES)
-    model = restore_model_from_jax_checkpoint(model, ckpt_path)
-    model = model.cuda().eval()
+    ckpt = torch.load(ckpt_path, map_location='cpu')
+    model.load_state_dict({k.replace('tapnext.', ''): v for k, v in ckpt['state_dict'].items()})
+    model.cuda()
 
     print("Loading Frames")
     video_tensor, orig_frames = load_frames(probe_frames_folder, MODEL_RES, OUTPUT_RES, INITIAL_FRAME)
@@ -240,8 +252,8 @@ if __name__ == "__main__":
         results.append({
             'point_id': 0,
             'frame': INITIAL_FRAME + i,
-            'x': pred_x_scaled,
-            'y': pred_y_scaled,
+            'x': int(pred_x_scaled),
+            'y': int(pred_y_scaled),
             'visibility': 2 if is_occluded else 1,
         })
 

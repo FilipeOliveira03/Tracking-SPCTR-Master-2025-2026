@@ -1,179 +1,260 @@
+import os
+import cv2
+import pandas as pd
 import torch
-import torchvision
 import numpy as np
 import tqdm
-import torch.nn.functional as F
+from PIL import Image
 
-
-#tapnet git repo
+# TAPNet git repo imports
 from tapnet.tapnext.tapnext_torch import TAPNext
-from tapnet.tapnext.tapnext_torch_utils import restore_model_from_jax_checkpoint, tracker_certainty
-from tapnet import evaluation_datasets
+from tapnet.tapnext.tapnext_torch_utils import restore_model_from_jax_checkpoint
+
+from paths.get_path import *
+
+type_tumor_list = get_type_tumor_list()
+
+number_video_list = get_number_video_list()
+
+video_information = {
+    f'{type_tumor_list[0]}_{number_video_list[1]}' : { #large_round_specimen
+        'initial_frame' : 120,
+        'initial_point_y' : 700,
+        'initial_point_x' : 2034,
+    },
+    f'{type_tumor_list[0]}_{number_video_list[2]}' : { #large_round_specimen
+        'initial_frame' : 67,
+        'initial_point_y' : 676,
+        'initial_point_x' : 2047,
+    },
+    f'{type_tumor_list[1]}_{number_video_list[1]}' : { #small_specimen
+            'initial_frame' : 73,
+            'initial_point_y' : 50,
+            'initial_point_x' : 1435,
+    },
+    f'{type_tumor_list[1]}_{number_video_list[2]}' : { #small_specimen
+            'initial_frame' : 9,
+            'initial_point_y' : 160,
+            'initial_point_x' : 1996,
+    },
+}
+
+model_name = 'bootstapnext'
+
+type_tumor_idx, video_idx = 0, 2
+
+probe_frames_folder = get_raw_frames_path(type_tumor_idx, video_idx)
+ckpt_path = get_weights_tapnext()
+output_video_path = get_predictions_video_path(model_name, type_tumor_idx, video_idx)
+
+output_dir = os.path.dirname(output_video_path)
+os.makedirs(output_dir, exist_ok=True)
+
+MODEL_RES = (256, 256)
+OUTPUT_RES = (2048, 1536)
+NUMBER_TOTAL_FRAMES = 1000
+POINT_MARKING_RANGE = 20
+window_size = 140
+step = window_size - 10
+
+INITIAL_FRAME = video_information[f'{type_tumor_list[type_tumor_idx]}_{number_video_list[video_idx]}']['initial_frame']
+initial_point_y = video_information[f'{type_tumor_list[type_tumor_idx]}_{number_video_list[video_idx]}']['initial_point_y']
+initial_point_x = video_information[f'{type_tumor_list[type_tumor_idx]}_{number_video_list[video_idx]}']['initial_point_x']
 
 
+def load_frames(folder_path, model_res, output_res, start_frame = 0):
+    frame_files = sorted([f for f in os.listdir(folder_path) if f.lower().endswith('.jpg')])
 
-davis_dataset = evaluation_datasets.create_davis_dataset(
-    davis_points_path='/home/student/pythonproject_sem2/project_fixpoint/data/tapvid_davis/tapvid_davis.pkl',
-    query_mode='first',
-    full_resolution=False,
-    resolution=(256, 256),
-)
+    frame_files = frame_files[start_frame:start_frame+NUMBER_TOTAL_FRAMES]
 
-cached_dataset = []
+    frames_np = []
+    frames_orig = []
 
-for batch in davis_dataset:
-  cached_dataset.append(batch)
-  print(
-      f'video id{j} : {batch}'
-  )
+    for f in frame_files:
+        img_path = os.path.join(folder_path, f)
+        img = Image.open(img_path).convert('RGB')
 
-def run_eval_per_frame(
-    model,
-    batch,
-    get_trackwise_metrics=True,
-    radius=8,
-    threshold=0.5,
-    use_certainty=False,
-):
-  with torch.no_grad():
-    pred_tracks, track_logits, visible_logits, tracking_state = model(
-        video=batch['video'][:, :1], query_points=batch['query_points']
-    )
-    pred_visible = visible_logits > 0
-    pred_tracks, pred_visible = [pred_tracks.cpu()], [pred_visible.cpu()]
-    pred_track_logits, pred_visible_logits = [track_logits.cpu()], [
-        visible_logits.cpu()
-    ]
-    for frame in tqdm.tqdm(range(1, batch['video'].shape[1])):
-      # ***************************************************
-      # HERE WE RUN POINT TRACKING IN PURELY ONLINE FASHION
-      # ***************************************************
-      (
-          curr_tracks,
-          curr_track_logits,
-          curr_visible_logits,
-          tracking_state,
-      ) = model(
-          video=batch['video'][:, frame : frame + 1],
-          state=tracking_state,
-      )
-      curr_visible = curr_visible_logits > 0
-      # ***************************************************
-      pred_tracks.append(curr_tracks.cpu())
-      pred_visible.append(curr_visible.cpu())
-      pred_track_logits.append(curr_track_logits.cpu())
-      pred_visible_logits.append(curr_visible_logits.cpu())
-    tracks = torch.cat(pred_tracks, dim=1).transpose(1, 2)
-    pred_visible = torch.cat(pred_visible, dim=1).transpose(1, 2)
-    track_logits = torch.cat(pred_track_logits, dim=1).transpose(1, 2)
-    visible_logits = torch.cat(pred_visible_logits, dim=1).transpose(1, 2)
+        img_out = img.resize(output_res, Image.Resampling.BILINEAR)
+        frames_orig.append(np.array(img_out))
 
-    pred_certainty = tracker_certainty(tracks, track_logits, radius)
-    pred_visible_and_certain = (
-        F.sigmoid(visible_logits) * pred_certainty
-    ) > threshold
+        img_model = img.resize(model_res, Image.Resampling.BILINEAR)
+        img_np = np.array(img_model, dtype=np.float32)
+        img_np = (img_np / 127.5) - 1.0
+        frames_np.append(img_np)
 
-    if use_certainty:
-      occluded = ~(pred_visible_and_certain.squeeze(-1))
-    else:
-      occluded = ~(pred_visible.squeeze(-1))
-
-  scalars = evaluation_datasets.compute_tapvid_metrics(
-      batch['query_points'].cpu().numpy(),
-      batch['occluded'].cpu().numpy(),
-      batch['target_points'].cpu().numpy(),
-      occluded.numpy() + 0.0,
-      tracks.numpy()[..., ::-1],
-      query_mode='first',
-      get_trackwise_metrics=get_trackwise_metrics,
-  )
-  return (
-      tracks.numpy()[..., ::-1],
-      occluded.numpy(),
-      {k: v.sum(0) for k, v in scalars.items()},
-  )
+    video_tensor = torch.tensor(np.array(frames_np)).unsqueeze(0)
+    return video_tensor, frames_orig
 
 
-# @title Function for raw data to the input format {form-width: "25%"}
-def deterministic_eval(cached_dataset, strided=False):
-  if not strided:
-    for sample in cached_dataset:
-      batch = sample['davis'].copy()
-      # batch['video'] = (batch['video'] + 1) / 2
-      batch['visible'] = np.logical_not(batch['occluded'])[..., None]
-      batch['padding'] = np.ones(
-          batch['query_points'].shape[:2], dtype=np.bool_
-      )
-      batch['loss_mask'] = np.ones(
-          batch['target_points'].shape[:3] + (1,), dtype=np.float32
-      )
-      batch['appearance'] = np.ones(
-          batch['target_points'].shape[:3] + (1,), dtype=np.float32
-      )
+def generate_first_single_query_point(y, x):
+    point = [[0.0, float(y), float(x)]]
 
-      yield batch
-  else:
-    for sample in cached_dataset:
-      batch = sample['davis'].copy()
-      # batch['video'] = (batch['video'] + 1) / 2
-      batch['visible'] = np.logical_not(batch['occluded'])[..., None]
-      batch['padding'] = np.ones(
-          batch['query_points'].shape[:2], dtype=np.bool_
-      )
-      batch['loss_mask'] = np.ones(
-          batch['target_points'].shape[:3] + (1,), dtype=np.float32
-      )
-      batch['appearance'] = np.ones(
-          batch['target_points'].shape[:3] + (1,), dtype=np.float32
-      )
-      backward_batch = {k: v.copy() for k, v in batch.items()}
-      for key in ['visible', 'appearance', 'loss_mask', 'target_points']:
-        backward_batch[key] = np.flip(backward_batch[key], axis=2)
-      backward_batch['video'] = np.flip(backward_batch['video'], axis=1)
-      backward_queries = (
-          backward_batch['video'].shape[1]
-          - backward_batch['query_points'][..., 0]
-          - 1
-      )
-      backward_batch['query_points'][..., 0] = backward_queries
-      yield batch, backward_batch
+    query_point = torch.tensor(point, dtype=torch.float32).unsqueeze(0)
 
-model = TAPNext(image_size=(256, 256))
-ckpt_path = '/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/bootstapnext_ckpt.npz'
-model = restore_model_from_jax_checkpoint(model, ckpt_path)
-model.cuda()
-
-standard_eval_scalars_list = []
-preds = []
-for batch in deterministic_eval(cached_dataset):
-  batch = {k: torch.from_numpy(v).cuda().float() for k, v in batch.items()}
-  with torch.amp.autocast('cuda', dtype=torch.float16, enabled=True):
-    tracks, occluded, scores = run_eval_per_frame(
-        model, batch, get_trackwise_metrics=False, use_certainty=False
-    )
-  standard_eval_scalars_list.append(scores)
-  preds.append((tracks, occluded))
+    return query_point
 
 
-print('')
-print(
-    'AJ',
-    np.mean([
-        standard_eval_scalars_list[k]['average_jaccard']
-        for k in range(len(standard_eval_scalars_list))
-    ]),
-)
-print(
-    'OA',
-    np.mean([
-        standard_eval_scalars_list[k]['occlusion_accuracy']
-        for k in range(len(standard_eval_scalars_list))
-    ]),
-)
-print(
-    'PTS',
-    np.mean([
-        standard_eval_scalars_list[k]['average_pts_within_thresh']
-        for k in range(len(standard_eval_scalars_list))
-    ]),
-)
+def create_video(frames, tracks, occluded, output_path, fps=24, model_res=MODEL_RES, output_res=OUTPUT_RES):
+    h, w, _ = frames[0].shape
+    fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+    out = cv2.VideoWriter(output_path, fourcc, fps, (w, h))
+
+    num_points = tracks.shape[0]
+    np.random.seed(42)
+
+    scale_x = output_res[0] / model_res[0]
+    scale_y = output_res[1] / model_res[1]
+
+    print(f"Generating {POINT_MARKING_RANGE} frames...")
+    for i in tqdm.tqdm(range(len(frames))):
+        frame = frames[i].copy()
+        frame = cv2.cvtColor(frame, cv2.COLOR_RGB2BGR)
+
+        cv2.putText(frame, f'frame: {INITIAL_FRAME + i}', (20, 50),
+                    cv2.FONT_HERSHEY_SIMPLEX, 1.2, (0, 255, 0), 2)
+
+        for p in range(num_points):
+            radius = 5
+            color = (0, 255, 0)
+
+            # fixed marks
+            # for m in range(POINT_MARKING_RANGE, i + 1, POINT_MARKING_RANGE):
+            #     if not occluded[p, m]:
+            #         mx = int(tracks[p, m, 0] * scale_x)
+            #         my = int(tracks[p, m, 1] * scale_y)
+            #         # Marca branca com contorno da cor do ponto
+            #         cv2.circle(frame, (mx, my), radius, (255, 255, 255), -1)
+            #         cv2.circle(frame, (mx, my), radius, color, 1)
+
+            if not occluded[p, i]:
+                x = int(tracks[p, i, 0] * scale_x)
+                y = int(tracks[p, i, 1] * scale_y)
+                cv2.circle(frame, (x, y), radius, color, -1)
+
+        out.write(frame)
+
+    out.release()
+    print(f"Saved on: {output_path}")
+
+
+def run_tracking_only(model, video_tensor, query_points):
+    with torch.no_grad():
+        with torch.amp.autocast('cuda', dtype=torch.float16, enabled=True):
+            pred_tracks, track_logits, visible_logits, tracking_state = model(
+                video=video_tensor[:, :1], query_points=query_points
+            )
+
+            pred_visible = visible_logits > 0
+            out_tracks = [pred_tracks.cpu()]
+            out_visible = [pred_visible.cpu()]
+
+            for frame in tqdm.tqdm(range(1, video_tensor.shape[1]), desc="Tracking frames"):
+                (
+                    curr_tracks,
+                    curr_track_logits,
+                    curr_visible_logits,
+                    tracking_state,
+                ) = model(
+                    video=video_tensor[:, frame: frame + 1],
+                    state=tracking_state,
+                )
+                curr_visible = curr_visible_logits > 0
+
+                out_tracks.append(curr_tracks.cpu())
+                out_visible.append(curr_visible.cpu())
+
+            tracks = torch.cat(out_tracks, dim=1).transpose(1, 2)
+            visible = torch.cat(out_visible, dim=1).transpose(1, 2)
+            occluded = ~(visible.squeeze(-1))
+
+            return tracks.numpy()[0, ..., ::-1], occluded.numpy()[0]
+
+
+if __name__ == "__main__":
+    print("Initializing model")
+    model = TAPNext(image_size=MODEL_RES)
+    model = restore_model_from_jax_checkpoint(model, ckpt_path)
+    model = model.cuda().eval()
+
+    print("Loading Frames")
+    video_tensor, orig_frames = load_frames(probe_frames_folder, MODEL_RES, OUTPUT_RES, INITIAL_FRAME)
+    video_tensor = video_tensor.cuda()
+
+    first_img_path = os.path.join(probe_frames_folder, os.listdir(probe_frames_folder)[0])
+    with Image.open(first_img_path) as img:
+        orig_w, orig_h = img.size
+
+    scale_y_model = MODEL_RES[0] / orig_h
+    scale_x_model = MODEL_RES[1] / orig_w
+
+    total_frames = video_tensor.shape[1]
+
+    list_tracks = []
+    list_occluded = []
+
+    curr_y = initial_point_y * scale_y_model
+    curr_x = initial_point_x * scale_x_model
+
+    print(f"\nTracking: window {window_size}, step {step}...")
+
+    for start_idx in range(0, total_frames - 1, step):
+        end_idx = start_idx + window_size
+
+        if end_idx > total_frames:
+            end_idx = total_frames
+
+        if end_idx - start_idx < 2:
+            break
+
+        print(f"processing from: {start_idx} until {end_idx}")
+
+        query_points = generate_first_single_query_point(curr_y, curr_x).cuda()
+
+        video_chunk = video_tensor[:, start_idx: end_idx]
+
+        tracks_chunk, occluded_chunk = run_tracking_only(model, video_chunk, query_points)
+
+        if end_idx < total_frames:
+            list_tracks.append(tracks_chunk[:, :step])
+            list_occluded.append(occluded_chunk[:, :step])
+
+            last_point = tracks_chunk[0, step]
+            curr_x, curr_y = last_point[0], last_point[1]
+        else:
+            list_tracks.append(tracks_chunk)
+            list_occluded.append(occluded_chunk)
+
+
+    final_tracks = np.concatenate(list_tracks, axis=1)
+    final_occluded = np.concatenate(list_occluded, axis=1)
+
+    print(f"Tracking done.")
+
+    csv_output_path = output_video_path.replace('.mp4', '_predictions.csv')
+    results = []
+
+    scale_x = OUTPUT_RES[0] / MODEL_RES[0]
+    scale_y = OUTPUT_RES[1] / MODEL_RES[1]
+
+    for i in range(final_tracks.shape[1]):
+        pred_x_scaled = final_tracks[0, i, 0] * scale_x
+        pred_y_scaled = final_tracks[0, i, 1] * scale_y
+
+        is_occluded = final_occluded[0, i]
+
+        results.append({
+            'point_id': 0,
+            'frame': INITIAL_FRAME + i,
+            'x': int(pred_x_scaled),
+            'y': int(pred_y_scaled),
+            'visibility': 2 if is_occluded else 1,
+        })
+
+    df_preds = pd.DataFrame(results)
+    df_preds.to_csv(csv_output_path, index=False)
+    print(f"Predictions saved on: {csv_output_path}")
+    # ---------------------------------------
+
+    create_video(orig_frames, final_tracks, final_occluded, output_video_path,
+                 model_res=MODEL_RES, output_res=OUTPUT_RES)
+

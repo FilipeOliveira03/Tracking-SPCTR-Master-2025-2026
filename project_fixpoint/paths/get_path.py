@@ -9,14 +9,17 @@ def get_number_video_list() :
 def get_weights_tapnext():
     return '/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/bootstapnext_ckpt.npz'
 
+def get_weights_tapnextpp():
+    return '/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp_ckpt.pt'
+
 def get_raw_frames_path(type_tumor_idx: int,video_idx: int):
     return f'/media/public_data/datasets/internal/image/tracking/FixPoint/unannotated_data/frames/{get_type_tumor_list()[type_tumor_idx]}/raw_video_frames/{get_number_video_list()[video_idx]}'
 
-def get_predictions_video_path(type_tumor_idx: int,video_idx: int):
-    return f'/home/student/pythonproject_sem2/project_fixpoint/data/video/tracking_output/{get_type_tumor_list()[type_tumor_idx]}/{get_number_video_list()[video_idx]}/tracking_{get_type_tumor_list()[type_tumor_idx]}_{get_number_video_list()[video_idx]}.mp4'
+def get_predictions_video_path(model: str, type_tumor_idx: int,video_idx: int):
+    return f'/home/student/pythonproject_sem2/project_fixpoint/data/video/tracking_output/{model}/{get_type_tumor_list()[type_tumor_idx]}/{get_number_video_list()[video_idx]}/tracking_{get_type_tumor_list()[type_tumor_idx]}_{get_number_video_list()[video_idx]}.mp4'
 
-def get_predictions_csv_path(type_tumor_idx: int,video_idx: int):
-    return f'/home/student/pythonproject_sem2/project_fixpoint/data/video/tracking_output/{get_type_tumor_list()[type_tumor_idx]}/{get_number_video_list()[video_idx]}/tracking_{get_type_tumor_list()[type_tumor_idx]}_{get_number_video_list()[video_idx]}_predictions.csv'
+def get_predictions_csv_path(model: str, type_tumor_idx: int,video_idx: int):
+    return f'/home/student/pythonproject_sem2/project_fixpoint/data/video/tracking_output/{model}/{get_type_tumor_list()[type_tumor_idx]}/{get_number_video_list()[video_idx]}/tracking_{get_type_tumor_list()[type_tumor_idx]}_{get_number_video_list()[video_idx]}_predictions.csv'
 
 def get_ground_truth_csv_path(type_tumor_idx: int,video_idx: int):
     return f'/media/public_data/datasets/internal/image/tracking/FixPoint/unannotated_data/spctr_stenden_auto_annotations/{get_type_tumor_list()[type_tumor_idx]}/{get_number_video_list()[video_idx]}/tracking_points.csv'

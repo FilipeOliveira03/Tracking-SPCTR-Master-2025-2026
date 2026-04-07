@@ -5,10 +5,16 @@ import numpy as np
 
 from paths.get_path import *
 
-type_tumor_idx, video_idx = 1, 1
+models = {
+    'bootstapnext', 'tapnextpp'
+}
 
-predictions_path_csv = get_predictions_csv_path(type_tumor_idx, video_idx)
-ground_truth_path_csv = get_ground_truth_csv_path(type_tumor_idx, video_idx)
+model_name = models[0]
+
+type_tumor_idx, video_idx = 1,2
+
+predictions_path_csv = get_predictions_csv_path(model_name,type_tumor_idx, video_idx)
+ground_truth_path_csv = get_ground_truth_csv_path(model_name,type_tumor_idx, video_idx)
 
 def evaluate_tracking(predict_path, ground_truth_path, threshold_px=15):
 
