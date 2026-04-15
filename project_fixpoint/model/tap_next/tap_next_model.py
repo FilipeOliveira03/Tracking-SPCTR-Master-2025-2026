@@ -41,7 +41,7 @@ video_information = {
 
 model_name = 'bootstapnext'
 
-type_tumor_idx, video_idx = 0, 2
+type_tumor_idx, video_idx = 1, 2
 
 probe_frames_folder = get_raw_frames_path(type_tumor_idx, video_idx)
 ckpt_path = get_weights_tapnext()

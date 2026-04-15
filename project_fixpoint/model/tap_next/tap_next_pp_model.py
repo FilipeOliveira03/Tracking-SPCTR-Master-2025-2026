@@ -41,7 +41,7 @@ video_information = {
 
 model_name = 'tapnextpp'
 
-type_tumor_idx, video_idx = 0, 2
+type_tumor_idx, video_idx = 1, 2
 
 probe_frames_folder = get_raw_frames_path(type_tumor_idx, video_idx)
 ckpt_path = get_weights_tapnextpp()
@@ -231,16 +231,12 @@ if __name__ == "__main__":
 
     print(f"Tracking done.")
 
-    # --- NOVO: GUARDAR PREDIÇÕES EM CSV ---
     csv_output_path = output_video_path.replace('.mp4', '_predictions.csv')
     results = []
 
-    # Escalas para voltar à resolução original (2048x1536)
     scale_x = OUTPUT_RES[0] / MODEL_RES[0]
     scale_y = OUTPUT_RES[1] / MODEL_RES[1]
 
-    # NOTA: Se já tiveres um ficheiro de Ground Truth, carrega-o aqui para comparar
-    # Exemplo: gt_data = pd.read_csv('teu_ficheiro_annotations.csv')
 
     for i in range(final_tracks.shape[1]):
         # O modelo devolve [x, y] por causa do [..., ::-1] no run_tracking_only

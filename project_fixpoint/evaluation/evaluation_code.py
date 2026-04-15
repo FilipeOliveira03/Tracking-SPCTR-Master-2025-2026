@@ -5,16 +5,16 @@ import numpy as np
 
 from paths.get_path import *
 
-models = {
+models = [
     'bootstapnext', 'tapnextpp'
-}
+]
 
 model_name = models[0]
 
 type_tumor_idx, video_idx = 1,2
 
 predictions_path_csv = get_predictions_csv_path(model_name,type_tumor_idx, video_idx)
-ground_truth_path_csv = get_ground_truth_csv_path(model_name,type_tumor_idx, video_idx)
+ground_truth_path_csv = get_ground_truth_csv_path(type_tumor_idx, video_idx)
 
 def evaluate_tracking(predict_path, ground_truth_path, threshold_px=15):
 
@@ -42,10 +42,10 @@ def evaluate_tracking(predict_path, ground_truth_path, threshold_px=15):
     # Is the percentage of frames where the error is smaller than the threshold
     pck = (df_eval['dist_error'] <= threshold_px).mean() * 100
 
-    print(f"Erro Médio (MAE):    {mae:.2f} px")
-    print(f"Erro RMSE:           {rmse:.2f} px")
-    print(f"Erro Mediano:        {median_error:.2f} px")
-    print(f"PCK threshold ({threshold_px}px):       {pck:.2f}%")
+    print(f"MAE: {mae:.2f} px")
+    print(f"RMSE: {rmse:.2f} px")
+    #print(f"Erro Mediano:        {median_error:.2f} px")
+    print(f"PCK threshold ({threshold_px}px): {pck:.2f}%")
 
     return df_eval
 
