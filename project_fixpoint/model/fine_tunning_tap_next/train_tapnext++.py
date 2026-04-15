@@ -1,4 +1,8 @@
 import os
+import sys
+
+caminho_raiz = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
+sys.path.append(caminho_raiz)
 
 import random
 import gc  # Importante para a faxina de memória
@@ -65,8 +69,8 @@ def get_random_sample(window_size=256, train_mode=True):
 
     points_coords = points_coords.iloc[start_frame: start_frame + window_size]
 
-    x_coords = (points_coords['x'].values / orig_w) * 256.0
-    y_coords = (points_coords['y'].values / orig_h) * 256.0
+    x_coords = (points_coords['x'].values / orig_w) * MODEL_RES[0]
+    y_coords = (points_coords['y'].values / orig_h) * MODEL_RES[1]
 
     coords_tensor = torch.tensor(np.stack([x_coords, y_coords], axis=-1), dtype=torch.float32)
     coords_tensor = coords_tensor.unsqueeze(1)
