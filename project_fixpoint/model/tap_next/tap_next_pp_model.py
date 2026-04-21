@@ -40,11 +40,13 @@ video_information = {
 }
 
 model_name = 'tapnextpp'
+#model_name = 'tapnextpp_fine_tunned'
 
 type_tumor_idx, video_idx = 1, 2
 
 probe_frames_folder = get_raw_frames_path(type_tumor_idx, video_idx)
 ckpt_path = get_weights_tapnextpp()
+#ckpt_path = get_finetunning_weights_tapnextpp(50)
 output_video_path = get_predictions_video_path(model_name, type_tumor_idx, video_idx)
 
 output_dir = os.path.dirname(output_video_path)
@@ -172,7 +174,7 @@ def run_tracking_only(model, video_tensor, query_points):
 
 if __name__ == "__main__":
     print("Initializing model")
-    model = TAPNext(image_size=MODEL_RES)
+    model = TAPNext(image_size=(256, 256))
     ckpt = torch.load(ckpt_path, map_location='cpu')
     model.load_state_dict({k.replace('tapnext.', ''): v for k, v in ckpt['state_dict'].items()})
     model.cuda()
@@ -239,7 +241,7 @@ if __name__ == "__main__":
 
 
     for i in range(final_tracks.shape[1]):
-        # O modelo devolve [x, y] por causa do [..., ::-1] no run_tracking_only
+
         pred_x_scaled = final_tracks[0, i, 0] * scale_x
         pred_y_scaled = final_tracks[0, i, 1] * scale_y
 

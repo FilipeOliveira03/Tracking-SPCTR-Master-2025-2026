@@ -6,6 +6,7 @@ import numpy as np
 import tqdm
 from PIL import Image
 
+
 # TAPNet git repo imports
 from tapnet.tapnext.tapnext_torch import TAPNext
 from tapnet.tapnext.tapnext_torch_utils import restore_model_from_jax_checkpoint
@@ -116,15 +117,6 @@ def create_video(frames, tracks, occluded, output_path, fps=24, model_res=MODEL_
         for p in range(num_points):
             radius = 5
             color = (0, 255, 0)
-
-            # fixed marks
-            # for m in range(POINT_MARKING_RANGE, i + 1, POINT_MARKING_RANGE):
-            #     if not occluded[p, m]:
-            #         mx = int(tracks[p, m, 0] * scale_x)
-            #         my = int(tracks[p, m, 1] * scale_y)
-            #         # Marca branca com contorno da cor do ponto
-            #         cv2.circle(frame, (mx, my), radius, (255, 255, 255), -1)
-            #         cv2.circle(frame, (mx, my), radius, color, 1)
 
             if not occluded[p, i]:
                 x = int(tracks[p, i, 0] * scale_x)
@@ -253,7 +245,6 @@ if __name__ == "__main__":
     df_preds = pd.DataFrame(results)
     df_preds.to_csv(csv_output_path, index=False)
     print(f"Predictions saved on: {csv_output_path}")
-    # ---------------------------------------
 
     create_video(orig_frames, final_tracks, final_occluded, output_video_path,
                  model_res=MODEL_RES, output_res=OUTPUT_RES)
