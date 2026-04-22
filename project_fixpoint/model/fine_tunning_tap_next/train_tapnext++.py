@@ -1,7 +1,6 @@
 import os
 import sys
 
-# Mantemos isto por segurança caso algum ficheiro interno do tapnet chame o JAX
 os.environ['XLA_PYTHON_CLIENT_PREALLOCATE'] = 'false'
 caminho_raiz = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
 sys.path.append(caminho_raiz)
@@ -115,7 +114,10 @@ def get_random_sample(window_size=32, train_mode=True):
         img_path = os.path.join(raw_frames_path, frame_name)
         img = Image.open(img_path).convert('RGB')
         img_resized = TF.resize(img, MODEL_RES)
+
         img_tensor = TF.to_tensor(img_resized)
+        img_tensor = (img_tensor * 2.0) - 1.0
+
         frames_tensor.append(img_tensor)
 
     frames_tensor = torch.stack(frames_tensor)
@@ -125,7 +127,8 @@ def get_random_sample(window_size=32, train_mode=True):
     x_coords = (points_coords['x'].values / orig_w) * MODEL_RES[0]
     y_coords = (points_coords['y'].values / orig_h) * MODEL_RES[1]
 
-    coords_tensor = torch.tensor(np.stack([x_coords, y_coords], axis=-1), dtype=torch.float32).unsqueeze(1)
+
+    coords_tensor = torch.tensor(np.stack([y_coords, x_coords], axis=-1), dtype=torch.float32).unsqueeze(1)
 
     vis_raw = points_coords['visibility'].values
     vis_mapped = np.where(vis_raw == 2, 1.0, 0.0)
@@ -146,8 +149,9 @@ def apply_augmentations(frames, coords, visibility, image_size=256):
     frames_aug = torch.roll(frames, shifts=(shift_y, shift_x), dims=(2, 3))
 
     coords_aug = coords.clone()
-    coords_aug[..., 0] = (coords[..., 0] + shift_x) % image_size
-    coords_aug[..., 1] = (coords[..., 1] + shift_y) % image_size
+
+    coords_aug[..., 0] = (coords[..., 0] + shift_y) % image_size
+    coords_aug[..., 1] = (coords[..., 1] + shift_x) % image_size
 
     return frames_aug, coords_aug, visibility
 
@@ -217,7 +221,6 @@ if __name__ == '__main__':
 
     trainable_params = filter(lambda p: p.requires_grad, model.parameters())
 
-    # Reduzimos o LR para 1e-5 para compensar a ausência de acumulação
     optimizer = bnb.optim.PagedAdamW8bit(trainable_params, lr=1e-5, weight_decay=1e-4)
 
     epochs = 100
@@ -247,8 +250,8 @@ if __name__ == '__main__':
             vis = vis.to(device)
             frames = frames.permute(0, 1, 3, 4, 2)
 
-            x_inicial = coords[:, 0, :, 0]
-            y_inicial = coords[:, 0, :, 1]
+            y_inicial = coords[:, 0, :, 0]
+            x_inicial = coords[:, 0, :, 1]
             t_inicial = torch.zeros_like(x_inicial)
 
             query_points = torch.stack([t_inicial, y_inicial, x_inicial], dim=-1)
@@ -279,4 +282,4 @@ if __name__ == '__main__':
 
         if (epoch + 1) % 5 == 0:
             torch.save(model.state_dict(),
-                       f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/bootstapnext_{epoch + 1}_ckpt.pth")
+                       f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnext++_{epoch + 1}_ckpt.pth")

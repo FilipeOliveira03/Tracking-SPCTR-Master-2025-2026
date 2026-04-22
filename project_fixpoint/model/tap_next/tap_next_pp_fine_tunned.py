@@ -10,7 +10,6 @@ import torch.nn as nn
 
 # TAPNet git repo imports
 from tapnet.tapnext.tapnext_torch import TAPNext
-from tapnet.tapnext.tapnext_torch_utils import restore_model_from_jax_checkpoint
 
 from paths.get_path import *
 
@@ -99,7 +98,7 @@ model_name = 'tapnextpp_fine_tunned'
 type_tumor_idx, video_idx = 1, 2
 
 probe_frames_folder = get_raw_frames_path(type_tumor_idx, video_idx)
-ckpt_path = get_finetunning_weights_tapnextpp(50)
+ckpt_path = get_finetunning_weights_tapnextpp(100)
 output_video_path = get_predictions_video_path(model_name, type_tumor_idx, video_idx)
 
 output_dir = os.path.dirname(output_video_path)
@@ -213,7 +212,7 @@ def run_tracking_only(model, video_tensor, query_points):
             visible = torch.cat(out_visible, dim=1).transpose(1, 2)
             occluded = ~(visible.squeeze(-1))
 
-            return tracks.numpy()[0], occluded.numpy()[0]
+            return tracks.numpy()[0, ..., ::-1], occluded.numpy()[0]
 
 
 if __name__ == "__main__":
