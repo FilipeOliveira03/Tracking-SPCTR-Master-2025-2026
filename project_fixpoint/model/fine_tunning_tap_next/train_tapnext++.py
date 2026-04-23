@@ -1,6 +1,8 @@
 import os
 import sys
 
+from tapnet.tapnext.tapnext_torch_utils import restore_model_from_jax_checkpoint
+
 os.environ['XLA_PYTHON_CLIENT_PREALLOCATE'] = 'false'
 caminho_raiz = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
 sys.path.append(caminho_raiz)
@@ -12,63 +14,15 @@ import torch
 from PIL import Image
 import torchvision.transforms.functional as TF
 from tapnet.tapnext.tapnext_torch import TAPNext
-from torch.amp import GradScaler
-from torch.optim.lr_scheduler import LinearLR, CosineAnnealingLR, SequentialLR
 import torch.nn.functional as F
 import torch.nn as nn
-
-import bitsandbytes as bnb
-from paths.get_path import *
+from torch.amp import GradScaler
 from torch.optim import AdamW
+from torch.optim.lr_scheduler import LinearLR, CosineAnnealingLR, SequentialLR
+
+from paths.get_path import *
 
 MODEL_RES = [256, 256]
-
-
-class LoRALinear(nn.Module):
-    def __init__(self, base_layer, r=4, lora_alpha=16):
-        super().__init__()
-        self.base_layer = base_layer
-
-        for param in self.base_layer.parameters():
-            param.requires_grad = False
-
-        in_features = base_layer.in_features
-        out_features = base_layer.out_features
-
-        self.lora_A = nn.Parameter(torch.zeros((r, in_features)))
-        self.lora_B = nn.Parameter(torch.zeros((out_features, r)))
-
-        self.scaling = lora_alpha / r
-
-        nn.init.kaiming_uniform_(self.lora_A, a=5 ** 0.5)
-        nn.init.zeros_(self.lora_B)
-
-    @property
-    def bias(self):
-        return self.base_layer.bias
-
-    def forward(self, x):
-        combined_weight = self.base_layer.weight + (self.lora_B @ self.lora_A) * self.scaling
-        return F.linear(x, combined_weight, self.base_layer.bias)
-
-
-def inject_lora(module, r=8, prefix=""):
-    for name, child in module.named_children():
-        full_name = f"{prefix}.{name}" if prefix else name
-
-        if "vit" in name.lower():
-            continue
-
-        if isinstance(child, nn.Linear):
-            setattr(module, name, LoRALinear(child, r=r))
-        elif isinstance(child, nn.ModuleList):
-            for i in range(len(child)):
-                if isinstance(child[i], nn.Linear):
-                    child[i] = LoRALinear(child[i], r=r)
-                else:
-                    inject_lora(child[i], r=r, prefix=f"{full_name}.{i}")
-        else:
-            inject_lora(child, r=r, prefix=full_name)
 
 
 def get_random_sample(window_size=32, train_mode=True):
@@ -127,7 +81,6 @@ def get_random_sample(window_size=32, train_mode=True):
     x_coords = (points_coords['x'].values / orig_w) * MODEL_RES[0]
     y_coords = (points_coords['y'].values / orig_h) * MODEL_RES[1]
 
-
     coords_tensor = torch.tensor(np.stack([y_coords, x_coords], axis=-1), dtype=torch.float32).unsqueeze(1)
 
     vis_raw = points_coords['visibility'].values
@@ -155,20 +108,15 @@ def apply_augmentations(frames, coords, visibility, image_size=256):
 
     return frames_aug, coords_aug, visibility
 
-
 def tapnext_loss(pred_coords, pred_vis_logits, target_coords, target_visibility):
-    brute_error = F.huber_loss(pred_coords, target_coords, reduction='none')
-    spacial_error = brute_error.mean(dim=-1)
-    weights = torch.where(target_visibility == 1.0, 1.0, 0.2)
-    coord_loss = (spacial_error * weights).mean()
-
+    huber_loss = F.huber_loss(pred_coords, target_coords, reduction='none').mean(dim=-1)
+    weights = torch.where(target_visibility.squeeze(-1) == 1.0, 1.0, 0.2)
+    coord_loss = (huber_loss * weights).mean() * 0.1
     vis_loss = F.binary_cross_entropy_with_logits(pred_vis_logits, target_visibility)
+    return coord_loss + vis_loss
 
-    return coord_loss + (vis_loss * 10.0)
-
-
-def generate_batches(num_batches=256, batch_size=1, window_size=256, is_training=True):
-    for _ in range(num_batches):
+def generate_batches(num_videos=256, batch_size=1, window_size=256, is_training=True):
+    for _ in range(num_videos):
         batch_frames = []
         batch_coords = []
         batch_vis = []
@@ -192,56 +140,40 @@ if __name__ == '__main__':
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
     model = TAPNext(image_size=MODEL_RES)
-
-    if hasattr(model, 'gradient_checkpointing_enable'):
-        model.gradient_checkpointing_enable()
-
     ckpt = torch.load(ckpt_path, map_location='cpu')
-
-    novo_state_dict = {}
-
-    for k, v in ckpt['state_dict'].items():
-        chave_limpa = k.replace('tapnext.', '').replace('bootstapnext.', '')
-        novo_state_dict[chave_limpa] = v
-
-    model.load_state_dict(novo_state_dict, strict=False)
+    model.load_state_dict({k.replace('tapnext.', ''): v for k, v in ckpt['state_dict'].items()})
 
     for param in model.parameters():
         param.requires_grad = False
 
-    print("Injetando LoRA nas camadas Lineares...")
-    inject_lora(model, r=8)
+    for name, param in model.named_parameters():
+        if "coordinate_head" in name or "visible_head" in name:
+            param.requires_grad = True
 
     model.to(device)
-
-    model.eval()
-    for module in model.modules():
-        if isinstance(module, LoRALinear):
-            module.train()
+    model.train()
 
     trainable_params = filter(lambda p: p.requires_grad, model.parameters())
 
-    optimizer = bnb.optim.PagedAdamW8bit(trainable_params, lr=1e-5, weight_decay=1e-4)
+    optimizer = AdamW(trainable_params, lr=1e-4, weight_decay=1e-3)
+    scaler = GradScaler('cuda')
 
-    epochs = 100
+    epochs = 50
     iterations_per_epoch = 200
+    window_size = 48
     total_steps = epochs * iterations_per_epoch
 
     warmup = LinearLR(optimizer, start_factor=0.1, total_iters=100)
-    cosine = CosineAnnealingLR(optimizer, T_max=total_steps - 100)
+    cosine = CosineAnnealingLR(optimizer, T_max=total_steps - 250)
     scheduler = SequentialLR(optimizer, schedulers=[warmup, cosine], milestones=[100])
 
-    scaler = GradScaler('cuda')
-
-    window_size = 10
-    acumulacao_passos = 4
     optimizer.zero_grad(set_to_none=True)
 
     for epoch in range(epochs):
-        print(f"--- Epoch {epoch + 1}/{epochs} ---")
+        print(f"Epoch {epoch + 1}/{epochs}")
         loss_acumulada = 0.0
 
-        gerador = generate_batches(num_batches=iterations_per_epoch, batch_size=1, window_size=window_size)
+        gerador = generate_batches(num_videos=iterations_per_epoch, batch_size=1, window_size=window_size)
 
         for step, (frames, coords, vis) in enumerate(gerador):
 
@@ -259,27 +191,25 @@ if __name__ == '__main__':
             with torch.amp.autocast(device_type='cuda', dtype=torch.bfloat16):
                 pred_coords, track_features, pred_vis_logits, _ = model(frames, query_points)
 
-                loss = tapnext_loss(pred_coords, pred_vis_logits, coords, vis.unsqueeze(-1))
-                loss = loss / acumulacao_passos
+                loss_val = tapnext_loss(pred_coords, pred_vis_logits, coords, vis.unsqueeze(-1))
 
-            scaler.scale(loss).backward()
+            scaler.scale(loss_val).backward()
 
-            if (step + 1) % acumulacao_passos == 0 or (step + 1) == iterations_per_epoch:
-                scaler.unscale_(optimizer)
-                torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
-                scaler.step(optimizer)
-                scaler.update()
-                scheduler.step()
-                optimizer.zero_grad(set_to_none=True)
+            scaler.unscale_(optimizer)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+            scaler.step(optimizer)
+            scaler.update()
+            scheduler.step()
+            optimizer.zero_grad(set_to_none=True)
 
-            loss_real = loss.item() * acumulacao_passos
+            loss_real = loss_val.item()
             loss_acumulada += loss_real
 
             if (step + 1) % 10 == 0:
                 print(f"Step [{step + 1}/{iterations_per_epoch}] | Loss: {loss_real:.4f}")
 
-            del frames, coords, vis, query_points, pred_coords, track_features, pred_vis_logits, loss
+            del frames, coords, vis, query_points, pred_coords, track_features, pred_vis_logits, loss_val
 
-        if (epoch + 1) % 5 == 0:
-            torch.save(model.state_dict(),
-                       f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnext++_{epoch + 1}_ckpt.pth")
+    save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnext++_head_only_ckpt.pth"
+    torch.save(model.state_dict(), save_path)
+    print(f"Model savedin: {save_path}")
