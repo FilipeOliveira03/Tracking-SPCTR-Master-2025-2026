@@ -24,15 +24,14 @@ from paths.get_path import *
 
 MODEL_RES = [256, 256]
 
-
 def get_random_sample(window_size=32, train_mode=True):
     alvo_span_frames = 1024
 
     type_tumor_list = get_type_tumor_list()
     number_video_list = get_number_video_list()
 
-    if '2' in number_video_list:
-        number_video_list.remove('2')
+    if '1' in number_video_list:
+        number_video_list.remove('1')
 
     random_tumor, random_video = random.randrange(len(type_tumor_list) - 1), random.randrange(
         len(number_video_list) - 1)
@@ -58,7 +57,15 @@ def get_random_sample(window_size=32, train_mode=True):
     if limite_seguro <= tamanho_recorte:
         return get_random_sample(window_size=window_size, train_mode=train_mode)
 
-    start_frame = random.randint(0, limite_seguro - tamanho_recorte - 1)
+    # GARANTIA: O start_frame TEM de ter o probe visível (visibility == 2 no CSV)
+    valid_start = False
+    tentativas = 0
+    while not valid_start and tentativas < 50:
+        start_frame = random.randint(0, limite_seguro - tamanho_recorte - 1)
+        if points_coords['visibility'].iloc[start_frame] == 2:
+            valid_start = True
+        tentativas += 1
+
     frames_train_paths = frames_raw[start_frame: start_frame + tamanho_recorte: passo][:window_size]
 
     frames_tensor = []
@@ -96,24 +103,41 @@ def get_random_sample(window_size=32, train_mode=True):
 
 
 def apply_augmentations(frames, coords, visibility, image_size=256):
-    shift_x = random.randint(0, image_size - 1)
-    shift_y = random.randint(0, image_size - 1)
+    shift_x = random.randint(-40, 40)
+    shift_y = random.randint(-40, 40)
 
-    frames_aug = torch.roll(frames, shifts=(shift_y, shift_x), dims=(2, 3))
+    # Translação real com preenchimento em vez do efeito roll
+    frames_aug = TF.affine(frames, angle=0, translate=(shift_x, shift_y), scale=1.0, shear=0)
 
     coords_aug = coords.clone()
+    coords_aug[..., 0] += shift_y
+    coords_aug[..., 1] += shift_x
 
-    coords_aug[..., 0] = (coords[..., 0] + shift_y) % image_size
-    coords_aug[..., 1] = (coords[..., 1] + shift_x) % image_size
+    # Verifica se a nova coordenada saiu do ecrã após a translação
+    out_of_bounds = (coords_aug[..., 0] < 0) | (coords_aug[..., 0] >= image_size) | \
+                    (coords_aug[..., 1] < 0) | (coords_aug[..., 1] >= image_size)
 
-    return frames_aug, coords_aug, visibility
+    visibility_aug = visibility.clone()
+    # Se saiu do ecrã, fica ocluída
+    visibility_aug[out_of_bounds] = 0.0
+
+    # Trancar as coordenadas dentro dos limites (mesmo ocluídas) para não dar erro
+    coords_aug[..., 0] = torch.clamp(coords_aug[..., 0], 0, image_size - 1)
+    coords_aug[..., 1] = torch.clamp(coords_aug[..., 1], 0, image_size - 1)
+
+    return frames_aug, coords_aug, visibility_aug
+
 
 def tapnext_loss(pred_coords, pred_vis_logits, target_coords, target_visibility):
     huber_loss = F.huber_loss(pred_coords, target_coords, reduction='none').mean(dim=-1)
-    weights = torch.where(target_visibility.squeeze(-1) == 1.0, 1.0, 0.2)
+
+    # Peso 0 para frames ocluídos, a loss da coordenada não deve ser penalizada se não o vemos
+    weights = torch.where(target_visibility.squeeze(-1) == 1.0, 1.0, 0.0)
+
     coord_loss = (huber_loss * weights).mean() * 0.1
     vis_loss = F.binary_cross_entropy_with_logits(pred_vis_logits, target_visibility)
     return coord_loss + vis_loss
+
 
 def generate_batches(num_videos=256, batch_size=1, window_size=256, is_training=True):
     for _ in range(num_videos):
@@ -150,6 +174,23 @@ if __name__ == '__main__':
         if "coordinate_head" in name or "visible_head" in name:
             param.requires_grad = True
 
+    layers_unfroze = 10
+
+    frozen_params = [name for name, param in model.named_parameters() if not param.requires_grad]
+
+    modules_backbone = []
+    for name in frozen_params:
+        layer_name = name.rsplit('.', 1)[0] if '.' in name else name
+        if layer_name not in modules_backbone:
+            modules_backbone.append(layer_name)
+
+    target_modules = modules_backbone[-layers_unfroze:]
+
+    for name, param in model.named_parameters():
+        layer_name = name.rsplit('.', 1)[0] if '.' in name else name
+        if layer_name in target_modules:
+            param.requires_grad = True
+
     model.to(device)
     model.train()
 
@@ -158,7 +199,7 @@ if __name__ == '__main__':
     optimizer = AdamW(trainable_params, lr=1e-4, weight_decay=1e-3)
     scaler = GradScaler('cuda')
 
-    epochs = 50
+    epochs = 100
     iterations_per_epoch = 200
     window_size = 48
     total_steps = epochs * iterations_per_epoch
@@ -166,8 +207,6 @@ if __name__ == '__main__':
     warmup = LinearLR(optimizer, start_factor=0.1, total_iters=100)
     cosine = CosineAnnealingLR(optimizer, T_max=total_steps - 250)
     scheduler = SequentialLR(optimizer, schedulers=[warmup, cosine], milestones=[100])
-
-    optimizer.zero_grad(set_to_none=True)
 
     for epoch in range(epochs):
         print(f"Epoch {epoch + 1}/{epochs}")
@@ -210,6 +249,12 @@ if __name__ == '__main__':
 
             del frames, coords, vis, query_points, pred_coords, track_features, pred_vis_logits, loss_val
 
-    save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnext++_head_only_ckpt.pth"
+        # Movido para FORA do loop iterativo dos steps
+        if epoch + 1 % 10 == 10:  # (Época 50, pois o índice começa em 0)
+            save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_{layers_unfroze}_layers_{epoch+1}epochs_ckpt.pth"
+            torch.save(model.state_dict(), save_path)
+            print(f"Model saved in: {save_path}")
+
+    save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_{layers_unfroze}_layers_100epochs_ckpt.pth"
     torch.save(model.state_dict(), save_path)
-    print(f"Model savedin: {save_path}")
+    print(f"Model saved in: {save_path}")
