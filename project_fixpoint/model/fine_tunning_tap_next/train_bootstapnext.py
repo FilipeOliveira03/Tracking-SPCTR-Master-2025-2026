@@ -251,12 +251,12 @@ if __name__ == '__main__':
 
             del frames, coords, vis, query_points, pred_coords, track_features, pred_vis_logits, loss_val
 
-            # Movido para FORA do loop iterativo dos steps
-            if epoch + 1 % 10 == 10:  # (Época 50, pois o índice começa em 0)
-                save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/bootstapnext/bootstapnext_{layers_unfroze}_layers_{epoch + 1}epochs_ckpt.pth"
-                torch.save(model.state_dict(), save_path)
-                print(f"Model saved in: {save_path}")
+        # Movido para FORA do loop iterativo dos steps
+        if (epoch + 1) % 10 == 00:  # (Época 50, pois o índice começa em 0)
+            save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/bootstapnext/bootstapnext_{layers_unfroze}_layers_{epoch + 1}epochs_ckpt.pth"
+            torch.save(model.state_dict(), save_path)
+            print(f"Model saved in: {save_path}")
 
-        save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/bootstapnext/bootstapnext_{layers_unfroze}_layers_100epochs_ckpt.pth"
-        torch.save(model.state_dict(), save_path)
-        print(f"Model saved in: {save_path}")
+    save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/bootstapnext/bootstapnext_{layers_unfroze}_layers_100epochs_ckpt.pth"
+    torch.save(model.state_dict(), save_path)
+    print(f"Model saved in: {save_path}")

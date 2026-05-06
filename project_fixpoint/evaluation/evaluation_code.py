@@ -10,9 +10,9 @@ models = [
     'bootstapnext', 'tapnextpp', f'bootstapnext_fine_tunned_{epochs}', f'tapnextpp_fine_tunned_{epochs}'
 ]
 
-model_name = models[3]
+model_name = models[0]
 
-type_tumor_idx, video_idx = 1, 2
+type_tumor_idx, video_idx = 1, 1
 
 predictions_path_csv = get_predictions_csv_path(model_name, type_tumor_idx, video_idx)
 ground_truth_path_csv = get_ground_truth_csv_path(type_tumor_idx, video_idx)

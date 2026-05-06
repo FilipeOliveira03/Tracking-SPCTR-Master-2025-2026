@@ -69,14 +69,12 @@ video_information = {
     }
 }
 
-model_name = 'bootstapnext'
-# model_name = 'tapnextpp_fine_tunned'
+model_name = 'bootstapnext_fine_tunned'
 
-type_tumor_idx, video_idx = 1,1
+type_tumor_idx, video_idx = 1, 1
 
 probe_frames_folder = get_raw_frames_path(type_tumor_idx, video_idx)
-ckpt_path = get_weights_tapnext()
-# ckpt_path = get_finetunning_weights_tapnextpp(50)
+ckpt_path = get_finetunning_weights_tapnext(model= model_name, epoch = 70)
 output_video_path = get_predictions_video_path(model_name, type_tumor_idx, video_idx)
 
 output_dir = os.path.dirname(output_video_path)
@@ -249,9 +247,10 @@ def run_tracking_only(model, video_tensor, query_points, chunk_size=32):
 
 if __name__ == "__main__":
     print("Initializing model")
-    model = TAPNext(image_size=MODEL_RES)
-    model = restore_model_from_jax_checkpoint(model, ckpt_path)
-    model = model.cuda().eval()
+    model = TAPNext(image_size=(256, 256))
+    ckpt = torch.load(ckpt_path, map_location='cpu')
+    model.load_state_dict({k.replace('tapnext.', ''): v for k, v in ckpt['state_dict'].items()})
+    model.cuda()
 
     # Passa a receber frame_files em vez das originais pesadas
     video_tensor, frame_files = load_frames(probe_frames_folder, MODEL_RES, INITIAL_FRAME)
