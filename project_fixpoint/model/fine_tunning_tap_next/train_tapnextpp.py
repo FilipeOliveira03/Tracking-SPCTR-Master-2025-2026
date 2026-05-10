@@ -113,16 +113,12 @@ def get_random_sample(window_size=32, train_mode=True, is_validation=False):
         number_video_list.remove('1')
 
     if is_validation:
-        # Força o uso do vídeo de validação: tumor 1, video 0
         random_tumor = 1
         random_video = 0
     else:
-        # Escolhe aleatoriamente para treino, mas exclui o vídeo de validação
         random_tumor = random.randrange(len(type_tumor_list) - 1)
         random_video = random.randrange(len(number_video_list) - 1)
 
-        # Continua a evitar o tumor 0/video 0 (tua lógica original)
-        # E também evita o tumor 1/video 0 (agora é exclusivo da validação)
         while (random_tumor == 0 and random_video == 0) or (random_tumor == 1 and random_video == 0):
             random_tumor = random.randrange(len(type_tumor_list) - 1)
             random_video = random.randrange(len(number_video_list) - 1)
@@ -248,14 +244,14 @@ if __name__ == '__main__':
     epoch_to_unfreeze = 15
     layers_unfroze_phase2 = 10
     iterations_per_epoch = 200
-    window_size = 32
+    window_size = 48
     accumulation_steps = 4
 
     total_effective_steps_phase1 = epoch_to_unfreeze * (iterations_per_epoch // accumulation_steps)
     scheduler = CosineAnnealingLR(optimizer, T_max=total_effective_steps_phase1)
 
-    best_val_error = float('inf')  # Regista o melhor erro de validação
-    val_iterations_per_epoch = 40  # Quantos recortes do vídeo de validação vamos testar por época
+    best_val_error = float('inf')
+    val_iterations_per_epoch = 40
 
     for epoch in range(epochs):
 
@@ -294,7 +290,7 @@ if __name__ == '__main__':
         phase_name = '1' if epoch < epoch_to_unfreeze else '2'
         print(f" Epoch {epoch + 1}/{epochs} | Phase: {phase_name}")
 
-        # --- FASE DE TREINO ---
+        # training fase
         model.train()
         accumulated_loss = 0.0
         accumulated_coord_loss = 0.0
@@ -361,9 +357,8 @@ if __name__ == '__main__':
                 accumulated_vis_loss = 0.0
                 accumulated_pixel_error = 0.0
 
-        # --- FASE DE VALIDAÇÃO ---
         print("\n--- Running Validation ---")
-        model.eval()  # Congela o modelo para não aprender
+        model.eval()
         val_loss_total = 0.0
         val_pixel_error_total = 0.0
 
@@ -401,21 +396,18 @@ if __name__ == '__main__':
 
         print(f" -> Validation Loss: {avg_val_loss:.4f} | Validation Mean Error: {avg_val_error:.2f} px")
 
-        # Guardar o melhor modelo baseado na validação!
         if avg_val_error < best_val_error:
             best_val_error = avg_val_error
             best_save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_BEST_MODEL.pth"
             torch.save(model.state_dict(), best_save_path)
             print(f" *** NEW BEST MODEL SAVED! (Error: {best_val_error:.2f} px) ***")
 
-        # --- CÓDIGO VISUAL DE DEBUG ---
         if (epoch + 1) % 5 == 0 or epoch == 0:
             print(f">>> [DEBUG] Opening validation for Epoch {epoch + 1}. Close the window to continue! <<<")
             show_debug_image(v_frames.permute(0, 1, 4, 2, 3), v_coords, v_vis,
                              title=f"Val Predictions Epoch {epoch + 1}", is_pred=True,
                              pred_coords=v_pred_coords)
 
-        # Guardar checkpoits de rotina a cada 5 épocas
         if (epoch + 1) % 5 == 0:
             num_layers_str = "0" if epoch < epoch_to_unfreeze else str(layers_unfroze_phase2)
             save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_{num_layers_str}_layers_{epoch + 1}epochs_ckpt.pth"

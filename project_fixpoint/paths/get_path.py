@@ -12,19 +12,22 @@ def get_weights_tapnext():
 def get_weights_tapnextpp():
     return '/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp_ckpt.pt'
 
+def get_finetunning_weights_tapnext_best(model : str):
+    return f'/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/{model}/tapnextpp_BEST_MODEL.pth'
+
 def get_finetunning_weights_tapnext(model : str, epoch: int, layers: int = 10):
     return f'/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/{model}/tapnextpp_{layers}_layers_{epoch}epochs_ckpt.pth'
 
 def get_raw_frames_path(type_tumor_idx: int,video_idx: int):
     return f'/media/public_data/datasets/internal/image/tracking/FixPoint/unannotated_data/frames/{get_type_tumor_list()[type_tumor_idx]}/raw_video_frames/{get_number_video_list()[video_idx]}'
 
-def get_predictions_video_path(model: str, type_tumor_idx: int,video_idx: int, epoch: int = None):
+def get_predictions_video_path(model: str, type_tumor_idx: int,video_idx: int, epoch = None):
     if epoch is not None:
         return f'/home/student/pythonproject_sem2/project_fixpoint/data/video/tracking_output/{model}/{epoch}/{get_type_tumor_list()[type_tumor_idx]}/{get_number_video_list()[video_idx]}/tracking_{get_type_tumor_list()[type_tumor_idx]}_{get_number_video_list()[video_idx]}.mp4'
     return f'/home/student/pythonproject_sem2/project_fixpoint/data/video/tracking_output/{model}/{get_type_tumor_list()[type_tumor_idx]}/{get_number_video_list()[video_idx]}/tracking_{get_type_tumor_list()[type_tumor_idx]}_{get_number_video_list()[video_idx]}.mp4'
 
 
-def get_predictions_csv_path(model: str, type_tumor_idx: int,video_idx: int, epoch: int = None):
+def get_predictions_csv_path(model: str, type_tumor_idx: int,video_idx: int, epoch = None):
     if epoch is not None:
         return f'/home/student/pythonproject_sem2/project_fixpoint/data/video/tracking_output/{model}/{epoch}/{get_type_tumor_list()[type_tumor_idx]}/{get_number_video_list()[video_idx]}/tracking_{get_type_tumor_list()[type_tumor_idx]}_{get_number_video_list()[video_idx]}_predictions.csv'
     return f'/home/student/pythonproject_sem2/project_fixpoint/data/video/tracking_output/{model}/{get_type_tumor_list()[type_tumor_idx]}/{get_number_video_list()[video_idx]}/tracking_{get_type_tumor_list()[type_tumor_idx]}_{get_number_video_list()[video_idx]}_predictions.csv'
