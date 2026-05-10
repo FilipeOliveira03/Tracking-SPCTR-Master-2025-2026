@@ -66,17 +66,27 @@ video_information = {
             'y': 729.95,
             'x': 1461.78,
         },
-    }
+    },
+    f'{type_tumor_list[0]}_{number_video_list[2]}' : { #large_round_specimen
+            'initial_frame' : 67,
+            'initial_point_y' : 676,
+            'initial_point_x' : 2047,
+    },
+    f'{type_tumor_list[1]}_{number_video_list[2]}' : { #small_specimen
+            'initial_frame' : 9,
+            'initial_point_y' : 160,
+            'initial_point_x' : 1996,
+    },
+
 }
 
 model_name = 'tapnextpp'
-# model_name = 'tapnextpp_fine_tunned'
+ckpt_path = get_weights_tapnextpp()
 
-type_tumor_idx, video_idx = 1, 1
+type_tumor_idx, video_idx = 0, 1
 
 probe_frames_folder = get_raw_frames_path(type_tumor_idx, video_idx)
-ckpt_path = get_weights_tapnextpp()
-# ckpt_path = get_finetunning_weights_tapnextpp(50)
+
 output_video_path = get_predictions_video_path(model_name, type_tumor_idx, video_idx)
 
 output_dir = os.path.dirname(output_video_path)
@@ -103,16 +113,13 @@ def load_frames(folder_path, model_res, start_frame=0):
 
     frames_np = []
 
-    # O OpenCV (cv2) lê matrizes mais depressa que o PIL
     print("A carregar frames para memória (apenas baixa resolução para o modelo)...")
     for f in tqdm.tqdm(frame_files):
         img_path = os.path.join(folder_path, f)
 
-        # Ler e converter para RGB
         img = cv2.imread(img_path)
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 
-        # Redimensionar apenas para o modelo e libertar o resto
         img_model = cv2.resize(img, model_res, interpolation=cv2.INTER_LINEAR)
         img_np = np.array(img_model, dtype=np.float32)
         img_np = (img_np / 127.5) - 1.0
@@ -148,7 +155,7 @@ def create_video(folder_path, frame_files, tracks, occluded, trail_tracks, trail
     scale_x = output_res[0] / model_res[0]
     scale_y = output_res[1] / model_res[1]
 
-    print(f"A ler imagens do disco e a renderizar o vídeo on-the-fly...")
+    print(f"Rendering video")
     for i in tqdm.tqdm(range(len(frame_files))):
         # Lemos a imagem original apenas quando precisamos dela, poupando 18GB de RAM
         img_path = os.path.join(folder_path, frame_files[i])
@@ -158,7 +165,6 @@ def create_video(folder_path, frame_files, tracks, occluded, trail_tracks, trail
         cv2.putText(frame, f'frame: {INITIAL_FRAME + i}', (20, 50),
                     cv2.FONT_HERSHEY_SIMPLEX, 1.2, (0, 255, 0), 2)
 
-        # 1. Desenhar o ponto principal (Probe)
         for p in range(num_points):
             radius = 5
             color = (0, 255, 0)
@@ -167,18 +173,15 @@ def create_video(folder_path, frame_files, tracks, occluded, trail_tracks, trail
                 y = int(tracks[p, i, 1] * scale_y)
                 cv2.circle(frame, (x, y), radius, color, -1)
 
-        # 2. Desenhar os pontos do Rasto (Trail) deixados pelo probe
         for t_idx in range(len(trail_starts)):
             drop_f, safe_f, static_x, static_y = trail_statics[t_idx]
 
-            # Fase 1: O ponto acabou de ser largado, congelado no ecrã à espera
             if drop_f <= i < safe_f:
                 tx = int(static_x * scale_x)
                 ty = int(static_y * scale_y)
                 cv2.circle(frame, (tx, ty), radius, (255, 255, 255), -1)
                 cv2.circle(frame, (tx, ty), radius, (0, 255, 0), 1)
 
-            # Fase 2: O delay terminou e o modelo TAPNext começou a rastrear o tecido
             elif i >= safe_f:
                 rel_i = i - safe_f
                 if not trail_occluded[t_idx][0, rel_i]:
@@ -187,7 +190,6 @@ def create_video(folder_path, frame_files, tracks, occluded, trail_tracks, trail
                     cv2.circle(frame, (tx, ty), radius, (255, 255, 255), -1)
                     cv2.circle(frame, (tx, ty), radius, (0, 255, 0), 1)
 
-        # 3. Desenhar os 5 pontos estáticos de avaliação (A vermelho para distinguir)
         for e_idx in range(len(eval_tracks)):
             if not eval_occluded[e_idx][0, i]:
                 ex = int(eval_tracks[e_idx][0, i, 0] * scale_x)
@@ -202,9 +204,6 @@ def create_video(folder_path, frame_files, tracks, occluded, trail_tracks, trail
 
 
 def run_tracking_only(model, video_tensor, query_points, chunk_size=32):
-    """
-    Versão otimizada que processa blocos de frames (chunk_size) em vez de 1 a 1.
-    """
     with torch.no_grad():
         with torch.amp.autocast('cuda', dtype=torch.float16, enabled=True):
             total_frames = video_tensor.shape[1]
@@ -219,8 +218,6 @@ def run_tracking_only(model, video_tensor, query_points, chunk_size=32):
             out_tracks = [pred_tracks.cpu()]
             out_visible = [pred_visible.cpu()]
 
-            # 2. Processa o resto do vídeo aos blocos (ex: de 64 em 64 frames)
-            # Isto reduz o número de chamadas ao modelo em 64x!
             for start_frame in tqdm.tqdm(range(first_chunk_size, total_frames, chunk_size), desc="Tracking blocks",
                                          leave=False):
                 end_frame = min(start_frame + chunk_size, total_frames)
@@ -251,10 +248,14 @@ if __name__ == "__main__":
     print("Initializing model")
     model = TAPNext(image_size=(256, 256))
     ckpt = torch.load(ckpt_path, map_location='cpu')
-    model.load_state_dict({k.replace('tapnext.', ''): v for k, v in ckpt['state_dict'].items()})
-    model.cuda()
 
-    # Passa a receber frame_files em vez das originais pesadas
+    state_dict_to_load = ckpt['state_dict'] if isinstance(ckpt, dict) and 'state_dict' in ckpt else ckpt
+    model.load_state_dict({k.replace('tapnext.', ''): v for k, v in state_dict_to_load.items()})
+
+    model.cuda()
+    model.eval()
+
+
     video_tensor, frame_files = load_frames(probe_frames_folder, MODEL_RES, INITIAL_FRAME)
     video_tensor = video_tensor.cuda()
 
@@ -267,19 +268,14 @@ if __name__ == "__main__":
 
     total_frames = video_tensor.shape[1]
 
-    # ==========================================================
-    # PASSO 1: Preparar TODAS as queries iniciais numa só Batch
-    # (Índice 0 = Probe; Índices 1 a 5 = Pontos de Avaliação)
-    # ==========================================================
     curr_y = initial_point_y * scale_y_model
     curr_x = initial_point_x * scale_x_model
 
-    points_to_track = [(curr_y, curr_x)]  # Inicializar lista com o probe na primeira posição
+    points_to_track = [(curr_y, curr_x)]
 
     current_video_key = f'{type_tumor_list[type_tumor_idx]}_{number_video_list[video_idx]}'
     current_video_info = video_information.get(current_video_key, {})
 
-    # Extrair os 5 pontos de avaliação e adicionar à lista
     for pt_idx in range(1, 6):
         pt_key = f'point_{pt_idx}'
         if pt_key in current_video_info:
@@ -287,7 +283,7 @@ if __name__ == "__main__":
             raw_x = current_video_info[pt_key]['x']
             points_to_track.append((raw_y * scale_y_model, raw_x * scale_x_model))
 
-    num_queries = len(points_to_track)  # Tipicamente 6 (1 probe + 5 eval)
+    num_queries = len(points_to_track)
 
     list_tracks = []
     list_occluded = []
@@ -305,33 +301,29 @@ if __name__ == "__main__":
 
         print(f"processing from: {start_idx} until {end_idx}")
 
-        # Gerar o tensor agrupado (batch) com todas as coordenadas atuais
         query_points = generate_multi_query_points(points_to_track).cuda()
 
         video_chunk = video_tensor[:, start_idx: end_idx]
 
-        # Passar todos os 6 pontos de uma só vez
         tracks_chunk, occluded_chunk = run_tracking_only(model, video_chunk, query_points)
 
         if end_idx < total_frames:
             list_tracks.append(tracks_chunk[:, :step])
             list_occluded.append(occluded_chunk[:, :step])
 
-            # Atualizar as coordenadas de TODOS os pontos para a próxima janela
             points_to_track = []
             for q in range(num_queries):
                 last_x = tracks_chunk[q, step, 0]
                 last_y = tracks_chunk[q, step, 1]
-                points_to_track.append((last_y, last_x))  # Assegurar que mantemos o formato (y, x)
+                points_to_track.append((last_y, last_x))
         else:
             list_tracks.append(tracks_chunk)
             list_occluded.append(occluded_chunk)
 
-    # Juntar os resultados de todas as janelas
-    final_all_tracks = np.concatenate(list_tracks, axis=1)  # Formato: [num_queries, total_frames, 2]
-    final_all_occluded = np.concatenate(list_occluded, axis=1)  # Formato: [num_queries, total_frames]
 
-    # Separar os resultados do Probe (Índice 0) dos pontos de avaliação (Índices 1 a 5)
+    final_all_tracks = np.concatenate(list_tracks, axis=1)
+    final_all_occluded = np.concatenate(list_occluded, axis=1)
+
     final_tracks = final_all_tracks[0:1]
     final_occluded = final_all_occluded[0:1]
 
@@ -340,16 +332,12 @@ if __name__ == "__main__":
 
     print(f"Tracking done.")
 
-    # ==========================================================
-    # PASSO 2: Rastrear os pontos deixados no tecido (Trail)
-    # ==========================================================
-    print("\nA calcular o movimento do rasto (trail) no tecido...")
+
     trail_tracks_list = []
     trail_occl_list = []
     trail_start_frames = []
-    trail_static_frames = []  # NOVO: Guarda os frames em que o ponto fica "à espera"
+    trail_static_frames = []
 
-    # O range agora começa no frame 0 para garantir um ponto logo no início do vídeo
     for drop_frame in range(0, total_frames, POINT_MARKING_RANGE):
         if final_occluded[0, drop_frame]:
             continue
@@ -357,17 +345,13 @@ if __name__ == "__main__":
         qx = final_tracks[0, drop_frame, 0]
         qy = final_tracks[0, drop_frame, 1]
 
-        # Lógica de Delay por frames
         safe_frame = drop_frame + FRAME_DELAY
 
-        # Se o safe_frame passar do limite do vídeo, ignoramos
         if safe_frame >= total_frames:
             continue
 
-        # Aqui usamos o `generate_first_single_query_point` porque cada ponto do rasto é tratado individualmente
         q_tensor = generate_first_single_query_point(qy, qx).cuda()
 
-        # O vídeo agora é cortado a partir do safe_frame
         video_slice = video_tensor[:, safe_frame:]
 
         t_tracks, t_occl = run_tracking_only(model, video_slice, q_tensor)
@@ -376,9 +360,7 @@ if __name__ == "__main__":
         trail_occl_list.append(t_occl)
         trail_start_frames.append(safe_frame)
 
-        # Guardamos a informação para poder desenhar o ponto parado no create_video
         trail_static_frames.append((drop_frame, safe_frame, qx, qy))
-    # ==========================================================
 
     csv_output_path = output_video_path.replace('.mp4', '_predictions.csv')
     results = []
@@ -386,7 +368,6 @@ if __name__ == "__main__":
     scale_x = OUTPUT_RES[0] / MODEL_RES[0]
     scale_y = OUTPUT_RES[1] / MODEL_RES[1]
 
-    # Guardar no CSV apenas os dados do probe principal
     for i in range(final_tracks.shape[1]):
         pred_x_scaled = final_tracks[0, i, 0] * scale_x
         pred_y_scaled = final_tracks[0, i, 1] * scale_y
@@ -404,9 +385,8 @@ if __name__ == "__main__":
     df_preds = pd.DataFrame(results)
     df_preds.to_csv(csv_output_path, index=False)
     print(f"Predictions saved on: {csv_output_path}")
-    # ---------------------------------------
 
-    # Atualiza a chamada para passar a pasta e os nomes dos ficheiros, poupando a RAM!
+
     create_video(probe_frames_folder, frame_files, final_tracks, final_occluded,
                  trail_tracks_list, trail_occl_list, trail_start_frames, trail_static_frames,
                  eval_tracks_list, eval_occl_list,

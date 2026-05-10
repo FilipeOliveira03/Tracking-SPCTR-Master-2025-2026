@@ -1,0 +1,2250 @@
+nohup: ignoring input
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1778273205.558998  303016 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1778273207.055731  303016 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+
+Epoch 1/100 | Fase: 1
+>>> [DEBUG] A abrir imagem de Input. Fecha a janela para começar o treino! <<<
+Step [10/200] | Total Loss: 1.0514 (Coord: 0.5896) | Erro Médio: 9.77 px
+Step [20/200] | Total Loss: 1.0680 (Coord: 0.5515) | Erro Médio: 9.54 px
+Step [30/200] | Total Loss: 1.1308 (Coord: 0.8992) | Erro Médio: 14.63 px
+Step [40/200] | Total Loss: 0.6691 (Coord: 0.3559) | Erro Médio: 7.02 px
+Step [50/200] | Total Loss: 0.6337 (Coord: 0.3687) | Erro Médio: 6.67 px
+Step [60/200] | Total Loss: 0.6844 (Coord: 0.3502) | Erro Médio: 6.16 px
+Step [70/200] | Total Loss: 0.5637 (Coord: 0.4079) | Erro Médio: 7.17 px
+Step [80/200] | Total Loss: 1.0275 (Coord: 0.7041) | Erro Médio: 12.27 px
+Step [90/200] | Total Loss: 0.7882 (Coord: 0.5064) | Erro Médio: 9.38 px
+Step [100/200] | Total Loss: 0.5809 (Coord: 0.4180) | Erro Médio: 7.03 px
+Step [110/200] | Total Loss: 0.7157 (Coord: 0.4496) | Erro Médio: 7.80 px
+Step [120/200] | Total Loss: 0.3583 (Coord: 0.1867) | Erro Médio: 3.88 px
+Step [130/200] | Total Loss: 1.1314 (Coord: 0.9015) | Erro Médio: 14.83 px
+Step [140/200] | Total Loss: 0.4105 (Coord: 0.2740) | Erro Médio: 5.25 px
+Step [150/200] | Total Loss: 0.3626 (Coord: 0.2327) | Erro Médio: 4.34 px
+Step [160/200] | Total Loss: 0.3271 (Coord: 0.1334) | Erro Médio: 2.75 px
+Step [170/200] | Total Loss: 0.5104 (Coord: 0.3353) | Erro Médio: 5.77 px
+Step [180/200] | Total Loss: 0.3683 (Coord: 0.2071) | Erro Médio: 4.05 px
+Step [190/200] | Total Loss: 0.5205 (Coord: 0.2526) | Erro Médio: 4.72 px
+Step [200/200] | Total Loss: 0.3829 (Coord: 0.2059) | Erro Médio: 3.76 px
+>>> [DEBUG] A abrir validação da Época 1. Fecha a janela para continuar! <<<
+
+Epoch 2/100 | Fase: 1
+Step [10/200] | Total Loss: 0.4509 (Coord: 0.2620) | Erro Médio: 4.86 px
+Step [20/200] | Total Loss: 0.8625 (Coord: 0.5614) | Erro Médio: 10.56 px
+Step [30/200] | Total Loss: 0.3391 (Coord: 0.2234) | Erro Médio: 4.30 px
+Step [40/200] | Total Loss: 0.8094 (Coord: 0.5571) | Erro Médio: 9.72 px
+Step [50/200] | Total Loss: 0.4638 (Coord: 0.2172) | Erro Médio: 3.90 px
+Step [60/200] | Total Loss: 0.5561 (Coord: 0.3818) | Erro Médio: 7.01 px
+Step [70/200] | Total Loss: 0.8351 (Coord: 0.7177) | Erro Médio: 12.18 px
+Step [80/200] | Total Loss: 0.5439 (Coord: 0.4290) | Erro Médio: 7.71 px
+Step [90/200] | Total Loss: 0.2447 (Coord: 0.1050) | Erro Médio: 2.28 px
+Step [100/200] | Total Loss: 0.3359 (Coord: 0.2594) | Erro Médio: 5.06 px
+Step [110/200] | Total Loss: 0.2518 (Coord: 0.0873) | Erro Médio: 2.00 px
+Step [120/200] | Total Loss: 0.5581 (Coord: 0.4521) | Erro Médio: 8.06 px
+Step [130/200] | Total Loss: 0.4307 (Coord: 0.3027) | Erro Médio: 5.55 px
+Step [140/200] | Total Loss: 0.3520 (Coord: 0.2354) | Erro Médio: 4.68 px
+Step [150/200] | Total Loss: 0.4337 (Coord: 0.3577) | Erro Médio: 6.69 px
+Step [160/200] | Total Loss: 0.5661 (Coord: 0.3713) | Erro Médio: 6.92 px
+Step [170/200] | Total Loss: 0.6634 (Coord: 0.5282) | Erro Médio: 9.31 px
+Step [180/200] | Total Loss: 0.5661 (Coord: 0.3030) | Erro Médio: 6.13 px
+Step [190/200] | Total Loss: 0.3414 (Coord: 0.2308) | Erro Médio: 4.55 px
+Step [200/200] | Total Loss: 0.5048 (Coord: 0.2825) | Erro Médio: 5.26 px
+
+Epoch 3/100 | Fase: 1
+Step [10/200] | Total Loss: 0.4580 (Coord: 0.2882) | Erro Médio: 5.40 px
+Step [20/200] | Total Loss: 0.2507 (Coord: 0.1450) | Erro Médio: 2.79 px
+Step [30/200] | Total Loss: 0.2309 (Coord: 0.1167) | Erro Médio: 2.70 px
+Step [40/200] | Total Loss: 0.2006 (Coord: 0.0564) | Erro Médio: 1.47 px
+Step [50/200] | Total Loss: 0.6311 (Coord: 0.4034) | Erro Médio: 7.35 px
+Step [60/200] | Total Loss: 0.5212 (Coord: 0.4085) | Erro Médio: 7.42 px
+Step [70/200] | Total Loss: 0.2914 (Coord: 0.2045) | Erro Médio: 4.11 px
+Step [80/200] | Total Loss: 0.1565 (Coord: 0.0743) | Erro Médio: 1.81 px
+Step [90/200] | Total Loss: 0.1396 (Coord: 0.0668) | Erro Médio: 1.67 px
+Step [100/200] | Total Loss: 0.2878 (Coord: 0.2381) | Erro Médio: 4.10 px
+Step [110/200] | Total Loss: 0.1633 (Coord: 0.0767) | Erro Médio: 1.76 px
+Step [120/200] | Total Loss: 0.6416 (Coord: 0.5198) | Erro Médio: 9.55 px
+Step [130/200] | Total Loss: 0.1787 (Coord: 0.1162) | Erro Médio: 2.41 px
+Step [140/200] | Total Loss: 1.0719 (Coord: 0.6664) | Erro Médio: 12.03 px
+Step [150/200] | Total Loss: 0.1941 (Coord: 0.1663) | Erro Médio: 3.33 px
+Step [160/200] | Total Loss: 0.3408 (Coord: 0.2546) | Erro Médio: 5.02 px
+Step [170/200] | Total Loss: 0.3858 (Coord: 0.2989) | Erro Médio: 5.43 px
+Step [180/200] | Total Loss: 0.4013 (Coord: 0.2937) | Erro Médio: 5.77 px
+Step [190/200] | Total Loss: 0.2867 (Coord: 0.2073) | Erro Médio: 3.74 px
+Step [200/200] | Total Loss: 0.3057 (Coord: 0.1831) | Erro Médio: 3.86 px
+
+Epoch 4/100 | Fase: 1
+Step [10/200] | Total Loss: 0.6750 (Coord: 0.5982) | Erro Médio: 10.28 px
+Step [20/200] | Total Loss: 0.3853 (Coord: 0.3203) | Erro Médio: 5.89 px
+Step [30/200] | Total Loss: 0.2575 (Coord: 0.1721) | Erro Médio: 3.74 px
+Step [40/200] | Total Loss: 0.5849 (Coord: 0.3851) | Erro Médio: 7.33 px
+Step [50/200] | Total Loss: 0.1433 (Coord: 0.0815) | Erro Médio: 1.96 px
+Step [60/200] | Total Loss: 0.6044 (Coord: 0.5433) | Erro Médio: 10.22 px
+Step [70/200] | Total Loss: 0.2088 (Coord: 0.1509) | Erro Médio: 2.87 px
+Step [80/200] | Total Loss: 0.9127 (Coord: 0.6401) | Erro Médio: 11.43 px
+Step [90/200] | Total Loss: 0.2200 (Coord: 0.1407) | Erro Médio: 2.94 px
+Step [100/200] | Total Loss: 0.3406 (Coord: 0.2569) | Erro Médio: 4.97 px
+Step [110/200] | Total Loss: 0.6943 (Coord: 0.5247) | Erro Médio: 9.53 px
+Step [120/200] | Total Loss: 0.3058 (Coord: 0.1916) | Erro Médio: 3.99 px
+Step [130/200] | Total Loss: 0.5839 (Coord: 0.4737) | Erro Médio: 8.09 px
+Step [140/200] | Total Loss: 0.4980 (Coord: 0.3809) | Erro Médio: 7.41 px
+Step [150/200] | Total Loss: 0.3121 (Coord: 0.2340) | Erro Médio: 4.55 px
+Step [160/200] | Total Loss: 0.1723 (Coord: 0.0943) | Erro Médio: 2.13 px
+Step [170/200] | Total Loss: 0.1288 (Coord: 0.0784) | Erro Médio: 1.83 px
+Step [180/200] | Total Loss: 0.4354 (Coord: 0.2850) | Erro Médio: 5.81 px
+Step [190/200] | Total Loss: 0.1385 (Coord: 0.0723) | Erro Médio: 1.74 px
+Step [200/200] | Total Loss: 0.7269 (Coord: 0.6118) | Erro Médio: 10.45 px
+
+Epoch 5/100 | Fase: 1
+Step [10/200] | Total Loss: 0.4181 (Coord: 0.3554) | Erro Médio: 6.60 px
+Step [20/200] | Total Loss: 0.4319 (Coord: 0.2979) | Erro Médio: 5.75 px
+Step [30/200] | Total Loss: 0.1016 (Coord: 0.0810) | Erro Médio: 1.88 px
+Step [40/200] | Total Loss: 0.1349 (Coord: 0.0583) | Erro Médio: 1.50 px
+Step [50/200] | Total Loss: 0.3867 (Coord: 0.3179) | Erro Médio: 5.66 px
+Step [60/200] | Total Loss: 0.6309 (Coord: 0.5161) | Erro Médio: 9.83 px
+Step [70/200] | Total Loss: 0.3087 (Coord: 0.2201) | Erro Médio: 4.42 px
+Step [80/200] | Total Loss: 0.3558 (Coord: 0.3124) | Erro Médio: 6.12 px
+Step [90/200] | Total Loss: 0.2906 (Coord: 0.1221) | Erro Médio: 2.59 px
+Step [100/200] | Total Loss: 0.2478 (Coord: 0.1500) | Erro Médio: 3.17 px
+Step [110/200] | Total Loss: 0.1499 (Coord: 0.0785) | Erro Médio: 1.88 px
+Step [120/200] | Total Loss: 0.2339 (Coord: 0.1697) | Erro Médio: 3.16 px
+Step [130/200] | Total Loss: 0.1445 (Coord: 0.0730) | Erro Médio: 1.75 px
+Step [140/200] | Total Loss: 0.3007 (Coord: 0.2289) | Erro Médio: 4.70 px
+Step [150/200] | Total Loss: 0.1601 (Coord: 0.0802) | Erro Médio: 1.80 px
+Step [160/200] | Total Loss: 0.1917 (Coord: 0.0845) | Erro Médio: 1.98 px
+Step [170/200] | Total Loss: 0.2361 (Coord: 0.1739) | Erro Médio: 3.62 px
+Step [180/200] | Total Loss: 0.1945 (Coord: 0.0916) | Erro Médio: 2.12 px
+Step [190/200] | Total Loss: 0.1695 (Coord: 0.1366) | Erro Médio: 2.64 px
+Step [200/200] | Total Loss: 0.2619 (Coord: 0.2171) | Erro Médio: 4.25 px
+>>> [DEBUG] A abrir validação da Época 5. Fecha a janela para continuar! <<<
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_0_layers_5epochs_ckpt.pth
+
+Epoch 6/100 | Fase: 1
+Step [10/200] | Total Loss: 0.2481 (Coord: 0.2012) | Erro Médio: 3.89 px
+Step [20/200] | Total Loss: 0.1920 (Coord: 0.1372) | Erro Médio: 2.64 px
+Step [30/200] | Total Loss: 0.1613 (Coord: 0.0940) | Erro Médio: 2.03 px
+Step [40/200] | Total Loss: 0.1850 (Coord: 0.0649) | Erro Médio: 1.63 px
+Step [50/200] | Total Loss: 0.1114 (Coord: 0.0799) | Erro Médio: 1.82 px
+Step [60/200] | Total Loss: 0.2721 (Coord: 0.1738) | Erro Médio: 3.37 px
+Step [70/200] | Total Loss: 0.2504 (Coord: 0.2142) | Erro Médio: 4.15 px
+Step [80/200] | Total Loss: 0.2272 (Coord: 0.1133) | Erro Médio: 2.52 px
+Step [90/200] | Total Loss: 0.2349 (Coord: 0.1055) | Erro Médio: 2.35 px
+Step [100/200] | Total Loss: 0.1444 (Coord: 0.0625) | Erro Médio: 1.58 px
+Step [110/200] | Total Loss: 0.2219 (Coord: 0.1198) | Erro Médio: 2.48 px
+Step [120/200] | Total Loss: 0.3959 (Coord: 0.3398) | Erro Médio: 6.39 px
+Step [130/200] | Total Loss: 0.3595 (Coord: 0.2672) | Erro Médio: 4.95 px
+Step [140/200] | Total Loss: 0.2637 (Coord: 0.2214) | Erro Médio: 4.35 px
+Step [150/200] | Total Loss: 0.2728 (Coord: 0.2129) | Erro Médio: 4.26 px
+Step [160/200] | Total Loss: 0.3108 (Coord: 0.2025) | Erro Médio: 4.23 px
+Step [170/200] | Total Loss: 0.1083 (Coord: 0.0448) | Erro Médio: 1.26 px
+Step [180/200] | Total Loss: 0.2279 (Coord: 0.1319) | Erro Médio: 2.72 px
+Step [190/200] | Total Loss: 0.2208 (Coord: 0.1609) | Erro Médio: 3.14 px
+Step [200/200] | Total Loss: 0.1730 (Coord: 0.0948) | Erro Médio: 2.08 px
+
+Epoch 7/100 | Fase: 1
+Step [10/200] | Total Loss: 0.2453 (Coord: 0.2083) | Erro Médio: 4.00 px
+Step [20/200] | Total Loss: 0.3621 (Coord: 0.2351) | Erro Médio: 4.98 px
+Step [30/200] | Total Loss: 0.2930 (Coord: 0.2356) | Erro Médio: 4.44 px
+Step [40/200] | Total Loss: 0.2398 (Coord: 0.1671) | Erro Médio: 3.39 px
+Step [50/200] | Total Loss: 0.5444 (Coord: 0.3640) | Erro Médio: 7.26 px
+Step [60/200] | Total Loss: 0.4835 (Coord: 0.3294) | Erro Médio: 6.17 px
+Step [70/200] | Total Loss: 0.2539 (Coord: 0.2169) | Erro Médio: 4.31 px
+Step [80/200] | Total Loss: 0.5676 (Coord: 0.4930) | Erro Médio: 8.67 px
+Step [90/200] | Total Loss: 0.0812 (Coord: 0.0348) | Erro Médio: 1.07 px
+Step [100/200] | Total Loss: 0.1687 (Coord: 0.0986) | Erro Médio: 2.28 px
+Step [110/200] | Total Loss: 0.2902 (Coord: 0.2517) | Erro Médio: 4.98 px
+Step [120/200] | Total Loss: 0.2769 (Coord: 0.2049) | Erro Médio: 4.09 px
+Step [130/200] | Total Loss: 0.1680 (Coord: 0.0479) | Erro Médio: 1.29 px
+Step [140/200] | Total Loss: 0.2484 (Coord: 0.2285) | Erro Médio: 4.31 px
+Step [150/200] | Total Loss: 0.1146 (Coord: 0.0570) | Erro Médio: 1.43 px
+Step [160/200] | Total Loss: 0.2171 (Coord: 0.1830) | Erro Médio: 3.41 px
+Step [170/200] | Total Loss: 0.2214 (Coord: 0.1271) | Erro Médio: 2.63 px
+Step [180/200] | Total Loss: 0.2942 (Coord: 0.1729) | Erro Médio: 3.34 px
+Step [190/200] | Total Loss: 0.2165 (Coord: 0.1658) | Erro Médio: 3.22 px
+Step [200/200] | Total Loss: 0.1765 (Coord: 0.1224) | Erro Médio: 2.68 px
+
+Epoch 8/100 | Fase: 1
+Step [10/200] | Total Loss: 0.4185 (Coord: 0.3450) | Erro Médio: 6.41 px
+Step [20/200] | Total Loss: 0.1537 (Coord: 0.0809) | Erro Médio: 1.94 px
+Step [30/200] | Total Loss: 0.1843 (Coord: 0.1214) | Erro Médio: 2.60 px
+Step [40/200] | Total Loss: 0.2106 (Coord: 0.1721) | Erro Médio: 3.41 px
+Step [50/200] | Total Loss: 0.3312 (Coord: 0.2030) | Erro Médio: 4.07 px
+Step [60/200] | Total Loss: 0.3743 (Coord: 0.2699) | Erro Médio: 5.41 px
+Step [70/200] | Total Loss: 0.1564 (Coord: 0.0580) | Erro Médio: 1.50 px
+Step [80/200] | Total Loss: 0.2568 (Coord: 0.2090) | Erro Médio: 3.88 px
+Step [90/200] | Total Loss: 0.6667 (Coord: 0.4576) | Erro Médio: 8.08 px
+Step [100/200] | Total Loss: 0.0931 (Coord: 0.0383) | Erro Médio: 1.11 px
+Step [110/200] | Total Loss: 0.2336 (Coord: 0.1933) | Erro Médio: 3.93 px
+Step [120/200] | Total Loss: 0.1909 (Coord: 0.1435) | Erro Médio: 3.13 px
+Step [130/200] | Total Loss: 0.2031 (Coord: 0.1042) | Erro Médio: 2.19 px
+Step [140/200] | Total Loss: 0.1027 (Coord: 0.0315) | Erro Médio: 0.99 px
+Step [150/200] | Total Loss: 0.5862 (Coord: 0.4379) | Erro Médio: 8.07 px
+Step [160/200] | Total Loss: 0.0853 (Coord: 0.0358) | Erro Médio: 1.06 px
+Step [170/200] | Total Loss: 0.3290 (Coord: 0.1500) | Erro Médio: 3.17 px
+Step [180/200] | Total Loss: 0.1069 (Coord: 0.0682) | Erro Médio: 1.61 px
+Step [190/200] | Total Loss: 0.1221 (Coord: 0.0598) | Erro Médio: 1.49 px
+Step [200/200] | Total Loss: 0.1909 (Coord: 0.0942) | Erro Médio: 2.12 px
+
+Epoch 9/100 | Fase: 1
+Step [10/200] | Total Loss: 0.6042 (Coord: 0.5474) | Erro Médio: 9.88 px
+Step [20/200] | Total Loss: 0.1534 (Coord: 0.0527) | Erro Médio: 1.36 px
+Step [30/200] | Total Loss: 0.1328 (Coord: 0.1185) | Erro Médio: 2.53 px
+Step [40/200] | Total Loss: 0.2079 (Coord: 0.1218) | Erro Médio: 2.58 px
+Step [50/200] | Total Loss: 0.2075 (Coord: 0.1633) | Erro Médio: 3.28 px
+Step [60/200] | Total Loss: 0.1267 (Coord: 0.0922) | Erro Médio: 1.87 px
+Step [70/200] | Total Loss: 0.2299 (Coord: 0.2084) | Erro Médio: 4.02 px
+Step [80/200] | Total Loss: 0.1617 (Coord: 0.1171) | Erro Médio: 2.49 px
+Step [90/200] | Total Loss: 0.2043 (Coord: 0.1067) | Erro Médio: 2.37 px
+Step [100/200] | Total Loss: 0.2431 (Coord: 0.1212) | Erro Médio: 2.62 px
+Step [110/200] | Total Loss: 0.2157 (Coord: 0.1503) | Erro Médio: 3.07 px
+Step [120/200] | Total Loss: 0.1365 (Coord: 0.1027) | Erro Médio: 2.23 px
+Step [130/200] | Total Loss: 0.0847 (Coord: 0.0344) | Erro Médio: 1.03 px
+Step [140/200] | Total Loss: 0.2069 (Coord: 0.0872) | Erro Médio: 2.00 px
+Step [150/200] | Total Loss: 0.1117 (Coord: 0.0585) | Erro Médio: 1.51 px
+Step [160/200] | Total Loss: 0.1288 (Coord: 0.1118) | Erro Médio: 2.32 px
+Step [170/200] | Total Loss: 0.2274 (Coord: 0.1675) | Erro Médio: 3.41 px
+Step [180/200] | Total Loss: 0.1860 (Coord: 0.1124) | Erro Médio: 2.41 px
+Step [190/200] | Total Loss: 0.1448 (Coord: 0.0552) | Erro Médio: 1.46 px
+Step [200/200] | Total Loss: 0.2883 (Coord: 0.2311) | Erro Médio: 4.42 px
+
+Epoch 10/100 | Fase: 1
+Step [10/200] | Total Loss: 0.1066 (Coord: 0.0598) | Erro Médio: 1.45 px
+Step [20/200] | Total Loss: 0.3042 (Coord: 0.2018) | Erro Médio: 4.13 px
+Step [30/200] | Total Loss: 0.2782 (Coord: 0.1529) | Erro Médio: 3.08 px
+Step [40/200] | Total Loss: 0.1618 (Coord: 0.1174) | Erro Médio: 2.53 px
+Step [50/200] | Total Loss: 0.1793 (Coord: 0.1342) | Erro Médio: 2.73 px
+Step [60/200] | Total Loss: 0.1467 (Coord: 0.0894) | Erro Médio: 1.98 px
+Step [70/200] | Total Loss: 0.3174 (Coord: 0.2057) | Erro Médio: 4.26 px
+Step [80/200] | Total Loss: 0.1571 (Coord: 0.0885) | Erro Médio: 1.95 px
+Step [90/200] | Total Loss: 0.2960 (Coord: 0.2376) | Erro Médio: 4.50 px
+Step [100/200] | Total Loss: 0.3054 (Coord: 0.2299) | Erro Médio: 4.30 px
+Step [110/200] | Total Loss: 0.1661 (Coord: 0.1331) | Erro Médio: 2.61 px
+Step [120/200] | Total Loss: 0.2070 (Coord: 0.1286) | Erro Médio: 2.67 px
+Step [130/200] | Total Loss: 0.2643 (Coord: 0.2028) | Erro Médio: 3.98 px
+Step [140/200] | Total Loss: 0.3132 (Coord: 0.2230) | Erro Médio: 4.00 px
+Step [150/200] | Total Loss: 0.1124 (Coord: 0.0631) | Erro Médio: 1.57 px
+Step [160/200] | Total Loss: 0.2729 (Coord: 0.2209) | Erro Médio: 4.23 px
+Step [170/200] | Total Loss: 0.2150 (Coord: 0.1574) | Erro Médio: 3.11 px
+Step [180/200] | Total Loss: 0.1371 (Coord: 0.1087) | Erro Médio: 2.41 px
+Step [190/200] | Total Loss: 0.0770 (Coord: 0.0513) | Erro Médio: 1.39 px
+Step [200/200] | Total Loss: 0.2606 (Coord: 0.1510) | Erro Médio: 3.09 px
+>>> [DEBUG] A abrir validação da Época 10. Fecha a janela para continuar! <<<
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_0_layers_10epochs_ckpt.pth
+
+Epoch 11/100 | Fase: 1
+Step [10/200] | Total Loss: 0.0753 (Coord: 0.0501) | Erro Médio: 1.32 px
+Step [20/200] | Total Loss: 0.2558 (Coord: 0.1825) | Erro Médio: 3.70 px
+Step [30/200] | Total Loss: 0.1354 (Coord: 0.0885) | Erro Médio: 2.09 px
+Step [40/200] | Total Loss: 0.1487 (Coord: 0.0883) | Erro Médio: 2.11 px
+Step [50/200] | Total Loss: 0.1783 (Coord: 0.1225) | Erro Médio: 2.56 px
+Step [60/200] | Total Loss: 0.1367 (Coord: 0.0972) | Erro Médio: 2.20 px
+Step [70/200] | Total Loss: 0.2952 (Coord: 0.2314) | Erro Médio: 4.36 px
+Step [80/200] | Total Loss: 0.2011 (Coord: 0.1479) | Erro Médio: 3.06 px
+Step [90/200] | Total Loss: 0.1345 (Coord: 0.0973) | Erro Médio: 2.20 px
+Step [100/200] | Total Loss: 0.0948 (Coord: 0.0656) | Erro Médio: 1.54 px
+Step [110/200] | Total Loss: 0.2021 (Coord: 0.1868) | Erro Médio: 3.62 px
+Step [120/200] | Total Loss: 0.0738 (Coord: 0.0383) | Erro Médio: 1.09 px
+Step [130/200] | Total Loss: 0.0981 (Coord: 0.0352) | Erro Médio: 1.06 px
+Step [140/200] | Total Loss: 0.1499 (Coord: 0.0839) | Erro Médio: 1.78 px
+Step [150/200] | Total Loss: 0.3465 (Coord: 0.2010) | Erro Médio: 3.94 px
+Step [160/200] | Total Loss: 0.3897 (Coord: 0.2114) | Erro Médio: 4.30 px
+Step [170/200] | Total Loss: 0.1303 (Coord: 0.0549) | Erro Médio: 1.39 px
+Step [180/200] | Total Loss: 0.1100 (Coord: 0.0825) | Erro Médio: 1.78 px
+Step [190/200] | Total Loss: 0.1282 (Coord: 0.0791) | Erro Médio: 1.70 px
+Step [200/200] | Total Loss: 0.1198 (Coord: 0.0847) | Erro Médio: 1.78 px
+
+Epoch 12/100 | Fase: 1
+Step [10/200] | Total Loss: 0.1378 (Coord: 0.1229) | Erro Médio: 2.50 px
+Step [20/200] | Total Loss: 0.1325 (Coord: 0.0878) | Erro Médio: 2.02 px
+Step [30/200] | Total Loss: 0.2016 (Coord: 0.1399) | Erro Médio: 2.96 px
+Step [40/200] | Total Loss: 0.1085 (Coord: 0.0573) | Erro Médio: 1.41 px
+Step [50/200] | Total Loss: 0.2753 (Coord: 0.1595) | Erro Médio: 3.29 px
+Step [60/200] | Total Loss: 0.0812 (Coord: 0.0418) | Erro Médio: 1.18 px
+Step [70/200] | Total Loss: 0.2697 (Coord: 0.1616) | Erro Médio: 3.26 px
+Step [80/200] | Total Loss: 0.4016 (Coord: 0.2167) | Erro Médio: 4.23 px
+Step [90/200] | Total Loss: 0.2230 (Coord: 0.1843) | Erro Médio: 3.70 px
+Step [100/200] | Total Loss: 0.2870 (Coord: 0.2469) | Erro Médio: 4.72 px
+Step [110/200] | Total Loss: 0.0876 (Coord: 0.0550) | Erro Médio: 1.39 px
+Step [120/200] | Total Loss: 0.0838 (Coord: 0.0256) | Erro Médio: 0.87 px
+Step [130/200] | Total Loss: 0.1849 (Coord: 0.1079) | Erro Médio: 2.14 px
+Step [140/200] | Total Loss: 0.0942 (Coord: 0.0673) | Erro Médio: 1.51 px
+Step [150/200] | Total Loss: 0.3686 (Coord: 0.2527) | Erro Médio: 4.69 px
+Step [160/200] | Total Loss: 0.1509 (Coord: 0.0889) | Erro Médio: 1.87 px
+Step [170/200] | Total Loss: 0.1273 (Coord: 0.0915) | Erro Médio: 2.07 px
+Step [180/200] | Total Loss: 0.1935 (Coord: 0.1506) | Erro Médio: 2.85 px
+Step [190/200] | Total Loss: 0.1208 (Coord: 0.0771) | Erro Médio: 1.69 px
+Step [200/200] | Total Loss: 0.0937 (Coord: 0.0555) | Erro Médio: 1.42 px
+
+Epoch 13/100 | Fase: 1
+Step [10/200] | Total Loss: 0.0873 (Coord: 0.0578) | Erro Médio: 1.40 px
+Step [20/200] | Total Loss: 0.2801 (Coord: 0.1158) | Erro Médio: 2.54 px
+Step [30/200] | Total Loss: 0.1068 (Coord: 0.0702) | Erro Médio: 1.59 px
+Step [40/200] | Total Loss: 0.0961 (Coord: 0.0590) | Erro Médio: 1.41 px
+Step [50/200] | Total Loss: 0.2738 (Coord: 0.1443) | Erro Médio: 3.06 px
+Step [60/200] | Total Loss: 0.1025 (Coord: 0.0344) | Erro Médio: 1.04 px
+Step [70/200] | Total Loss: 0.0588 (Coord: 0.0345) | Erro Médio: 0.99 px
+Step [80/200] | Total Loss: 0.0814 (Coord: 0.0467) | Erro Médio: 1.27 px
+Step [90/200] | Total Loss: 0.1250 (Coord: 0.0990) | Erro Médio: 2.13 px
+Step [100/200] | Total Loss: 0.1608 (Coord: 0.1193) | Erro Médio: 2.48 px
+Step [110/200] | Total Loss: 0.1410 (Coord: 0.1013) | Erro Médio: 2.26 px
+Step [120/200] | Total Loss: 0.1593 (Coord: 0.1496) | Erro Médio: 2.93 px
+Step [130/200] | Total Loss: 0.1114 (Coord: 0.0731) | Erro Médio: 1.66 px
+Step [140/200] | Total Loss: 0.2046 (Coord: 0.1038) | Erro Médio: 2.26 px
+Step [150/200] | Total Loss: 0.5263 (Coord: 0.3528) | Erro Médio: 6.17 px
+Step [160/200] | Total Loss: 0.2362 (Coord: 0.1946) | Erro Médio: 3.92 px
+Step [170/200] | Total Loss: 0.1681 (Coord: 0.1373) | Erro Médio: 2.84 px
+Step [180/200] | Total Loss: 0.1475 (Coord: 0.1022) | Erro Médio: 2.23 px
+Step [190/200] | Total Loss: 0.0577 (Coord: 0.0312) | Erro Médio: 0.99 px
+Step [200/200] | Total Loss: 0.1628 (Coord: 0.1094) | Erro Médio: 2.33 px
+
+Epoch 14/100 | Fase: 1
+Step [10/200] | Total Loss: 0.4390 (Coord: 0.3635) | Erro Médio: 6.45 px
+Step [20/200] | Total Loss: 0.1123 (Coord: 0.0777) | Erro Médio: 1.79 px
+Step [30/200] | Total Loss: 0.2275 (Coord: 0.1842) | Erro Médio: 3.61 px
+Step [40/200] | Total Loss: 0.2484 (Coord: 0.2121) | Erro Médio: 3.99 px
+Step [50/200] | Total Loss: 0.0604 (Coord: 0.0362) | Erro Médio: 1.07 px
+Step [60/200] | Total Loss: 0.0946 (Coord: 0.0356) | Erro Médio: 1.03 px
+Step [70/200] | Total Loss: 0.1207 (Coord: 0.0676) | Erro Médio: 1.59 px
+Step [80/200] | Total Loss: 0.0844 (Coord: 0.0295) | Erro Médio: 0.94 px
+Step [90/200] | Total Loss: 0.0694 (Coord: 0.0347) | Erro Médio: 1.04 px
+Step [100/200] | Total Loss: 0.2576 (Coord: 0.1159) | Erro Médio: 2.38 px
+Step [110/200] | Total Loss: 0.1805 (Coord: 0.1271) | Erro Médio: 2.72 px
+Step [120/200] | Total Loss: 0.0717 (Coord: 0.0545) | Erro Médio: 1.42 px
+Step [130/200] | Total Loss: 0.3054 (Coord: 0.1905) | Erro Médio: 3.73 px
+Step [140/200] | Total Loss: 0.0589 (Coord: 0.0342) | Erro Médio: 1.04 px
+Step [150/200] | Total Loss: 0.1068 (Coord: 0.0529) | Erro Médio: 1.40 px
+Step [160/200] | Total Loss: 0.5609 (Coord: 0.3924) | Erro Médio: 6.75 px
+Step [170/200] | Total Loss: 0.2576 (Coord: 0.1777) | Erro Médio: 3.43 px
+Step [180/200] | Total Loss: 0.5784 (Coord: 0.4001) | Erro Médio: 6.92 px
+Step [190/200] | Total Loss: 0.1110 (Coord: 0.0812) | Erro Médio: 1.80 px
+Step [200/200] | Total Loss: 0.1125 (Coord: 0.0844) | Erro Médio: 1.90 px
+
+Epoch 15/100 | Fase: 1
+Step [10/200] | Total Loss: 0.1082 (Coord: 0.0817) | Erro Médio: 1.88 px
+Step [20/200] | Total Loss: 0.2464 (Coord: 0.1500) | Erro Médio: 3.01 px
+Step [30/200] | Total Loss: 0.2833 (Coord: 0.1520) | Erro Médio: 3.15 px
+Step [40/200] | Total Loss: 0.1186 (Coord: 0.0959) | Erro Médio: 2.11 px
+Step [50/200] | Total Loss: 0.3434 (Coord: 0.2583) | Erro Médio: 4.87 px
+Step [60/200] | Total Loss: 0.0620 (Coord: 0.0462) | Erro Médio: 1.19 px
+Step [70/200] | Total Loss: 0.1295 (Coord: 0.0741) | Erro Médio: 1.76 px
+Step [80/200] | Total Loss: 0.2923 (Coord: 0.2581) | Erro Médio: 4.82 px
+Step [90/200] | Total Loss: 0.2016 (Coord: 0.1480) | Erro Médio: 3.05 px
+Step [100/200] | Total Loss: 0.3047 (Coord: 0.2059) | Erro Médio: 3.85 px
+Step [110/200] | Total Loss: 0.0765 (Coord: 0.0410) | Erro Médio: 1.10 px
+Step [120/200] | Total Loss: 0.1102 (Coord: 0.0839) | Erro Médio: 1.91 px
+Step [130/200] | Total Loss: 0.1207 (Coord: 0.0684) | Erro Médio: 1.71 px
+Step [140/200] | Total Loss: 0.1750 (Coord: 0.1181) | Erro Médio: 2.47 px
+Step [150/200] | Total Loss: 0.2217 (Coord: 0.1354) | Erro Médio: 2.81 px
+Step [160/200] | Total Loss: 0.2139 (Coord: 0.1542) | Erro Médio: 3.26 px
+Step [170/200] | Total Loss: 0.0903 (Coord: 0.0824) | Erro Médio: 1.93 px
+Step [180/200] | Total Loss: 0.1864 (Coord: 0.0975) | Erro Médio: 2.14 px
+Step [190/200] | Total Loss: 0.2671 (Coord: 0.1771) | Erro Médio: 3.63 px
+Step [200/200] | Total Loss: 0.1969 (Coord: 0.1245) | Erro Médio: 2.50 px
+>>> [DEBUG] A abrir validação da Época 15. Fecha a janela para continuar! <<<
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_0_layers_15epochs_ckpt.pth
+Phase 1 saved on: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_PHASE1_FINAL_15epochs_ckpt.pth
+
+Epoch 16/100 | Fase: 2
+Step [10/200] | Total Loss: 0.1206 (Coord: 0.0767) | Erro Médio: 1.76 px
+Step [20/200] | Total Loss: 0.1655 (Coord: 0.1022) | Erro Médio: 2.28 px
+Step [30/200] | Total Loss: 0.1986 (Coord: 0.1403) | Erro Médio: 2.86 px
+Step [40/200] | Total Loss: 0.2194 (Coord: 0.1786) | Erro Médio: 3.49 px
+Step [50/200] | Total Loss: 0.4097 (Coord: 0.3023) | Erro Médio: 5.98 px
+Step [60/200] | Total Loss: 0.1106 (Coord: 0.0917) | Erro Médio: 2.04 px
+Step [70/200] | Total Loss: 0.0562 (Coord: 0.0516) | Erro Médio: 1.30 px
+Step [80/200] | Total Loss: 0.2804 (Coord: 0.1592) | Erro Médio: 3.21 px
+Step [90/200] | Total Loss: 0.0847 (Coord: 0.0609) | Erro Médio: 1.50 px
+Step [100/200] | Total Loss: 0.0922 (Coord: 0.0570) | Erro Médio: 1.47 px
+Step [110/200] | Total Loss: 0.0962 (Coord: 0.0790) | Erro Médio: 1.79 px
+Step [120/200] | Total Loss: 0.0770 (Coord: 0.0451) | Erro Médio: 1.26 px
+Step [130/200] | Total Loss: 0.1493 (Coord: 0.0374) | Erro Médio: 1.11 px
+Step [140/200] | Total Loss: 0.1236 (Coord: 0.0933) | Erro Médio: 2.20 px
+Step [150/200] | Total Loss: 0.0905 (Coord: 0.0372) | Erro Médio: 1.08 px
+Step [160/200] | Total Loss: 0.2731 (Coord: 0.2455) | Erro Médio: 4.63 px
+Step [170/200] | Total Loss: 0.1029 (Coord: 0.0362) | Erro Médio: 1.08 px
+Step [180/200] | Total Loss: 0.1231 (Coord: 0.0721) | Erro Médio: 1.68 px
+Step [190/200] | Total Loss: 0.0526 (Coord: 0.0424) | Erro Médio: 1.15 px
+Step [200/200] | Total Loss: 0.0715 (Coord: 0.0429) | Erro Médio: 1.17 px
+
+Epoch 17/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0677 (Coord: 0.0313) | Erro Médio: 0.99 px
+Step [20/200] | Total Loss: 0.0943 (Coord: 0.0428) | Erro Médio: 1.17 px
+Step [30/200] | Total Loss: 0.0685 (Coord: 0.0429) | Erro Médio: 1.16 px
+Step [40/200] | Total Loss: 0.1931 (Coord: 0.1359) | Erro Médio: 2.73 px
+Step [50/200] | Total Loss: 0.1292 (Coord: 0.0729) | Erro Médio: 1.68 px
+Step [60/200] | Total Loss: 0.1032 (Coord: 0.0481) | Erro Médio: 1.25 px
+Step [70/200] | Total Loss: 0.3722 (Coord: 0.3466) | Erro Médio: 6.57 px
+Step [80/200] | Total Loss: 0.0718 (Coord: 0.0458) | Erro Médio: 1.23 px
+Step [90/200] | Total Loss: 0.2097 (Coord: 0.1867) | Erro Médio: 3.64 px
+Step [100/200] | Total Loss: 0.2070 (Coord: 0.0969) | Erro Médio: 2.11 px
+Step [110/200] | Total Loss: 0.0890 (Coord: 0.0562) | Erro Médio: 1.44 px
+Step [120/200] | Total Loss: 0.2110 (Coord: 0.1723) | Erro Médio: 3.55 px
+Step [130/200] | Total Loss: 0.1306 (Coord: 0.1021) | Erro Médio: 2.28 px
+Step [140/200] | Total Loss: 0.1753 (Coord: 0.1234) | Erro Médio: 2.47 px
+Step [150/200] | Total Loss: 0.0819 (Coord: 0.0671) | Erro Médio: 1.68 px
+Step [160/200] | Total Loss: 0.0375 (Coord: 0.0260) | Erro Médio: 0.86 px
+Step [170/200] | Total Loss: 0.0562 (Coord: 0.0430) | Erro Médio: 1.20 px
+Step [180/200] | Total Loss: 0.0802 (Coord: 0.0467) | Erro Médio: 1.26 px
+Step [190/200] | Total Loss: 0.1243 (Coord: 0.0937) | Erro Médio: 2.06 px
+Step [200/200] | Total Loss: 0.2219 (Coord: 0.1405) | Erro Médio: 2.97 px
+
+Epoch 18/100 | Fase: 2
+Step [10/200] | Total Loss: 0.2983 (Coord: 0.2328) | Erro Médio: 4.20 px
+Step [20/200] | Total Loss: 0.1044 (Coord: 0.0711) | Erro Médio: 1.73 px
+Step [30/200] | Total Loss: 0.2637 (Coord: 0.1931) | Erro Médio: 3.78 px
+Step [40/200] | Total Loss: 0.0504 (Coord: 0.0309) | Erro Médio: 0.97 px
+Step [50/200] | Total Loss: 0.0993 (Coord: 0.0365) | Erro Médio: 1.09 px
+Step [60/200] | Total Loss: 0.3137 (Coord: 0.1871) | Erro Médio: 3.72 px
+Step [70/200] | Total Loss: 0.1218 (Coord: 0.1010) | Erro Médio: 2.13 px
+Step [80/200] | Total Loss: 0.1307 (Coord: 0.0928) | Erro Médio: 2.00 px
+Step [90/200] | Total Loss: 0.1424 (Coord: 0.0898) | Erro Médio: 1.96 px
+Step [100/200] | Total Loss: 0.0476 (Coord: 0.0277) | Erro Médio: 0.93 px
+Step [110/200] | Total Loss: 0.1282 (Coord: 0.1158) | Erro Médio: 2.46 px
+Step [120/200] | Total Loss: 0.0768 (Coord: 0.0289) | Erro Médio: 0.92 px
+Step [130/200] | Total Loss: 0.0781 (Coord: 0.0572) | Erro Médio: 1.43 px
+Step [140/200] | Total Loss: 0.1919 (Coord: 0.1354) | Erro Médio: 2.67 px
+Step [150/200] | Total Loss: 0.1652 (Coord: 0.0965) | Erro Médio: 2.13 px
+Step [160/200] | Total Loss: 0.1167 (Coord: 0.0832) | Erro Médio: 1.90 px
+Step [170/200] | Total Loss: 0.0505 (Coord: 0.0291) | Erro Médio: 0.94 px
+Step [180/200] | Total Loss: 0.1263 (Coord: 0.0829) | Erro Médio: 1.87 px
+Step [190/200] | Total Loss: 0.0708 (Coord: 0.0467) | Erro Médio: 1.20 px
+Step [200/200] | Total Loss: 0.0833 (Coord: 0.0444) | Erro Médio: 1.19 px
+
+Epoch 19/100 | Fase: 2
+Step [10/200] | Total Loss: 0.2155 (Coord: 0.1584) | Erro Médio: 3.04 px
+Step [20/200] | Total Loss: 0.1007 (Coord: 0.0618) | Erro Médio: 1.49 px
+Step [30/200] | Total Loss: 0.1203 (Coord: 0.1085) | Erro Médio: 2.20 px
+Step [40/200] | Total Loss: 0.1092 (Coord: 0.0630) | Erro Médio: 1.50 px
+Step [50/200] | Total Loss: 0.1626 (Coord: 0.1113) | Erro Médio: 2.43 px
+Step [60/200] | Total Loss: 0.1087 (Coord: 0.0549) | Erro Médio: 1.37 px
+Step [70/200] | Total Loss: 0.1631 (Coord: 0.1142) | Erro Médio: 2.33 px
+Step [80/200] | Total Loss: 0.1123 (Coord: 0.0867) | Erro Médio: 1.89 px
+Step [90/200] | Total Loss: 0.2296 (Coord: 0.1665) | Erro Médio: 3.43 px
+Step [100/200] | Total Loss: 0.0674 (Coord: 0.0494) | Erro Médio: 1.27 px
+Step [110/200] | Total Loss: 0.0605 (Coord: 0.0356) | Erro Médio: 1.04 px
+Step [120/200] | Total Loss: 0.1905 (Coord: 0.1251) | Erro Médio: 2.45 px
+Step [130/200] | Total Loss: 0.0654 (Coord: 0.0616) | Erro Médio: 1.51 px
+Step [140/200] | Total Loss: 0.0916 (Coord: 0.0424) | Erro Médio: 1.15 px
+Step [150/200] | Total Loss: 0.0603 (Coord: 0.0273) | Erro Médio: 0.90 px
+Step [160/200] | Total Loss: 0.1736 (Coord: 0.1082) | Erro Médio: 2.30 px
+Step [170/200] | Total Loss: 0.1246 (Coord: 0.0799) | Erro Médio: 1.91 px
+Step [180/200] | Total Loss: 0.1145 (Coord: 0.0811) | Erro Médio: 1.81 px
+Step [190/200] | Total Loss: 0.1601 (Coord: 0.1289) | Erro Médio: 2.78 px
+Step [200/200] | Total Loss: 0.1478 (Coord: 0.1108) | Erro Médio: 2.32 px
+
+Epoch 20/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0585 (Coord: 0.0282) | Erro Médio: 0.95 px
+Step [20/200] | Total Loss: 0.1609 (Coord: 0.1131) | Erro Médio: 2.37 px
+Step [30/200] | Total Loss: 0.1113 (Coord: 0.0649) | Erro Médio: 1.56 px
+Step [40/200] | Total Loss: 0.1730 (Coord: 0.0957) | Erro Médio: 1.99 px
+Step [50/200] | Total Loss: 0.1376 (Coord: 0.0638) | Erro Médio: 1.59 px
+Step [60/200] | Total Loss: 0.0991 (Coord: 0.0865) | Erro Médio: 1.99 px
+Step [70/200] | Total Loss: 0.0542 (Coord: 0.0336) | Erro Médio: 0.99 px
+Step [80/200] | Total Loss: 0.0685 (Coord: 0.0422) | Erro Médio: 1.16 px
+Step [90/200] | Total Loss: 0.0778 (Coord: 0.0462) | Erro Médio: 1.24 px
+Step [100/200] | Total Loss: 0.1193 (Coord: 0.0670) | Erro Médio: 1.58 px
+Step [110/200] | Total Loss: 0.0400 (Coord: 0.0294) | Erro Médio: 0.93 px
+Step [120/200] | Total Loss: 0.1932 (Coord: 0.1305) | Erro Médio: 2.68 px
+Step [130/200] | Total Loss: 0.1127 (Coord: 0.0763) | Erro Médio: 1.71 px
+Step [140/200] | Total Loss: 0.1463 (Coord: 0.0994) | Erro Médio: 2.15 px
+Step [150/200] | Total Loss: 0.0343 (Coord: 0.0207) | Erro Médio: 0.77 px
+Step [160/200] | Total Loss: 0.0781 (Coord: 0.0551) | Erro Médio: 1.41 px
+Step [170/200] | Total Loss: 0.0537 (Coord: 0.0244) | Erro Médio: 0.84 px
+Step [180/200] | Total Loss: 0.0977 (Coord: 0.0322) | Erro Médio: 0.96 px
+Step [190/200] | Total Loss: 0.1697 (Coord: 0.1316) | Erro Médio: 2.66 px
+Step [200/200] | Total Loss: 0.1802 (Coord: 0.1197) | Erro Médio: 2.53 px
+>>> [DEBUG] A abrir validação da Época 20. Fecha a janela para continuar! <<<
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_10_layers_20epochs_ckpt.pth
+
+Epoch 21/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0997 (Coord: 0.0691) | Erro Médio: 1.61 px
+Step [20/200] | Total Loss: 0.1826 (Coord: 0.1526) | Erro Médio: 3.13 px
+Step [30/200] | Total Loss: 0.0715 (Coord: 0.0560) | Erro Médio: 1.38 px
+Step [40/200] | Total Loss: 0.1198 (Coord: 0.0625) | Erro Médio: 1.54 px
+Step [50/200] | Total Loss: 0.2957 (Coord: 0.2077) | Erro Médio: 3.89 px
+Step [60/200] | Total Loss: 0.1631 (Coord: 0.1273) | Erro Médio: 2.73 px
+Step [70/200] | Total Loss: 0.1103 (Coord: 0.0832) | Erro Médio: 1.82 px
+Step [80/200] | Total Loss: 0.1409 (Coord: 0.0793) | Erro Médio: 1.77 px
+Step [90/200] | Total Loss: 0.0614 (Coord: 0.0318) | Erro Médio: 0.97 px
+Step [100/200] | Total Loss: 0.1154 (Coord: 0.0473) | Erro Médio: 1.28 px
+Step [110/200] | Total Loss: 0.0851 (Coord: 0.0546) | Erro Médio: 1.42 px
+Step [120/200] | Total Loss: 0.0714 (Coord: 0.0557) | Erro Médio: 1.41 px
+Step [130/200] | Total Loss: 0.1001 (Coord: 0.0752) | Erro Médio: 1.69 px
+Step [140/200] | Total Loss: 0.0948 (Coord: 0.0847) | Erro Médio: 1.87 px
+Step [150/200] | Total Loss: 0.0672 (Coord: 0.0298) | Erro Médio: 0.94 px
+Step [160/200] | Total Loss: 0.0863 (Coord: 0.0432) | Erro Médio: 1.16 px
+Step [170/200] | Total Loss: 0.1883 (Coord: 0.1023) | Erro Médio: 2.14 px
+Step [180/200] | Total Loss: 0.1986 (Coord: 0.1327) | Erro Médio: 2.70 px
+Step [190/200] | Total Loss: 0.1279 (Coord: 0.1060) | Erro Médio: 2.23 px
+Step [200/200] | Total Loss: 0.0637 (Coord: 0.0232) | Erro Médio: 0.79 px
+
+Epoch 22/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0682 (Coord: 0.0199) | Erro Médio: 0.73 px
+Step [20/200] | Total Loss: 0.1614 (Coord: 0.0928) | Erro Médio: 2.01 px
+Step [30/200] | Total Loss: 0.0611 (Coord: 0.0444) | Erro Médio: 1.19 px
+Step [40/200] | Total Loss: 0.1457 (Coord: 0.1193) | Erro Médio: 2.59 px
+Step [50/200] | Total Loss: 0.0929 (Coord: 0.0756) | Erro Médio: 1.72 px
+Step [60/200] | Total Loss: 0.1405 (Coord: 0.0966) | Erro Médio: 2.08 px
+Step [70/200] | Total Loss: 0.0590 (Coord: 0.0293) | Erro Médio: 0.88 px
+Step [80/200] | Total Loss: 0.0930 (Coord: 0.0637) | Erro Médio: 1.54 px
+Step [90/200] | Total Loss: 0.1714 (Coord: 0.1312) | Erro Médio: 2.78 px
+Step [100/200] | Total Loss: 0.0505 (Coord: 0.0257) | Erro Médio: 0.85 px
+Step [110/200] | Total Loss: 0.0851 (Coord: 0.0465) | Erro Médio: 1.24 px
+Step [120/200] | Total Loss: 0.0977 (Coord: 0.0578) | Erro Médio: 1.46 px
+Step [130/200] | Total Loss: 0.0570 (Coord: 0.0278) | Erro Médio: 0.87 px
+Step [140/200] | Total Loss: 0.0833 (Coord: 0.0759) | Erro Médio: 1.75 px
+Step [150/200] | Total Loss: 0.0791 (Coord: 0.0454) | Erro Médio: 1.22 px
+Step [160/200] | Total Loss: 0.0838 (Coord: 0.0826) | Erro Médio: 1.83 px
+Step [170/200] | Total Loss: 0.0865 (Coord: 0.0631) | Erro Médio: 1.51 px
+Step [180/200] | Total Loss: 0.0892 (Coord: 0.0484) | Erro Médio: 1.28 px
+Step [190/200] | Total Loss: 0.0696 (Coord: 0.0360) | Erro Médio: 1.06 px
+Step [200/200] | Total Loss: 0.0523 (Coord: 0.0322) | Erro Médio: 0.98 px
+
+Epoch 23/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0569 (Coord: 0.0432) | Erro Médio: 1.18 px
+Step [20/200] | Total Loss: 0.1817 (Coord: 0.1365) | Erro Médio: 2.74 px
+Step [30/200] | Total Loss: 0.1418 (Coord: 0.1256) | Erro Médio: 2.67 px
+Step [40/200] | Total Loss: 0.1118 (Coord: 0.0605) | Erro Médio: 1.56 px
+Step [50/200] | Total Loss: 0.1303 (Coord: 0.0830) | Erro Médio: 1.87 px
+Step [60/200] | Total Loss: 0.0699 (Coord: 0.0457) | Erro Médio: 1.22 px
+Step [70/200] | Total Loss: 0.1060 (Coord: 0.0726) | Erro Médio: 1.67 px
+Step [80/200] | Total Loss: 0.1652 (Coord: 0.1038) | Erro Médio: 2.19 px
+Step [90/200] | Total Loss: 0.1171 (Coord: 0.0938) | Erro Médio: 2.08 px
+Step [100/200] | Total Loss: 0.2592 (Coord: 0.2383) | Erro Médio: 4.60 px
+Step [110/200] | Total Loss: 0.0988 (Coord: 0.0476) | Erro Médio: 1.23 px
+Step [120/200] | Total Loss: 0.0456 (Coord: 0.0330) | Erro Médio: 1.00 px
+Step [130/200] | Total Loss: 0.0497 (Coord: 0.0306) | Erro Médio: 0.98 px
+Step [140/200] | Total Loss: 0.1283 (Coord: 0.0891) | Erro Médio: 1.86 px
+Step [150/200] | Total Loss: 0.1606 (Coord: 0.1052) | Erro Médio: 2.26 px
+Step [160/200] | Total Loss: 0.0810 (Coord: 0.0423) | Erro Médio: 1.18 px
+Step [170/200] | Total Loss: 0.0823 (Coord: 0.0611) | Erro Médio: 1.51 px
+Step [180/200] | Total Loss: 0.0804 (Coord: 0.0680) | Erro Médio: 1.59 px
+Step [190/200] | Total Loss: 0.0933 (Coord: 0.0411) | Erro Médio: 1.14 px
+Step [200/200] | Total Loss: 0.0343 (Coord: 0.0234) | Erro Médio: 0.82 px
+
+Epoch 24/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0495 (Coord: 0.0386) | Erro Médio: 1.08 px
+Step [20/200] | Total Loss: 0.2098 (Coord: 0.1843) | Erro Médio: 3.53 px
+Step [30/200] | Total Loss: 0.0465 (Coord: 0.0336) | Erro Médio: 1.02 px
+Step [40/200] | Total Loss: 0.0260 (Coord: 0.0182) | Erro Médio: 0.71 px
+Step [50/200] | Total Loss: 0.1915 (Coord: 0.1636) | Erro Médio: 3.35 px
+Step [60/200] | Total Loss: 0.0532 (Coord: 0.0345) | Erro Médio: 1.02 px
+Step [70/200] | Total Loss: 0.2427 (Coord: 0.2065) | Erro Médio: 4.12 px
+Step [80/200] | Total Loss: 0.1042 (Coord: 0.0763) | Erro Médio: 1.68 px
+Step [90/200] | Total Loss: 0.1149 (Coord: 0.0820) | Erro Médio: 1.80 px
+Step [100/200] | Total Loss: 0.1737 (Coord: 0.1197) | Erro Médio: 2.47 px
+Step [110/200] | Total Loss: 0.0811 (Coord: 0.0371) | Erro Médio: 1.07 px
+Step [120/200] | Total Loss: 0.1371 (Coord: 0.1039) | Erro Médio: 2.22 px
+Step [130/200] | Total Loss: 0.1142 (Coord: 0.0643) | Erro Médio: 1.56 px
+Step [140/200] | Total Loss: 0.0771 (Coord: 0.0539) | Erro Médio: 1.41 px
+Step [150/200] | Total Loss: 0.1103 (Coord: 0.0866) | Erro Médio: 1.89 px
+Step [160/200] | Total Loss: 0.0825 (Coord: 0.0504) | Erro Médio: 1.32 px
+Step [170/200] | Total Loss: 0.2907 (Coord: 0.2646) | Erro Médio: 5.18 px
+Step [180/200] | Total Loss: 0.0689 (Coord: 0.0314) | Erro Médio: 0.95 px
+Step [190/200] | Total Loss: 0.0489 (Coord: 0.0395) | Erro Médio: 1.10 px
+Step [200/200] | Total Loss: 0.0817 (Coord: 0.0484) | Erro Médio: 1.26 px
+
+Epoch 25/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0380 (Coord: 0.0352) | Erro Médio: 1.05 px
+Step [20/200] | Total Loss: 0.0468 (Coord: 0.0351) | Erro Médio: 1.04 px
+Step [30/200] | Total Loss: 0.1027 (Coord: 0.0668) | Erro Médio: 1.57 px
+Step [40/200] | Total Loss: 0.0811 (Coord: 0.0541) | Erro Médio: 1.38 px
+Step [50/200] | Total Loss: 0.0586 (Coord: 0.0364) | Erro Médio: 1.03 px
+Step [60/200] | Total Loss: 0.0589 (Coord: 0.0467) | Erro Médio: 1.18 px
+Step [70/200] | Total Loss: 0.0306 (Coord: 0.0152) | Erro Médio: 0.64 px
+Step [80/200] | Total Loss: 0.0439 (Coord: 0.0231) | Erro Médio: 0.82 px
+Step [90/200] | Total Loss: 0.0758 (Coord: 0.0664) | Erro Médio: 1.53 px
+Step [100/200] | Total Loss: 0.1148 (Coord: 0.0856) | Erro Médio: 1.96 px
+Step [110/200] | Total Loss: 0.1301 (Coord: 0.0502) | Erro Médio: 1.29 px
+Step [120/200] | Total Loss: 0.1252 (Coord: 0.0786) | Erro Médio: 1.78 px
+Step [130/200] | Total Loss: 0.0637 (Coord: 0.0399) | Erro Médio: 1.07 px
+Step [140/200] | Total Loss: 0.0859 (Coord: 0.0662) | Erro Médio: 1.59 px
+Step [150/200] | Total Loss: 0.0596 (Coord: 0.0381) | Erro Médio: 1.08 px
+Step [160/200] | Total Loss: 0.0710 (Coord: 0.0393) | Erro Médio: 1.04 px
+Step [170/200] | Total Loss: 0.0728 (Coord: 0.0563) | Erro Médio: 1.39 px
+Step [180/200] | Total Loss: 0.0558 (Coord: 0.0376) | Erro Médio: 1.09 px
+Step [190/200] | Total Loss: 0.0697 (Coord: 0.0295) | Erro Médio: 0.94 px
+Step [200/200] | Total Loss: 0.1056 (Coord: 0.0617) | Erro Médio: 1.50 px
+>>> [DEBUG] A abrir validação da Época 25. Fecha a janela para continuar! <<<
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_10_layers_25epochs_ckpt.pth
+
+Epoch 26/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0603 (Coord: 0.0425) | Erro Médio: 1.15 px
+Step [20/200] | Total Loss: 0.0758 (Coord: 0.0249) | Erro Médio: 0.81 px
+Step [30/200] | Total Loss: 0.1255 (Coord: 0.0770) | Erro Médio: 1.75 px
+Step [40/200] | Total Loss: 0.1090 (Coord: 0.0997) | Erro Médio: 2.06 px
+Step [50/200] | Total Loss: 0.0466 (Coord: 0.0334) | Erro Médio: 1.01 px
+Step [60/200] | Total Loss: 0.0579 (Coord: 0.0234) | Erro Médio: 0.81 px
+Step [70/200] | Total Loss: 0.4640 (Coord: 0.3505) | Erro Médio: 6.09 px
+Step [80/200] | Total Loss: 0.1358 (Coord: 0.0600) | Erro Médio: 1.44 px
+Step [90/200] | Total Loss: 0.0583 (Coord: 0.0422) | Erro Médio: 1.14 px
+Step [100/200] | Total Loss: 0.1320 (Coord: 0.0768) | Erro Médio: 1.75 px
+Step [110/200] | Total Loss: 0.0957 (Coord: 0.0593) | Erro Médio: 1.46 px
+Step [120/200] | Total Loss: 0.0399 (Coord: 0.0281) | Erro Médio: 0.91 px
+Step [130/200] | Total Loss: 0.1825 (Coord: 0.1519) | Erro Médio: 2.89 px
+Step [140/200] | Total Loss: 0.0410 (Coord: 0.0305) | Erro Médio: 0.95 px
+Step [150/200] | Total Loss: 0.0606 (Coord: 0.0446) | Erro Médio: 1.21 px
+Step [160/200] | Total Loss: 0.1024 (Coord: 0.0664) | Erro Médio: 1.55 px
+Step [170/200] | Total Loss: 0.0818 (Coord: 0.0559) | Erro Médio: 1.40 px
+Step [180/200] | Total Loss: 0.1773 (Coord: 0.1599) | Erro Médio: 3.04 px
+Step [190/200] | Total Loss: 0.0685 (Coord: 0.0486) | Erro Médio: 1.29 px
+Step [200/200] | Total Loss: 0.0474 (Coord: 0.0308) | Erro Médio: 0.97 px
+
+Epoch 27/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0931 (Coord: 0.0472) | Erro Médio: 1.21 px
+Step [20/200] | Total Loss: 0.0863 (Coord: 0.0371) | Erro Médio: 1.09 px
+Step [30/200] | Total Loss: 0.0395 (Coord: 0.0328) | Erro Médio: 0.94 px
+Step [40/200] | Total Loss: 0.0640 (Coord: 0.0482) | Erro Médio: 1.25 px
+Step [50/200] | Total Loss: 0.0315 (Coord: 0.0215) | Erro Médio: 0.74 px
+Step [60/200] | Total Loss: 0.0694 (Coord: 0.0446) | Erro Médio: 1.10 px
+Step [70/200] | Total Loss: 0.0430 (Coord: 0.0315) | Erro Médio: 0.96 px
+Step [80/200] | Total Loss: 0.0520 (Coord: 0.0394) | Erro Médio: 1.15 px
+Step [90/200] | Total Loss: 0.0652 (Coord: 0.0416) | Erro Médio: 1.16 px
+Step [100/200] | Total Loss: 0.0356 (Coord: 0.0155) | Erro Médio: 0.64 px
+Step [110/200] | Total Loss: 0.0300 (Coord: 0.0135) | Erro Médio: 0.61 px
+Step [120/200] | Total Loss: 0.0491 (Coord: 0.0393) | Erro Médio: 1.06 px
+Step [130/200] | Total Loss: 0.0890 (Coord: 0.0733) | Erro Médio: 1.71 px
+Step [140/200] | Total Loss: 0.0508 (Coord: 0.0337) | Erro Médio: 0.99 px
+Step [150/200] | Total Loss: 0.0530 (Coord: 0.0229) | Erro Médio: 0.79 px
+Step [160/200] | Total Loss: 0.0912 (Coord: 0.0644) | Erro Médio: 1.50 px
+Step [170/200] | Total Loss: 0.0459 (Coord: 0.0286) | Erro Médio: 0.90 px
+Step [180/200] | Total Loss: 0.0406 (Coord: 0.0199) | Erro Médio: 0.73 px
+Step [190/200] | Total Loss: 0.0459 (Coord: 0.0303) | Erro Médio: 0.89 px
+Step [200/200] | Total Loss: 0.0489 (Coord: 0.0172) | Erro Médio: 0.69 px
+
+Epoch 28/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0712 (Coord: 0.0460) | Erro Médio: 1.24 px
+Step [20/200] | Total Loss: 0.0569 (Coord: 0.0417) | Erro Médio: 1.16 px
+Step [30/200] | Total Loss: 0.0374 (Coord: 0.0165) | Erro Médio: 0.66 px
+Step [40/200] | Total Loss: 0.0493 (Coord: 0.0305) | Erro Médio: 0.93 px
+Step [50/200] | Total Loss: 0.0904 (Coord: 0.0279) | Erro Médio: 0.89 px
+Step [60/200] | Total Loss: 0.0330 (Coord: 0.0180) | Erro Médio: 0.70 px
+Step [70/200] | Total Loss: 0.0729 (Coord: 0.0388) | Erro Médio: 1.10 px
+Step [80/200] | Total Loss: 0.0641 (Coord: 0.0200) | Erro Médio: 0.71 px
+Step [90/200] | Total Loss: 0.2464 (Coord: 0.2263) | Erro Médio: 4.15 px
+Step [100/200] | Total Loss: 0.1009 (Coord: 0.0888) | Erro Médio: 1.94 px
+Step [110/200] | Total Loss: 0.0563 (Coord: 0.0381) | Erro Médio: 1.05 px
+Step [120/200] | Total Loss: 0.0872 (Coord: 0.0620) | Erro Médio: 1.55 px
+Step [130/200] | Total Loss: 0.0847 (Coord: 0.0479) | Erro Médio: 1.29 px
+Step [140/200] | Total Loss: 0.0690 (Coord: 0.0333) | Erro Médio: 0.95 px
+Step [150/200] | Total Loss: 0.1048 (Coord: 0.0786) | Erro Médio: 1.73 px
+Step [160/200] | Total Loss: 0.2195 (Coord: 0.1629) | Erro Médio: 3.10 px
+Step [170/200] | Total Loss: 0.0438 (Coord: 0.0280) | Erro Médio: 0.88 px
+Step [180/200] | Total Loss: 0.0466 (Coord: 0.0320) | Erro Médio: 0.99 px
+Step [190/200] | Total Loss: 0.0650 (Coord: 0.0544) | Erro Médio: 1.35 px
+Step [200/200] | Total Loss: 0.0750 (Coord: 0.0437) | Erro Médio: 1.15 px
+
+Epoch 29/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0749 (Coord: 0.0571) | Erro Médio: 1.44 px
+Step [20/200] | Total Loss: 0.0637 (Coord: 0.0313) | Erro Médio: 0.97 px
+Step [30/200] | Total Loss: 0.0752 (Coord: 0.0543) | Erro Médio: 1.42 px
+Step [40/200] | Total Loss: 0.1047 (Coord: 0.0804) | Erro Médio: 1.83 px
+Step [50/200] | Total Loss: 0.0674 (Coord: 0.0666) | Erro Médio: 1.57 px
+Step [60/200] | Total Loss: 0.0477 (Coord: 0.0314) | Erro Médio: 0.98 px
+Step [70/200] | Total Loss: 0.0264 (Coord: 0.0114) | Erro Médio: 0.56 px
+Step [80/200] | Total Loss: 0.0311 (Coord: 0.0229) | Erro Médio: 0.78 px
+Step [90/200] | Total Loss: 0.0538 (Coord: 0.0416) | Erro Médio: 1.13 px
+Step [100/200] | Total Loss: 0.0825 (Coord: 0.0495) | Erro Médio: 1.31 px
+Step [110/200] | Total Loss: 0.1844 (Coord: 0.1290) | Erro Médio: 2.67 px
+Step [120/200] | Total Loss: 0.0775 (Coord: 0.0388) | Erro Médio: 1.04 px
+Step [130/200] | Total Loss: 0.0636 (Coord: 0.0515) | Erro Médio: 1.36 px
+Step [140/200] | Total Loss: 0.0610 (Coord: 0.0445) | Erro Médio: 1.19 px
+Step [150/200] | Total Loss: 0.0664 (Coord: 0.0372) | Erro Médio: 1.07 px
+Step [160/200] | Total Loss: 0.0443 (Coord: 0.0293) | Erro Médio: 0.91 px
+Step [170/200] | Total Loss: 0.0595 (Coord: 0.0395) | Erro Médio: 1.06 px
+Step [180/200] | Total Loss: 0.0747 (Coord: 0.0404) | Erro Médio: 1.08 px
+Step [190/200] | Total Loss: 0.0252 (Coord: 0.0145) | Erro Médio: 0.63 px
+Step [200/200] | Total Loss: 0.0533 (Coord: 0.0373) | Erro Médio: 1.08 px
+
+Epoch 30/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0351 (Coord: 0.0189) | Erro Médio: 0.71 px
+Step [20/200] | Total Loss: 0.0849 (Coord: 0.0472) | Erro Médio: 1.19 px
+Step [30/200] | Total Loss: 0.0612 (Coord: 0.0425) | Erro Médio: 1.14 px
+Step [40/200] | Total Loss: 0.1160 (Coord: 0.0620) | Erro Médio: 1.45 px
+Step [50/200] | Total Loss: 0.0542 (Coord: 0.0352) | Erro Médio: 1.00 px
+Step [60/200] | Total Loss: 0.0328 (Coord: 0.0229) | Erro Médio: 0.78 px
+Step [70/200] | Total Loss: 0.0460 (Coord: 0.0224) | Erro Médio: 0.76 px
+Step [80/200] | Total Loss: 0.1844 (Coord: 0.1467) | Erro Médio: 2.97 px
+Step [90/200] | Total Loss: 0.0651 (Coord: 0.0273) | Erro Médio: 0.88 px
+Step [100/200] | Total Loss: 0.0793 (Coord: 0.0529) | Erro Médio: 1.37 px
+Step [110/200] | Total Loss: 0.0997 (Coord: 0.0775) | Erro Médio: 1.75 px
+Step [120/200] | Total Loss: 0.0301 (Coord: 0.0279) | Erro Médio: 0.91 px
+Step [130/200] | Total Loss: 0.0428 (Coord: 0.0174) | Erro Médio: 0.67 px
+Step [140/200] | Total Loss: 0.1115 (Coord: 0.0854) | Erro Médio: 1.89 px
+Step [150/200] | Total Loss: 0.0302 (Coord: 0.0177) | Erro Médio: 0.70 px
+Step [160/200] | Total Loss: 0.0894 (Coord: 0.0322) | Erro Médio: 0.95 px
+Step [170/200] | Total Loss: 0.0300 (Coord: 0.0159) | Erro Médio: 0.65 px
+Step [180/200] | Total Loss: 0.0304 (Coord: 0.0179) | Erro Médio: 0.70 px
+Step [190/200] | Total Loss: 0.0950 (Coord: 0.0608) | Erro Médio: 1.46 px
+Step [200/200] | Total Loss: 0.0572 (Coord: 0.0389) | Erro Médio: 1.12 px
+>>> [DEBUG] A abrir validação da Época 30. Fecha a janela para continuar! <<<
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_10_layers_30epochs_ckpt.pth
+
+Epoch 31/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0730 (Coord: 0.0523) | Erro Médio: 1.32 px
+Step [20/200] | Total Loss: 0.0654 (Coord: 0.0348) | Erro Médio: 0.99 px
+Step [30/200] | Total Loss: 0.0399 (Coord: 0.0284) | Erro Médio: 0.91 px
+Step [40/200] | Total Loss: 0.0335 (Coord: 0.0197) | Erro Médio: 0.71 px
+Step [50/200] | Total Loss: 0.0331 (Coord: 0.0258) | Erro Médio: 0.80 px
+Step [60/200] | Total Loss: 0.0439 (Coord: 0.0199) | Erro Médio: 0.71 px
+Step [70/200] | Total Loss: 0.0829 (Coord: 0.0496) | Erro Médio: 1.26 px
+Step [80/200] | Total Loss: 0.0744 (Coord: 0.0434) | Erro Médio: 1.18 px
+Step [90/200] | Total Loss: 0.0596 (Coord: 0.0327) | Erro Médio: 0.98 px
+Step [100/200] | Total Loss: 0.0654 (Coord: 0.0370) | Erro Médio: 1.04 px
+Step [110/200] | Total Loss: 0.0711 (Coord: 0.0359) | Erro Médio: 1.04 px
+Step [120/200] | Total Loss: 0.1021 (Coord: 0.0725) | Erro Médio: 1.65 px
+Step [130/200] | Total Loss: 0.0344 (Coord: 0.0250) | Erro Médio: 0.82 px
+Step [140/200] | Total Loss: 0.0382 (Coord: 0.0215) | Erro Médio: 0.77 px
+Step [150/200] | Total Loss: 0.1872 (Coord: 0.1485) | Erro Médio: 3.04 px
+Step [160/200] | Total Loss: 0.0339 (Coord: 0.0253) | Erro Médio: 0.84 px
+Step [170/200] | Total Loss: 0.0475 (Coord: 0.0333) | Erro Médio: 0.97 px
+Step [180/200] | Total Loss: 0.0609 (Coord: 0.0348) | Erro Médio: 1.02 px
+Step [190/200] | Total Loss: 0.0606 (Coord: 0.0461) | Erro Médio: 1.21 px
+Step [200/200] | Total Loss: 0.0872 (Coord: 0.0553) | Erro Médio: 1.40 px
+
+Epoch 32/100 | Fase: 2
+Step [10/200] | Total Loss: 0.1058 (Coord: 0.0724) | Erro Médio: 1.59 px
+Step [20/200] | Total Loss: 0.0284 (Coord: 0.0155) | Erro Médio: 0.62 px
+Step [30/200] | Total Loss: 0.1858 (Coord: 0.1779) | Erro Médio: 3.56 px
+Step [40/200] | Total Loss: 0.1366 (Coord: 0.1085) | Erro Médio: 2.29 px
+Step [50/200] | Total Loss: 0.0717 (Coord: 0.0351) | Erro Médio: 1.03 px
+Step [60/200] | Total Loss: 0.0980 (Coord: 0.0597) | Erro Médio: 1.44 px
+Step [70/200] | Total Loss: 0.0408 (Coord: 0.0303) | Erro Médio: 0.91 px
+Step [80/200] | Total Loss: 0.0597 (Coord: 0.0414) | Erro Médio: 1.15 px
+Step [90/200] | Total Loss: 0.0224 (Coord: 0.0143) | Erro Médio: 0.62 px
+Step [100/200] | Total Loss: 0.1089 (Coord: 0.0758) | Erro Médio: 1.74 px
+Step [110/200] | Total Loss: 0.1019 (Coord: 0.0427) | Erro Médio: 1.13 px
+Step [120/200] | Total Loss: 0.1044 (Coord: 0.0653) | Erro Médio: 1.53 px
+Step [130/200] | Total Loss: 0.0913 (Coord: 0.0763) | Erro Médio: 1.75 px
+Step [140/200] | Total Loss: 0.0394 (Coord: 0.0280) | Erro Médio: 0.88 px
+Step [150/200] | Total Loss: 0.0304 (Coord: 0.0245) | Erro Médio: 0.82 px
+Step [160/200] | Total Loss: 0.0410 (Coord: 0.0309) | Erro Médio: 0.94 px
+Step [170/200] | Total Loss: 0.0319 (Coord: 0.0199) | Erro Médio: 0.73 px
+Step [180/200] | Total Loss: 0.1310 (Coord: 0.1005) | Erro Médio: 2.22 px
+Step [190/200] | Total Loss: 0.1648 (Coord: 0.1409) | Erro Médio: 2.96 px
+Step [200/200] | Total Loss: 0.0507 (Coord: 0.0347) | Erro Médio: 1.02 px
+
+Epoch 33/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0454 (Coord: 0.0307) | Erro Médio: 0.94 px
+Step [20/200] | Total Loss: 0.0824 (Coord: 0.0748) | Erro Médio: 1.69 px
+Step [30/200] | Total Loss: 0.0539 (Coord: 0.0349) | Erro Médio: 1.01 px
+Step [40/200] | Total Loss: 0.0344 (Coord: 0.0237) | Erro Médio: 0.78 px
+Step [50/200] | Total Loss: 0.0915 (Coord: 0.0671) | Erro Médio: 1.59 px
+Step [60/200] | Total Loss: 0.0499 (Coord: 0.0185) | Erro Médio: 0.70 px
+Step [70/200] | Total Loss: 0.0777 (Coord: 0.0560) | Erro Médio: 1.36 px
+Step [80/200] | Total Loss: 0.0380 (Coord: 0.0285) | Erro Médio: 0.92 px
+Step [90/200] | Total Loss: 0.0546 (Coord: 0.0373) | Erro Médio: 1.05 px
+Step [100/200] | Total Loss: 0.0496 (Coord: 0.0410) | Erro Médio: 1.16 px
+Step [110/200] | Total Loss: 0.0519 (Coord: 0.0353) | Erro Médio: 0.97 px
+Step [120/200] | Total Loss: 0.1343 (Coord: 0.0988) | Erro Médio: 2.16 px
+Step [130/200] | Total Loss: 0.0402 (Coord: 0.0343) | Erro Médio: 0.98 px
+Step [140/200] | Total Loss: 0.0306 (Coord: 0.0219) | Erro Médio: 0.77 px
+Step [150/200] | Total Loss: 0.0564 (Coord: 0.0371) | Erro Médio: 1.04 px
+Step [160/200] | Total Loss: 0.0649 (Coord: 0.0482) | Erro Médio: 1.22 px
+Step [170/200] | Total Loss: 0.0552 (Coord: 0.0345) | Erro Médio: 1.04 px
+Step [180/200] | Total Loss: 0.0677 (Coord: 0.0380) | Erro Médio: 1.05 px
+Step [190/200] | Total Loss: 0.0357 (Coord: 0.0241) | Erro Médio: 0.82 px
+Step [200/200] | Total Loss: 0.0653 (Coord: 0.0306) | Erro Médio: 0.89 px
+
+Epoch 34/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0428 (Coord: 0.0220) | Erro Médio: 0.74 px
+Step [20/200] | Total Loss: 0.0698 (Coord: 0.0387) | Erro Médio: 1.10 px
+Step [30/200] | Total Loss: 0.1482 (Coord: 0.0729) | Erro Médio: 1.63 px
+Step [40/200] | Total Loss: 0.0622 (Coord: 0.0506) | Erro Médio: 1.25 px
+Step [50/200] | Total Loss: 0.1723 (Coord: 0.1192) | Erro Médio: 2.52 px
+Step [60/200] | Total Loss: 0.0788 (Coord: 0.0579) | Erro Médio: 1.47 px
+Step [70/200] | Total Loss: 0.0257 (Coord: 0.0197) | Erro Médio: 0.70 px
+Step [80/200] | Total Loss: 0.0337 (Coord: 0.0221) | Erro Médio: 0.77 px
+Step [90/200] | Total Loss: 0.0567 (Coord: 0.0334) | Erro Médio: 0.97 px
+Step [100/200] | Total Loss: 0.0806 (Coord: 0.0553) | Erro Médio: 1.39 px
+Step [110/200] | Total Loss: 0.0781 (Coord: 0.0376) | Erro Médio: 1.04 px
+Step [120/200] | Total Loss: 0.0650 (Coord: 0.0433) | Erro Médio: 1.15 px
+Step [130/200] | Total Loss: 0.1005 (Coord: 0.0677) | Erro Médio: 1.61 px
+Step [140/200] | Total Loss: 0.0447 (Coord: 0.0293) | Erro Médio: 0.90 px
+Step [150/200] | Total Loss: 0.0876 (Coord: 0.0648) | Erro Médio: 1.55 px
+Step [160/200] | Total Loss: 0.0246 (Coord: 0.0219) | Erro Médio: 0.78 px
+Step [170/200] | Total Loss: 0.0846 (Coord: 0.0560) | Erro Médio: 1.43 px
+Step [180/200] | Total Loss: 0.0598 (Coord: 0.0389) | Erro Médio: 1.06 px
+Step [190/200] | Total Loss: 0.0669 (Coord: 0.0552) | Erro Médio: 1.34 px
+Step [200/200] | Total Loss: 0.0442 (Coord: 0.0326) | Erro Médio: 1.00 px
+
+Epoch 35/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0768 (Coord: 0.0474) | Erro Médio: 1.25 px
+Step [20/200] | Total Loss: 0.0477 (Coord: 0.0257) | Erro Médio: 0.87 px
+Step [30/200] | Total Loss: 0.1232 (Coord: 0.0993) | Erro Médio: 2.02 px
+Step [40/200] | Total Loss: 0.0401 (Coord: 0.0255) | Erro Médio: 0.84 px
+Step [50/200] | Total Loss: 0.0423 (Coord: 0.0311) | Erro Médio: 0.92 px
+Step [60/200] | Total Loss: 0.0327 (Coord: 0.0276) | Erro Médio: 0.85 px
+Step [70/200] | Total Loss: 0.0563 (Coord: 0.0276) | Erro Médio: 0.88 px
+Step [80/200] | Total Loss: 0.0336 (Coord: 0.0287) | Erro Médio: 0.93 px
+Step [90/200] | Total Loss: 0.0560 (Coord: 0.0410) | Erro Médio: 1.12 px
+Step [100/200] | Total Loss: 0.0356 (Coord: 0.0283) | Erro Médio: 0.87 px
+Step [110/200] | Total Loss: 0.0344 (Coord: 0.0200) | Erro Médio: 0.73 px
+Step [120/200] | Total Loss: 0.1525 (Coord: 0.1243) | Erro Médio: 2.58 px
+Step [130/200] | Total Loss: 0.0342 (Coord: 0.0254) | Erro Médio: 0.84 px
+Step [140/200] | Total Loss: 0.0648 (Coord: 0.0205) | Erro Médio: 0.73 px
+Step [150/200] | Total Loss: 0.0328 (Coord: 0.0226) | Erro Médio: 0.79 px
+Step [160/200] | Total Loss: 0.0435 (Coord: 0.0337) | Erro Médio: 0.98 px
+Step [170/200] | Total Loss: 0.0700 (Coord: 0.0467) | Erro Médio: 1.23 px
+Step [180/200] | Total Loss: 0.0951 (Coord: 0.0502) | Erro Médio: 1.27 px
+Step [190/200] | Total Loss: 0.0433 (Coord: 0.0293) | Erro Médio: 0.93 px
+Step [200/200] | Total Loss: 0.0213 (Coord: 0.0138) | Erro Médio: 0.61 px
+>>> [DEBUG] A abrir validação da Época 35. Fecha a janela para continuar! <<<
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_10_layers_35epochs_ckpt.pth
+
+Epoch 36/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0419 (Coord: 0.0296) | Erro Médio: 0.93 px
+Step [20/200] | Total Loss: 0.0536 (Coord: 0.0381) | Erro Médio: 1.05 px
+Step [30/200] | Total Loss: 0.0870 (Coord: 0.0473) | Erro Médio: 1.28 px
+Step [40/200] | Total Loss: 0.0730 (Coord: 0.0300) | Erro Médio: 0.93 px
+Step [50/200] | Total Loss: 0.0462 (Coord: 0.0259) | Erro Médio: 0.83 px
+Step [60/200] | Total Loss: 0.0699 (Coord: 0.0488) | Erro Médio: 1.23 px
+Step [70/200] | Total Loss: 0.0387 (Coord: 0.0335) | Erro Médio: 0.93 px
+Step [80/200] | Total Loss: 0.0526 (Coord: 0.0408) | Erro Médio: 1.18 px
+Step [90/200] | Total Loss: 0.0615 (Coord: 0.0435) | Erro Médio: 1.18 px
+Step [100/200] | Total Loss: 0.0614 (Coord: 0.0431) | Erro Médio: 1.13 px
+Step [110/200] | Total Loss: 0.0320 (Coord: 0.0242) | Erro Médio: 0.80 px
+Step [120/200] | Total Loss: 0.0433 (Coord: 0.0256) | Erro Médio: 0.81 px
+Step [130/200] | Total Loss: 0.0305 (Coord: 0.0230) | Erro Médio: 0.79 px
+Step [140/200] | Total Loss: 0.0936 (Coord: 0.0871) | Erro Médio: 1.88 px
+Step [150/200] | Total Loss: 0.0796 (Coord: 0.0603) | Erro Médio: 1.45 px
+Step [160/200] | Total Loss: 0.0741 (Coord: 0.0270) | Erro Médio: 0.86 px
+Step [170/200] | Total Loss: 0.0335 (Coord: 0.0219) | Erro Médio: 0.77 px
+Step [180/200] | Total Loss: 0.0295 (Coord: 0.0107) | Erro Médio: 0.51 px
+Step [190/200] | Total Loss: 0.0789 (Coord: 0.0566) | Erro Médio: 1.42 px
+Step [200/200] | Total Loss: 0.0845 (Coord: 0.0736) | Erro Médio: 1.69 px
+
+Epoch 37/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0440 (Coord: 0.0352) | Erro Médio: 1.01 px
+Step [20/200] | Total Loss: 0.0186 (Coord: 0.0142) | Erro Médio: 0.60 px
+Step [30/200] | Total Loss: 0.0538 (Coord: 0.0216) | Erro Médio: 0.77 px
+Step [40/200] | Total Loss: 0.0516 (Coord: 0.0158) | Erro Médio: 0.65 px
+Step [50/200] | Total Loss: 0.0226 (Coord: 0.0186) | Erro Médio: 0.69 px
+Step [60/200] | Total Loss: 0.0335 (Coord: 0.0238) | Erro Médio: 0.80 px
+Step [70/200] | Total Loss: 0.0557 (Coord: 0.0451) | Erro Médio: 1.20 px
+Step [80/200] | Total Loss: 0.0714 (Coord: 0.0368) | Erro Médio: 1.00 px
+Step [90/200] | Total Loss: 0.0340 (Coord: 0.0160) | Erro Médio: 0.65 px
+Step [100/200] | Total Loss: 0.0517 (Coord: 0.0259) | Erro Médio: 0.86 px
+Step [110/200] | Total Loss: 0.0471 (Coord: 0.0295) | Erro Médio: 0.91 px
+Step [120/200] | Total Loss: 0.0544 (Coord: 0.0206) | Erro Médio: 0.76 px
+Step [130/200] | Total Loss: 0.0903 (Coord: 0.0777) | Erro Médio: 1.82 px
+Step [140/200] | Total Loss: 0.0276 (Coord: 0.0146) | Erro Médio: 0.59 px
+Step [150/200] | Total Loss: 0.1320 (Coord: 0.0979) | Erro Médio: 2.16 px
+Step [160/200] | Total Loss: 0.0426 (Coord: 0.0333) | Erro Médio: 0.98 px
+Step [170/200] | Total Loss: 0.0329 (Coord: 0.0305) | Erro Médio: 0.91 px
+Step [180/200] | Total Loss: 0.0246 (Coord: 0.0110) | Erro Médio: 0.54 px
+Step [190/200] | Total Loss: 0.0336 (Coord: 0.0197) | Erro Médio: 0.71 px
+Step [200/200] | Total Loss: 0.0507 (Coord: 0.0181) | Erro Médio: 0.69 px
+
+Epoch 38/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0348 (Coord: 0.0163) | Erro Médio: 0.66 px
+Step [20/200] | Total Loss: 0.0241 (Coord: 0.0180) | Erro Médio: 0.69 px
+Step [30/200] | Total Loss: 0.0599 (Coord: 0.0281) | Erro Médio: 0.88 px
+Step [40/200] | Total Loss: 0.0380 (Coord: 0.0316) | Erro Médio: 0.90 px
+Step [50/200] | Total Loss: 0.0762 (Coord: 0.0504) | Erro Médio: 1.27 px
+Step [60/200] | Total Loss: 0.0591 (Coord: 0.0395) | Erro Médio: 1.07 px
+Step [70/200] | Total Loss: 0.0458 (Coord: 0.0340) | Erro Médio: 0.96 px
+Step [80/200] | Total Loss: 0.0213 (Coord: 0.0189) | Erro Médio: 0.73 px
+Step [90/200] | Total Loss: 0.0867 (Coord: 0.0513) | Erro Médio: 1.31 px
+Step [100/200] | Total Loss: 0.0341 (Coord: 0.0267) | Erro Médio: 0.88 px
+Step [110/200] | Total Loss: 0.0363 (Coord: 0.0239) | Erro Médio: 0.79 px
+Step [120/200] | Total Loss: 0.0792 (Coord: 0.0503) | Erro Médio: 1.26 px
+Step [130/200] | Total Loss: 0.0259 (Coord: 0.0154) | Erro Médio: 0.63 px
+Step [140/200] | Total Loss: 0.0499 (Coord: 0.0223) | Erro Médio: 0.78 px
+Step [150/200] | Total Loss: 0.0460 (Coord: 0.0289) | Erro Médio: 0.92 px
+Step [160/200] | Total Loss: 0.0563 (Coord: 0.0319) | Erro Médio: 0.97 px
+Step [170/200] | Total Loss: 0.0623 (Coord: 0.0365) | Erro Médio: 1.00 px
+Step [180/200] | Total Loss: 0.0335 (Coord: 0.0191) | Erro Médio: 0.72 px
+Step [190/200] | Total Loss: 0.1032 (Coord: 0.0945) | Erro Médio: 2.08 px
+Step [200/200] | Total Loss: 0.0170 (Coord: 0.0104) | Erro Médio: 0.50 px
+
+Epoch 39/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0373 (Coord: 0.0206) | Erro Médio: 0.74 px
+Step [20/200] | Total Loss: 0.0234 (Coord: 0.0108) | Erro Médio: 0.52 px
+Step [30/200] | Total Loss: 0.3645 (Coord: 0.3211) | Erro Médio: 5.54 px
+Step [40/200] | Total Loss: 0.0554 (Coord: 0.0319) | Erro Médio: 0.99 px
+Step [50/200] | Total Loss: 0.0610 (Coord: 0.0408) | Erro Médio: 1.12 px
+Step [60/200] | Total Loss: 0.0194 (Coord: 0.0153) | Erro Médio: 0.64 px
+Step [70/200] | Total Loss: 0.0820 (Coord: 0.0506) | Erro Médio: 1.25 px
+Step [80/200] | Total Loss: 0.0460 (Coord: 0.0295) | Erro Médio: 0.93 px
+Step [90/200] | Total Loss: 0.0502 (Coord: 0.0315) | Erro Médio: 0.92 px
+Step [100/200] | Total Loss: 0.0865 (Coord: 0.0634) | Erro Médio: 1.57 px
+Step [110/200] | Total Loss: 0.0990 (Coord: 0.0672) | Erro Médio: 1.64 px
+Step [120/200] | Total Loss: 0.0226 (Coord: 0.0116) | Erro Médio: 0.54 px
+Step [130/200] | Total Loss: 0.0329 (Coord: 0.0270) | Erro Médio: 0.88 px
+Step [140/200] | Total Loss: 0.0724 (Coord: 0.0395) | Erro Médio: 1.06 px
+Step [150/200] | Total Loss: 0.0544 (Coord: 0.0326) | Erro Médio: 0.94 px
+Step [160/200] | Total Loss: 0.0828 (Coord: 0.0387) | Erro Médio: 1.05 px
+Step [170/200] | Total Loss: 0.0428 (Coord: 0.0353) | Erro Médio: 1.05 px
+Step [180/200] | Total Loss: 0.0366 (Coord: 0.0237) | Erro Médio: 0.83 px
+Step [190/200] | Total Loss: 0.0372 (Coord: 0.0175) | Erro Médio: 0.68 px
+Step [200/200] | Total Loss: 0.0224 (Coord: 0.0178) | Erro Médio: 0.66 px
+
+Epoch 40/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0663 (Coord: 0.0489) | Erro Médio: 1.20 px
+Step [20/200] | Total Loss: 0.0429 (Coord: 0.0179) | Erro Médio: 0.68 px
+Step [30/200] | Total Loss: 0.1554 (Coord: 0.1215) | Erro Médio: 2.52 px
+Step [40/200] | Total Loss: 0.0716 (Coord: 0.0357) | Erro Médio: 1.03 px
+Step [50/200] | Total Loss: 0.0373 (Coord: 0.0220) | Erro Médio: 0.77 px
+Step [60/200] | Total Loss: 0.1008 (Coord: 0.0833) | Erro Médio: 1.94 px
+Step [70/200] | Total Loss: 0.0363 (Coord: 0.0283) | Erro Médio: 0.88 px
+Step [80/200] | Total Loss: 0.0576 (Coord: 0.0469) | Erro Médio: 1.23 px
+Step [90/200] | Total Loss: 0.0451 (Coord: 0.0353) | Erro Médio: 1.01 px
+Step [100/200] | Total Loss: 0.0331 (Coord: 0.0134) | Erro Médio: 0.59 px
+Step [110/200] | Total Loss: 0.0344 (Coord: 0.0243) | Erro Médio: 0.81 px
+Step [120/200] | Total Loss: 0.0425 (Coord: 0.0167) | Erro Médio: 0.64 px
+Step [130/200] | Total Loss: 0.0354 (Coord: 0.0330) | Erro Médio: 1.00 px
+Step [140/200] | Total Loss: 0.0366 (Coord: 0.0218) | Erro Médio: 0.74 px
+Step [150/200] | Total Loss: 0.0374 (Coord: 0.0246) | Erro Médio: 0.82 px
+Step [160/200] | Total Loss: 0.0284 (Coord: 0.0123) | Erro Médio: 0.57 px
+Step [170/200] | Total Loss: 0.0898 (Coord: 0.0323) | Erro Médio: 0.95 px
+Step [180/200] | Total Loss: 0.0257 (Coord: 0.0183) | Erro Médio: 0.69 px
+Step [190/200] | Total Loss: 0.0322 (Coord: 0.0215) | Erro Médio: 0.74 px
+Step [200/200] | Total Loss: 0.0698 (Coord: 0.0385) | Erro Médio: 1.07 px
+>>> [DEBUG] A abrir validação da Época 40. Fecha a janela para continuar! <<<
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_10_layers_40epochs_ckpt.pth
+
+Epoch 41/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0472 (Coord: 0.0368) | Erro Médio: 1.01 px
+Step [20/200] | Total Loss: 0.0449 (Coord: 0.0300) | Erro Médio: 0.92 px
+Step [30/200] | Total Loss: 0.0613 (Coord: 0.0448) | Erro Médio: 1.17 px
+Step [40/200] | Total Loss: 0.0371 (Coord: 0.0261) | Erro Médio: 0.83 px
+Step [50/200] | Total Loss: 0.0602 (Coord: 0.0490) | Erro Médio: 1.28 px
+Step [60/200] | Total Loss: 0.0453 (Coord: 0.0342) | Erro Médio: 0.95 px
+Step [70/200] | Total Loss: 0.0352 (Coord: 0.0159) | Erro Médio: 0.63 px
+Step [80/200] | Total Loss: 0.0528 (Coord: 0.0250) | Erro Médio: 0.84 px
+Step [90/200] | Total Loss: 0.0331 (Coord: 0.0319) | Erro Médio: 0.96 px
+Step [100/200] | Total Loss: 0.0224 (Coord: 0.0143) | Erro Médio: 0.59 px
+Step [110/200] | Total Loss: 0.1860 (Coord: 0.1780) | Erro Médio: 3.33 px
+Step [120/200] | Total Loss: 0.0716 (Coord: 0.0424) | Erro Médio: 1.13 px
+Step [130/200] | Total Loss: 0.0307 (Coord: 0.0277) | Erro Médio: 0.86 px
+Step [140/200] | Total Loss: 0.0278 (Coord: 0.0224) | Erro Médio: 0.77 px
+Step [150/200] | Total Loss: 0.0530 (Coord: 0.0258) | Erro Médio: 0.84 px
+Step [160/200] | Total Loss: 0.0284 (Coord: 0.0143) | Erro Médio: 0.58 px
+Step [170/200] | Total Loss: 0.0305 (Coord: 0.0232) | Erro Médio: 0.78 px
+Step [180/200] | Total Loss: 0.0178 (Coord: 0.0140) | Erro Médio: 0.60 px
+Step [190/200] | Total Loss: 0.0603 (Coord: 0.0372) | Erro Médio: 1.03 px
+Step [200/200] | Total Loss: 0.0189 (Coord: 0.0110) | Erro Médio: 0.54 px
+
+Epoch 42/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0638 (Coord: 0.0445) | Erro Médio: 1.22 px
+Step [20/200] | Total Loss: 0.0240 (Coord: 0.0193) | Erro Médio: 0.72 px
+Step [30/200] | Total Loss: 0.0216 (Coord: 0.0163) | Erro Médio: 0.68 px
+Step [40/200] | Total Loss: 0.0576 (Coord: 0.0357) | Erro Médio: 1.02 px
+Step [50/200] | Total Loss: 0.0813 (Coord: 0.0509) | Erro Médio: 1.29 px
+Step [60/200] | Total Loss: 0.0494 (Coord: 0.0435) | Erro Médio: 1.11 px
+Step [70/200] | Total Loss: 0.0202 (Coord: 0.0178) | Erro Médio: 0.67 px
+Step [80/200] | Total Loss: 0.0333 (Coord: 0.0267) | Erro Médio: 0.81 px
+Step [90/200] | Total Loss: 0.0326 (Coord: 0.0205) | Erro Médio: 0.73 px
+Step [100/200] | Total Loss: 0.0900 (Coord: 0.0581) | Erro Médio: 1.40 px
+Step [110/200] | Total Loss: 0.0843 (Coord: 0.0460) | Erro Médio: 1.12 px
+Step [120/200] | Total Loss: 0.0415 (Coord: 0.0267) | Erro Médio: 0.87 px
+Step [130/200] | Total Loss: 0.0274 (Coord: 0.0195) | Erro Médio: 0.70 px
+Step [140/200] | Total Loss: 0.0413 (Coord: 0.0325) | Erro Médio: 0.92 px
+Step [150/200] | Total Loss: 0.0362 (Coord: 0.0235) | Erro Médio: 0.76 px
+Step [160/200] | Total Loss: 0.0370 (Coord: 0.0224) | Erro Médio: 0.75 px
+Step [170/200] | Total Loss: 0.0213 (Coord: 0.0133) | Erro Médio: 0.59 px
+Step [180/200] | Total Loss: 0.0247 (Coord: 0.0205) | Erro Médio: 0.76 px
+Step [190/200] | Total Loss: 0.0867 (Coord: 0.0602) | Erro Médio: 1.38 px
+Step [200/200] | Total Loss: 0.0244 (Coord: 0.0160) | Erro Médio: 0.64 px
+
+Epoch 43/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0153 (Coord: 0.0082) | Erro Médio: 0.45 px
+Step [20/200] | Total Loss: 0.0514 (Coord: 0.0446) | Erro Médio: 1.14 px
+Step [30/200] | Total Loss: 0.0378 (Coord: 0.0204) | Erro Médio: 0.72 px
+Step [40/200] | Total Loss: 0.0424 (Coord: 0.0201) | Erro Médio: 0.73 px
+Step [50/200] | Total Loss: 0.0586 (Coord: 0.0395) | Erro Médio: 1.10 px
+Step [60/200] | Total Loss: 0.0335 (Coord: 0.0287) | Erro Médio: 0.91 px
+Step [70/200] | Total Loss: 0.0357 (Coord: 0.0183) | Erro Médio: 0.68 px
+Step [80/200] | Total Loss: 0.0427 (Coord: 0.0413) | Erro Médio: 1.01 px
+Step [90/200] | Total Loss: 0.0648 (Coord: 0.0294) | Erro Médio: 0.91 px
+Step [100/200] | Total Loss: 0.0364 (Coord: 0.0255) | Erro Médio: 0.83 px
+Step [110/200] | Total Loss: 0.0717 (Coord: 0.0546) | Erro Médio: 1.34 px
+Step [120/200] | Total Loss: 0.0276 (Coord: 0.0193) | Erro Médio: 0.69 px
+Step [130/200] | Total Loss: 0.0389 (Coord: 0.0180) | Erro Médio: 0.70 px
+Step [140/200] | Total Loss: 0.0259 (Coord: 0.0114) | Erro Médio: 0.53 px
+Step [150/200] | Total Loss: 0.0684 (Coord: 0.0475) | Erro Médio: 1.21 px
+Step [160/200] | Total Loss: 0.0276 (Coord: 0.0187) | Erro Médio: 0.68 px
+Step [170/200] | Total Loss: 0.0460 (Coord: 0.0314) | Erro Médio: 0.97 px
+Step [180/200] | Total Loss: 0.0263 (Coord: 0.0169) | Erro Médio: 0.66 px
+Step [190/200] | Total Loss: 0.0492 (Coord: 0.0215) | Erro Médio: 0.73 px
+Step [200/200] | Total Loss: 0.0436 (Coord: 0.0295) | Erro Médio: 0.92 px
+
+Epoch 44/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0518 (Coord: 0.0397) | Erro Médio: 1.08 px
+Step [20/200] | Total Loss: 0.0281 (Coord: 0.0233) | Erro Médio: 0.76 px
+Step [30/200] | Total Loss: 0.0228 (Coord: 0.0163) | Erro Médio: 0.64 px
+Step [40/200] | Total Loss: 0.0346 (Coord: 0.0248) | Erro Médio: 0.84 px
+Step [50/200] | Total Loss: 0.0204 (Coord: 0.0134) | Erro Médio: 0.61 px
+Step [60/200] | Total Loss: 0.0477 (Coord: 0.0412) | Erro Médio: 1.16 px
+Step [70/200] | Total Loss: 0.0242 (Coord: 0.0217) | Erro Médio: 0.77 px
+Step [80/200] | Total Loss: 0.0546 (Coord: 0.0277) | Erro Médio: 0.87 px
+Step [90/200] | Total Loss: 0.0311 (Coord: 0.0242) | Erro Médio: 0.77 px
+Step [100/200] | Total Loss: 0.0354 (Coord: 0.0300) | Erro Médio: 0.93 px
+Step [110/200] | Total Loss: 0.0387 (Coord: 0.0178) | Erro Médio: 0.69 px
+Step [120/200] | Total Loss: 0.0374 (Coord: 0.0343) | Erro Médio: 0.98 px
+Step [130/200] | Total Loss: 0.0424 (Coord: 0.0299) | Erro Médio: 0.90 px
+Step [140/200] | Total Loss: 0.0323 (Coord: 0.0222) | Erro Médio: 0.75 px
+Step [150/200] | Total Loss: 0.0385 (Coord: 0.0199) | Erro Médio: 0.73 px
+Step [160/200] | Total Loss: 0.0240 (Coord: 0.0167) | Erro Médio: 0.66 px
+Step [170/200] | Total Loss: 0.0648 (Coord: 0.0305) | Erro Médio: 0.92 px
+Step [180/200] | Total Loss: 0.1074 (Coord: 0.1023) | Erro Médio: 2.05 px
+Step [190/200] | Total Loss: 0.0203 (Coord: 0.0114) | Erro Médio: 0.54 px
+Step [200/200] | Total Loss: 0.0302 (Coord: 0.0251) | Erro Médio: 0.84 px
+
+Epoch 45/100 | Fase: 2
+Step [10/200] | Total Loss: 0.3607 (Coord: 0.3319) | Erro Médio: 5.78 px
+Step [20/200] | Total Loss: 0.0152 (Coord: 0.0116) | Erro Médio: 0.55 px
+Step [30/200] | Total Loss: 0.0262 (Coord: 0.0159) | Erro Médio: 0.65 px
+Step [40/200] | Total Loss: 0.0558 (Coord: 0.0445) | Erro Médio: 1.14 px
+Step [50/200] | Total Loss: 0.0727 (Coord: 0.0516) | Erro Médio: 1.35 px
+Step [60/200] | Total Loss: 0.0481 (Coord: 0.0314) | Erro Médio: 0.88 px
+Step [70/200] | Total Loss: 0.0472 (Coord: 0.0331) | Erro Médio: 0.97 px
+Step [80/200] | Total Loss: 0.1064 (Coord: 0.0678) | Erro Médio: 1.64 px
+Step [90/200] | Total Loss: 0.0401 (Coord: 0.0184) | Erro Médio: 0.63 px
+Step [100/200] | Total Loss: 0.0519 (Coord: 0.0377) | Erro Médio: 0.97 px
+Step [110/200] | Total Loss: 0.0272 (Coord: 0.0173) | Erro Médio: 0.66 px
+Step [120/200] | Total Loss: 0.0118 (Coord: 0.0101) | Erro Médio: 0.53 px
+Step [130/200] | Total Loss: 0.0412 (Coord: 0.0276) | Erro Médio: 0.85 px
+Step [140/200] | Total Loss: 0.0624 (Coord: 0.0531) | Erro Médio: 1.34 px
+Step [150/200] | Total Loss: 0.0233 (Coord: 0.0193) | Erro Médio: 0.71 px
+Step [160/200] | Total Loss: 0.0165 (Coord: 0.0146) | Erro Médio: 0.60 px
+Step [170/200] | Total Loss: 0.0237 (Coord: 0.0188) | Erro Médio: 0.69 px
+Step [180/200] | Total Loss: 0.0305 (Coord: 0.0176) | Erro Médio: 0.65 px
+Step [190/200] | Total Loss: 0.0617 (Coord: 0.0488) | Erro Médio: 1.21 px
+Step [200/200] | Total Loss: 0.0468 (Coord: 0.0430) | Erro Médio: 1.13 px
+>>> [DEBUG] A abrir validação da Época 45. Fecha a janela para continuar! <<<
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_10_layers_45epochs_ckpt.pth
+
+Epoch 46/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0268 (Coord: 0.0214) | Erro Médio: 0.73 px
+Step [20/200] | Total Loss: 0.0283 (Coord: 0.0147) | Erro Médio: 0.61 px
+Step [30/200] | Total Loss: 0.0239 (Coord: 0.0153) | Erro Médio: 0.63 px
+Step [40/200] | Total Loss: 0.0842 (Coord: 0.0524) | Erro Médio: 1.30 px
+Step [50/200] | Total Loss: 0.0591 (Coord: 0.0439) | Erro Médio: 1.18 px
+Step [60/200] | Total Loss: 0.0229 (Coord: 0.0163) | Erro Médio: 0.64 px
+Step [70/200] | Total Loss: 0.0987 (Coord: 0.0711) | Erro Médio: 1.67 px
+Step [80/200] | Total Loss: 0.1031 (Coord: 0.0843) | Erro Médio: 1.86 px
+Step [90/200] | Total Loss: 0.0377 (Coord: 0.0161) | Erro Médio: 0.64 px
+Step [100/200] | Total Loss: 0.0664 (Coord: 0.0329) | Erro Médio: 0.97 px
+Step [110/200] | Total Loss: 0.0218 (Coord: 0.0149) | Erro Médio: 0.61 px
+Step [120/200] | Total Loss: 0.1025 (Coord: 0.0803) | Erro Médio: 1.82 px
+Step [130/200] | Total Loss: 0.0357 (Coord: 0.0180) | Erro Médio: 0.68 px
+Step [140/200] | Total Loss: 0.0308 (Coord: 0.0191) | Erro Médio: 0.70 px
+Step [150/200] | Total Loss: 0.0807 (Coord: 0.0612) | Erro Médio: 1.48 px
+Step [160/200] | Total Loss: 0.0354 (Coord: 0.0220) | Erro Médio: 0.75 px
+Step [170/200] | Total Loss: 0.0359 (Coord: 0.0227) | Erro Médio: 0.78 px
+Step [180/200] | Total Loss: 0.0398 (Coord: 0.0264) | Erro Médio: 0.86 px
+Step [190/200] | Total Loss: 0.0460 (Coord: 0.0220) | Erro Médio: 0.77 px
+Step [200/200] | Total Loss: 0.0203 (Coord: 0.0147) | Erro Médio: 0.61 px
+
+Epoch 47/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0306 (Coord: 0.0169) | Erro Médio: 0.68 px
+Step [20/200] | Total Loss: 0.0615 (Coord: 0.0322) | Erro Médio: 0.96 px
+Step [30/200] | Total Loss: 0.0367 (Coord: 0.0274) | Erro Médio: 0.87 px
+Step [40/200] | Total Loss: 0.0266 (Coord: 0.0117) | Erro Médio: 0.54 px
+Step [50/200] | Total Loss: 0.0217 (Coord: 0.0138) | Erro Médio: 0.58 px
+Step [60/200] | Total Loss: 0.0605 (Coord: 0.0395) | Erro Médio: 1.02 px
+Step [70/200] | Total Loss: 0.0487 (Coord: 0.0248) | Erro Médio: 0.80 px
+Step [80/200] | Total Loss: 0.0208 (Coord: 0.0145) | Erro Médio: 0.60 px
+Step [90/200] | Total Loss: 0.0393 (Coord: 0.0230) | Erro Médio: 0.78 px
+Step [100/200] | Total Loss: 0.0273 (Coord: 0.0217) | Erro Médio: 0.73 px
+Step [110/200] | Total Loss: 0.0230 (Coord: 0.0131) | Erro Médio: 0.58 px
+Step [120/200] | Total Loss: 0.0836 (Coord: 0.0475) | Erro Médio: 1.25 px
+Step [130/200] | Total Loss: 0.0621 (Coord: 0.0335) | Erro Médio: 0.98 px
+Step [140/200] | Total Loss: 0.0689 (Coord: 0.0393) | Erro Médio: 1.11 px
+Step [150/200] | Total Loss: 0.0166 (Coord: 0.0083) | Erro Médio: 0.47 px
+Step [160/200] | Total Loss: 0.0265 (Coord: 0.0240) | Erro Médio: 0.82 px
+Step [170/200] | Total Loss: 0.0477 (Coord: 0.0184) | Erro Médio: 0.71 px
+Step [180/200] | Total Loss: 0.0469 (Coord: 0.0359) | Erro Médio: 1.06 px
+Step [190/200] | Total Loss: 0.0281 (Coord: 0.0177) | Erro Médio: 0.68 px
+Step [200/200] | Total Loss: 0.0555 (Coord: 0.0501) | Erro Médio: 1.26 px
+
+Epoch 48/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0183 (Coord: 0.0078) | Erro Médio: 0.44 px
+Step [20/200] | Total Loss: 0.0192 (Coord: 0.0106) | Erro Médio: 0.53 px
+Step [30/200] | Total Loss: 0.0225 (Coord: 0.0170) | Erro Médio: 0.66 px
+Step [40/200] | Total Loss: 0.0391 (Coord: 0.0219) | Erro Médio: 0.80 px
+Step [50/200] | Total Loss: 0.0375 (Coord: 0.0125) | Erro Médio: 0.58 px
+Step [60/200] | Total Loss: 0.0212 (Coord: 0.0202) | Erro Médio: 0.73 px
+Step [70/200] | Total Loss: 0.0219 (Coord: 0.0133) | Erro Médio: 0.57 px
+Step [80/200] | Total Loss: 0.0427 (Coord: 0.0330) | Erro Médio: 1.01 px
+Step [90/200] | Total Loss: 0.0403 (Coord: 0.0264) | Erro Médio: 0.88 px
+Step [100/200] | Total Loss: 0.0409 (Coord: 0.0211) | Erro Médio: 0.70 px
+Step [110/200] | Total Loss: 0.0338 (Coord: 0.0243) | Erro Médio: 0.82 px
+Step [120/200] | Total Loss: 0.0957 (Coord: 0.0610) | Erro Médio: 1.47 px
+Step [130/200] | Total Loss: 0.0219 (Coord: 0.0197) | Erro Médio: 0.71 px
+Step [140/200] | Total Loss: 0.0353 (Coord: 0.0159) | Erro Médio: 0.62 px
+Step [150/200] | Total Loss: 0.0505 (Coord: 0.0283) | Erro Médio: 0.87 px
+Step [160/200] | Total Loss: 0.0421 (Coord: 0.0204) | Erro Médio: 0.75 px
+Step [170/200] | Total Loss: 0.0378 (Coord: 0.0226) | Erro Médio: 0.78 px
+Step [180/200] | Total Loss: 0.0232 (Coord: 0.0205) | Erro Médio: 0.73 px
+Step [190/200] | Total Loss: 0.0668 (Coord: 0.0371) | Erro Médio: 1.05 px
+Step [200/200] | Total Loss: 0.0469 (Coord: 0.0344) | Erro Médio: 1.03 px
+
+Epoch 49/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0482 (Coord: 0.0252) | Erro Médio: 0.84 px
+Step [20/200] | Total Loss: 0.0327 (Coord: 0.0150) | Erro Médio: 0.61 px
+Step [30/200] | Total Loss: 0.0507 (Coord: 0.0196) | Erro Médio: 0.73 px
+Step [40/200] | Total Loss: 0.0263 (Coord: 0.0112) | Erro Médio: 0.53 px
+Step [50/200] | Total Loss: 0.2736 (Coord: 0.2541) | Erro Médio: 5.09 px
+Step [60/200] | Total Loss: 0.0405 (Coord: 0.0274) | Erro Médio: 0.84 px
+Step [70/200] | Total Loss: 0.0443 (Coord: 0.0249) | Erro Médio: 0.83 px
+Step [80/200] | Total Loss: 0.0576 (Coord: 0.0296) | Erro Médio: 0.88 px
+Step [90/200] | Total Loss: 0.0560 (Coord: 0.0237) | Erro Médio: 0.79 px
+Step [100/200] | Total Loss: 0.0401 (Coord: 0.0347) | Erro Médio: 0.97 px
+Step [110/200] | Total Loss: 0.0397 (Coord: 0.0206) | Erro Médio: 0.73 px
+Step [120/200] | Total Loss: 0.0217 (Coord: 0.0140) | Erro Médio: 0.61 px
+Step [130/200] | Total Loss: 0.0522 (Coord: 0.0460) | Erro Médio: 1.24 px
+Step [140/200] | Total Loss: 0.0513 (Coord: 0.0339) | Erro Médio: 0.99 px
+Step [150/200] | Total Loss: 0.0130 (Coord: 0.0113) | Erro Médio: 0.54 px
+Step [160/200] | Total Loss: 0.1081 (Coord: 0.1009) | Erro Médio: 2.01 px
+Step [170/200] | Total Loss: 0.0289 (Coord: 0.0216) | Erro Médio: 0.74 px
+Step [180/200] | Total Loss: 0.0528 (Coord: 0.0377) | Erro Médio: 1.02 px
+Step [190/200] | Total Loss: 0.0313 (Coord: 0.0248) | Erro Médio: 0.83 px
+Step [200/200] | Total Loss: 0.0200 (Coord: 0.0105) | Erro Médio: 0.53 px
+
+Epoch 50/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0441 (Coord: 0.0329) | Erro Médio: 0.93 px
+Step [20/200] | Total Loss: 0.0313 (Coord: 0.0268) | Erro Médio: 0.86 px
+Step [30/200] | Total Loss: 0.0485 (Coord: 0.0331) | Erro Médio: 1.00 px
+Step [40/200] | Total Loss: 0.0258 (Coord: 0.0170) | Erro Médio: 0.67 px
+Step [50/200] | Total Loss: 0.0371 (Coord: 0.0296) | Erro Médio: 0.87 px
+Step [60/200] | Total Loss: 0.0447 (Coord: 0.0274) | Erro Médio: 0.87 px
+Step [70/200] | Total Loss: 0.0102 (Coord: 0.0086) | Erro Médio: 0.45 px
+Step [80/200] | Total Loss: 0.0251 (Coord: 0.0152) | Erro Médio: 0.63 px
+Step [90/200] | Total Loss: 0.0290 (Coord: 0.0229) | Erro Médio: 0.80 px
+Step [100/200] | Total Loss: 0.0520 (Coord: 0.0433) | Erro Médio: 1.09 px
+Step [110/200] | Total Loss: 0.0346 (Coord: 0.0315) | Erro Médio: 0.95 px
+Step [120/200] | Total Loss: 0.0698 (Coord: 0.0492) | Erro Médio: 1.26 px
+Step [130/200] | Total Loss: 0.0230 (Coord: 0.0179) | Erro Médio: 0.67 px
+Step [140/200] | Total Loss: 0.0272 (Coord: 0.0251) | Erro Médio: 0.83 px
+Step [150/200] | Total Loss: 0.0374 (Coord: 0.0313) | Erro Médio: 0.90 px
+Step [160/200] | Total Loss: 0.0422 (Coord: 0.0229) | Erro Médio: 0.79 px
+Step [170/200] | Total Loss: 0.0451 (Coord: 0.0212) | Erro Médio: 0.74 px
+Step [180/200] | Total Loss: 0.0224 (Coord: 0.0203) | Erro Médio: 0.72 px
+Step [190/200] | Total Loss: 0.0187 (Coord: 0.0119) | Erro Médio: 0.55 px
+Step [200/200] | Total Loss: 0.0146 (Coord: 0.0122) | Erro Médio: 0.57 px
+>>> [DEBUG] A abrir validação da Época 50. Fecha a janela para continuar! <<<
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_10_layers_50epochs_ckpt.pth
+
+Epoch 51/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0488 (Coord: 0.0301) | Erro Médio: 0.90 px
+Step [20/200] | Total Loss: 0.0285 (Coord: 0.0172) | Erro Médio: 0.63 px
+Step [30/200] | Total Loss: 0.0380 (Coord: 0.0333) | Erro Médio: 0.98 px
+Step [40/200] | Total Loss: 0.0320 (Coord: 0.0171) | Erro Médio: 0.65 px
+Step [50/200] | Total Loss: 0.0348 (Coord: 0.0225) | Erro Médio: 0.76 px
+Step [60/200] | Total Loss: 0.0448 (Coord: 0.0296) | Erro Médio: 0.92 px
+Step [70/200] | Total Loss: 0.0196 (Coord: 0.0187) | Erro Médio: 0.72 px
+Step [80/200] | Total Loss: 0.0104 (Coord: 0.0086) | Erro Médio: 0.48 px
+Step [90/200] | Total Loss: 0.0395 (Coord: 0.0281) | Erro Médio: 0.88 px
+Step [100/200] | Total Loss: 0.0711 (Coord: 0.0430) | Erro Médio: 1.14 px
+Step [110/200] | Total Loss: 0.0169 (Coord: 0.0163) | Erro Médio: 0.66 px
+Step [120/200] | Total Loss: 0.0612 (Coord: 0.0443) | Erro Médio: 1.19 px
+Step [130/200] | Total Loss: 0.0490 (Coord: 0.0256) | Erro Médio: 0.82 px
+Step [140/200] | Total Loss: 0.0514 (Coord: 0.0360) | Erro Médio: 0.99 px
+Step [150/200] | Total Loss: 0.0284 (Coord: 0.0160) | Erro Médio: 0.64 px
+Step [160/200] | Total Loss: 0.0710 (Coord: 0.0377) | Erro Médio: 1.07 px
+Step [170/200] | Total Loss: 0.0265 (Coord: 0.0191) | Erro Médio: 0.71 px
+Step [180/200] | Total Loss: 0.0237 (Coord: 0.0192) | Erro Médio: 0.70 px
+Step [190/200] | Total Loss: 0.0912 (Coord: 0.0647) | Erro Médio: 1.53 px
+Step [200/200] | Total Loss: 0.0337 (Coord: 0.0179) | Erro Médio: 0.68 px
+
+Epoch 52/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0553 (Coord: 0.0233) | Erro Médio: 0.80 px
+Step [20/200] | Total Loss: 0.0248 (Coord: 0.0188) | Erro Médio: 0.69 px
+Step [30/200] | Total Loss: 0.0262 (Coord: 0.0162) | Erro Médio: 0.64 px
+Step [40/200] | Total Loss: 0.0212 (Coord: 0.0131) | Erro Médio: 0.58 px
+Step [50/200] | Total Loss: 0.0179 (Coord: 0.0095) | Erro Médio: 0.49 px
+Step [60/200] | Total Loss: 0.0313 (Coord: 0.0273) | Erro Médio: 0.88 px
+Step [70/200] | Total Loss: 0.0293 (Coord: 0.0139) | Erro Médio: 0.60 px
+Step [80/200] | Total Loss: 0.0226 (Coord: 0.0215) | Erro Médio: 0.75 px
+Step [90/200] | Total Loss: 0.0352 (Coord: 0.0206) | Erro Médio: 0.69 px
+Step [100/200] | Total Loss: 0.0321 (Coord: 0.0266) | Erro Médio: 0.83 px
+Step [110/200] | Total Loss: 0.0323 (Coord: 0.0219) | Erro Médio: 0.73 px
+Step [120/200] | Total Loss: 0.0455 (Coord: 0.0264) | Erro Médio: 0.81 px
+Step [130/200] | Total Loss: 0.0144 (Coord: 0.0107) | Erro Médio: 0.53 px
+Step [140/200] | Total Loss: 0.0744 (Coord: 0.0510) | Erro Médio: 1.34 px
+Step [150/200] | Total Loss: 0.0330 (Coord: 0.0174) | Erro Médio: 0.64 px
+Step [160/200] | Total Loss: 0.0381 (Coord: 0.0336) | Erro Médio: 0.94 px
+Step [170/200] | Total Loss: 0.0090 (Coord: 0.0076) | Erro Médio: 0.43 px
+Step [180/200] | Total Loss: 0.0371 (Coord: 0.0224) | Erro Médio: 0.77 px
+Step [190/200] | Total Loss: 0.0396 (Coord: 0.0279) | Erro Médio: 0.84 px
+Step [200/200] | Total Loss: 0.0191 (Coord: 0.0147) | Erro Médio: 0.57 px
+
+Epoch 53/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0171 (Coord: 0.0103) | Erro Médio: 0.53 px
+Step [20/200] | Total Loss: 0.0305 (Coord: 0.0255) | Erro Médio: 0.81 px
+Step [30/200] | Total Loss: 0.0457 (Coord: 0.0195) | Erro Médio: 0.69 px
+Step [40/200] | Total Loss: 0.0379 (Coord: 0.0137) | Erro Médio: 0.57 px
+Step [50/200] | Total Loss: 0.0233 (Coord: 0.0144) | Erro Médio: 0.60 px
+Step [60/200] | Total Loss: 0.0469 (Coord: 0.0361) | Erro Médio: 0.96 px
+Step [70/200] | Total Loss: 0.0285 (Coord: 0.0166) | Erro Médio: 0.65 px
+Step [80/200] | Total Loss: 0.0245 (Coord: 0.0129) | Erro Médio: 0.58 px
+Step [90/200] | Total Loss: 0.0325 (Coord: 0.0152) | Erro Médio: 0.64 px
+Step [100/200] | Total Loss: 0.0413 (Coord: 0.0191) | Erro Médio: 0.70 px
+Step [110/200] | Total Loss: 0.0199 (Coord: 0.0166) | Erro Médio: 0.67 px
+Step [120/200] | Total Loss: 0.0267 (Coord: 0.0209) | Erro Médio: 0.72 px
+Step [130/200] | Total Loss: 0.0398 (Coord: 0.0296) | Erro Médio: 0.84 px
+Step [140/200] | Total Loss: 0.0249 (Coord: 0.0187) | Erro Médio: 0.70 px
+Step [150/200] | Total Loss: 0.0306 (Coord: 0.0207) | Erro Médio: 0.73 px
+Step [160/200] | Total Loss: 0.0239 (Coord: 0.0137) | Erro Médio: 0.57 px
+Step [170/200] | Total Loss: 0.0366 (Coord: 0.0244) | Erro Médio: 0.81 px
+Step [180/200] | Total Loss: 0.0216 (Coord: 0.0165) | Erro Médio: 0.64 px
+Step [190/200] | Total Loss: 0.0227 (Coord: 0.0185) | Erro Médio: 0.66 px
+Step [200/200] | Total Loss: 0.0255 (Coord: 0.0240) | Erro Médio: 0.81 px
+
+Epoch 54/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0185 (Coord: 0.0105) | Erro Médio: 0.50 px
+Step [20/200] | Total Loss: 0.0316 (Coord: 0.0161) | Erro Médio: 0.63 px
+Step [30/200] | Total Loss: 0.0343 (Coord: 0.0197) | Erro Médio: 0.70 px
+Step [40/200] | Total Loss: 0.0279 (Coord: 0.0192) | Erro Médio: 0.70 px
+Step [50/200] | Total Loss: 0.0212 (Coord: 0.0130) | Erro Médio: 0.56 px
+Step [60/200] | Total Loss: 0.3033 (Coord: 0.2765) | Erro Médio: 4.77 px
+Step [70/200] | Total Loss: 0.0304 (Coord: 0.0166) | Erro Médio: 0.63 px
+Step [80/200] | Total Loss: 0.0443 (Coord: 0.0280) | Erro Médio: 0.86 px
+Step [90/200] | Total Loss: 0.0440 (Coord: 0.0328) | Erro Médio: 0.96 px
+Step [100/200] | Total Loss: 0.0272 (Coord: 0.0205) | Erro Médio: 0.73 px
+Step [110/200] | Total Loss: 0.0454 (Coord: 0.0260) | Erro Médio: 0.84 px
+Step [120/200] | Total Loss: 0.0829 (Coord: 0.0697) | Erro Médio: 1.63 px
+Step [130/200] | Total Loss: 0.0165 (Coord: 0.0157) | Erro Médio: 0.63 px
+Step [140/200] | Total Loss: 0.0714 (Coord: 0.0560) | Erro Médio: 1.40 px
+Step [150/200] | Total Loss: 0.0331 (Coord: 0.0253) | Erro Médio: 0.81 px
+Step [160/200] | Total Loss: 0.0210 (Coord: 0.0125) | Erro Médio: 0.53 px
+Step [170/200] | Total Loss: 0.0363 (Coord: 0.0135) | Erro Médio: 0.60 px
+Step [180/200] | Total Loss: 0.0419 (Coord: 0.0219) | Erro Médio: 0.75 px
+Step [190/200] | Total Loss: 0.0366 (Coord: 0.0299) | Erro Médio: 0.93 px
+Step [200/200] | Total Loss: 0.0278 (Coord: 0.0171) | Erro Médio: 0.63 px
+
+Epoch 55/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0305 (Coord: 0.0290) | Erro Médio: 0.89 px
+Step [20/200] | Total Loss: 0.0149 (Coord: 0.0104) | Erro Médio: 0.53 px
+Step [30/200] | Total Loss: 0.0350 (Coord: 0.0186) | Erro Médio: 0.68 px
+Step [40/200] | Total Loss: 0.0208 (Coord: 0.0154) | Erro Médio: 0.61 px
+Step [50/200] | Total Loss: 0.0240 (Coord: 0.0122) | Erro Médio: 0.56 px
+Step [60/200] | Total Loss: 0.0291 (Coord: 0.0200) | Erro Médio: 0.72 px
+Step [70/200] | Total Loss: 0.0095 (Coord: 0.0062) | Erro Médio: 0.41 px
+Step [80/200] | Total Loss: 0.0474 (Coord: 0.0275) | Erro Médio: 0.86 px
+Step [90/200] | Total Loss: 0.0225 (Coord: 0.0193) | Erro Médio: 0.70 px
+Step [100/200] | Total Loss: 0.0191 (Coord: 0.0129) | Erro Médio: 0.57 px
+Step [110/200] | Total Loss: 0.0383 (Coord: 0.0187) | Erro Médio: 0.67 px
+Step [120/200] | Total Loss: 0.0253 (Coord: 0.0166) | Erro Médio: 0.66 px
+Step [130/200] | Total Loss: 0.0695 (Coord: 0.0673) | Erro Médio: 1.59 px
+Step [140/200] | Total Loss: 0.0147 (Coord: 0.0121) | Erro Médio: 0.53 px
+Step [150/200] | Total Loss: 0.0217 (Coord: 0.0166) | Erro Médio: 0.64 px
+Step [160/200] | Total Loss: 0.0623 (Coord: 0.0508) | Erro Médio: 1.33 px
+Step [170/200] | Total Loss: 0.0265 (Coord: 0.0120) | Erro Médio: 0.57 px
+Step [180/200] | Total Loss: 0.0453 (Coord: 0.0260) | Erro Médio: 0.82 px
+Step [190/200] | Total Loss: 0.0473 (Coord: 0.0366) | Erro Médio: 1.03 px
+Step [200/200] | Total Loss: 0.0144 (Coord: 0.0092) | Erro Médio: 0.48 px
+>>> [DEBUG] A abrir validação da Época 55. Fecha a janela para continuar! <<<
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_10_layers_55epochs_ckpt.pth
+
+Epoch 56/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0239 (Coord: 0.0207) | Erro Médio: 0.75 px
+Step [20/200] | Total Loss: 0.0373 (Coord: 0.0269) | Erro Médio: 0.79 px
+Step [30/200] | Total Loss: 0.0429 (Coord: 0.0323) | Erro Médio: 0.95 px
+Step [40/200] | Total Loss: 0.0356 (Coord: 0.0332) | Erro Médio: 0.94 px
+Step [50/200] | Total Loss: 0.0199 (Coord: 0.0189) | Erro Médio: 0.71 px
+Step [60/200] | Total Loss: 0.0317 (Coord: 0.0180) | Erro Médio: 0.66 px
+Step [70/200] | Total Loss: 0.0227 (Coord: 0.0158) | Erro Médio: 0.62 px
+Step [80/200] | Total Loss: 0.0272 (Coord: 0.0150) | Erro Médio: 0.59 px
+Step [90/200] | Total Loss: 0.0328 (Coord: 0.0139) | Erro Médio: 0.60 px
+Step [100/200] | Total Loss: 0.0744 (Coord: 0.0397) | Erro Médio: 1.08 px
+Step [110/200] | Total Loss: 0.0308 (Coord: 0.0151) | Erro Médio: 0.62 px
+Step [120/200] | Total Loss: 0.0335 (Coord: 0.0173) | Erro Médio: 0.67 px
+Step [130/200] | Total Loss: 0.0288 (Coord: 0.0182) | Erro Médio: 0.68 px
+Step [140/200] | Total Loss: 0.0696 (Coord: 0.0323) | Erro Médio: 0.95 px
+Step [150/200] | Total Loss: 0.0356 (Coord: 0.0093) | Erro Médio: 0.48 px
+Step [160/200] | Total Loss: 0.0384 (Coord: 0.0302) | Erro Médio: 0.89 px
+Step [170/200] | Total Loss: 0.0450 (Coord: 0.0279) | Erro Médio: 0.83 px
+Step [180/200] | Total Loss: 0.0384 (Coord: 0.0250) | Erro Médio: 0.83 px
+Step [190/200] | Total Loss: 0.0605 (Coord: 0.0473) | Erro Médio: 1.23 px
+Step [200/200] | Total Loss: 0.0199 (Coord: 0.0070) | Erro Médio: 0.44 px
+
+Epoch 57/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0319 (Coord: 0.0254) | Erro Médio: 0.82 px
+Step [20/200] | Total Loss: 0.0153 (Coord: 0.0115) | Erro Médio: 0.54 px
+Step [30/200] | Total Loss: 0.0210 (Coord: 0.0190) | Erro Médio: 0.65 px
+Step [40/200] | Total Loss: 0.0535 (Coord: 0.0352) | Erro Médio: 1.00 px
+Step [50/200] | Total Loss: 0.0801 (Coord: 0.0599) | Erro Médio: 1.45 px
+Step [60/200] | Total Loss: 0.0158 (Coord: 0.0127) | Erro Médio: 0.59 px
+Step [70/200] | Total Loss: 0.0286 (Coord: 0.0227) | Erro Médio: 0.77 px
+Step [80/200] | Total Loss: 0.0702 (Coord: 0.0532) | Erro Médio: 1.38 px
+Step [90/200] | Total Loss: 0.0353 (Coord: 0.0191) | Erro Médio: 0.68 px
+Step [100/200] | Total Loss: 0.0386 (Coord: 0.0295) | Erro Médio: 0.84 px
+Step [110/200] | Total Loss: 0.1568 (Coord: 0.1414) | Erro Médio: 2.79 px
+Step [120/200] | Total Loss: 0.0828 (Coord: 0.0548) | Erro Médio: 1.32 px
+Step [130/200] | Total Loss: 0.0322 (Coord: 0.0233) | Erro Médio: 0.79 px
+Step [140/200] | Total Loss: 0.0280 (Coord: 0.0227) | Erro Médio: 0.74 px
+Step [150/200] | Total Loss: 0.0217 (Coord: 0.0161) | Erro Médio: 0.64 px
+Step [160/200] | Total Loss: 0.0215 (Coord: 0.0082) | Erro Médio: 0.44 px
+Step [170/200] | Total Loss: 0.0355 (Coord: 0.0310) | Erro Médio: 0.93 px
+Step [180/200] | Total Loss: 0.0446 (Coord: 0.0243) | Erro Médio: 0.79 px
+Step [190/200] | Total Loss: 0.0195 (Coord: 0.0168) | Erro Médio: 0.61 px
+Step [200/200] | Total Loss: 0.0220 (Coord: 0.0137) | Erro Médio: 0.60 px
+
+Epoch 58/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0284 (Coord: 0.0220) | Erro Médio: 0.77 px
+Step [20/200] | Total Loss: 0.0444 (Coord: 0.0382) | Erro Médio: 0.99 px
+Step [30/200] | Total Loss: 0.0106 (Coord: 0.0079) | Erro Médio: 0.47 px
+Step [40/200] | Total Loss: 0.0247 (Coord: 0.0173) | Erro Médio: 0.64 px
+Step [50/200] | Total Loss: 0.0327 (Coord: 0.0161) | Erro Médio: 0.65 px
+Step [60/200] | Total Loss: 0.0566 (Coord: 0.0322) | Erro Médio: 0.92 px
+Step [70/200] | Total Loss: 0.0494 (Coord: 0.0241) | Erro Médio: 0.76 px
+Step [80/200] | Total Loss: 0.0165 (Coord: 0.0146) | Erro Médio: 0.61 px
+Step [90/200] | Total Loss: 0.0151 (Coord: 0.0096) | Erro Médio: 0.49 px
+Step [100/200] | Total Loss: 0.0168 (Coord: 0.0156) | Erro Médio: 0.61 px
+Step [110/200] | Total Loss: 0.0177 (Coord: 0.0155) | Erro Médio: 0.63 px
+Step [120/200] | Total Loss: 0.0296 (Coord: 0.0185) | Erro Médio: 0.71 px
+Step [130/200] | Total Loss: 0.0184 (Coord: 0.0174) | Erro Médio: 0.67 px
+Step [140/200] | Total Loss: 0.0532 (Coord: 0.0437) | Erro Médio: 1.12 px
+Step [150/200] | Total Loss: 0.0240 (Coord: 0.0085) | Erro Médio: 0.47 px
+Step [160/200] | Total Loss: 0.0268 (Coord: 0.0212) | Erro Médio: 0.74 px
+Step [170/200] | Total Loss: 0.0540 (Coord: 0.0538) | Erro Médio: 1.37 px
+Step [180/200] | Total Loss: 0.0249 (Coord: 0.0234) | Erro Médio: 0.77 px
+Step [190/200] | Total Loss: 0.0257 (Coord: 0.0185) | Erro Médio: 0.68 px
+Step [200/200] | Total Loss: 0.0298 (Coord: 0.0151) | Erro Médio: 0.61 px
+
+Epoch 59/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0276 (Coord: 0.0150) | Erro Médio: 0.63 px
+Step [20/200] | Total Loss: 0.0188 (Coord: 0.0152) | Erro Médio: 0.62 px
+Step [30/200] | Total Loss: 0.0418 (Coord: 0.0380) | Erro Médio: 1.05 px
+Step [40/200] | Total Loss: 0.0861 (Coord: 0.0684) | Erro Médio: 1.57 px
+Step [50/200] | Total Loss: 0.0312 (Coord: 0.0227) | Erro Médio: 0.77 px
+Step [60/200] | Total Loss: 0.0372 (Coord: 0.0335) | Erro Médio: 0.95 px
+Step [70/200] | Total Loss: 0.0222 (Coord: 0.0122) | Erro Médio: 0.56 px
+Step [80/200] | Total Loss: 0.0258 (Coord: 0.0149) | Erro Médio: 0.58 px
+Step [90/200] | Total Loss: 0.0166 (Coord: 0.0087) | Erro Médio: 0.47 px
+Step [100/200] | Total Loss: 0.0449 (Coord: 0.0283) | Erro Médio: 0.83 px
+Step [110/200] | Total Loss: 0.0559 (Coord: 0.0284) | Erro Médio: 0.85 px
+Step [120/200] | Total Loss: 0.0241 (Coord: 0.0189) | Erro Médio: 0.68 px
+Step [130/200] | Total Loss: 0.0704 (Coord: 0.0507) | Erro Médio: 1.33 px
+Step [140/200] | Total Loss: 0.0456 (Coord: 0.0210) | Erro Médio: 0.73 px
+Step [150/200] | Total Loss: 0.0298 (Coord: 0.0171) | Erro Médio: 0.62 px
+Step [160/200] | Total Loss: 0.0189 (Coord: 0.0163) | Erro Médio: 0.63 px
+Step [170/200] | Total Loss: 0.0255 (Coord: 0.0144) | Erro Médio: 0.59 px
+Step [180/200] | Total Loss: 0.0225 (Coord: 0.0117) | Erro Médio: 0.56 px
+Step [190/200] | Total Loss: 0.0579 (Coord: 0.0321) | Erro Médio: 0.95 px
+Step [200/200] | Total Loss: 0.0249 (Coord: 0.0210) | Erro Médio: 0.75 px
+
+Epoch 60/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0229 (Coord: 0.0094) | Erro Médio: 0.50 px
+Step [20/200] | Total Loss: 0.0550 (Coord: 0.0232) | Erro Médio: 0.77 px
+Step [30/200] | Total Loss: 0.0307 (Coord: 0.0133) | Erro Médio: 0.56 px
+Step [40/200] | Total Loss: 0.0277 (Coord: 0.0157) | Erro Médio: 0.62 px
+Step [50/200] | Total Loss: 0.0303 (Coord: 0.0270) | Erro Médio: 0.83 px
+Step [60/200] | Total Loss: 0.0205 (Coord: 0.0173) | Erro Médio: 0.64 px
+Step [70/200] | Total Loss: 0.0381 (Coord: 0.0198) | Erro Médio: 0.65 px
+Step [80/200] | Total Loss: 0.0250 (Coord: 0.0221) | Erro Médio: 0.77 px
+Step [90/200] | Total Loss: 0.0114 (Coord: 0.0104) | Erro Médio: 0.51 px
+Step [100/200] | Total Loss: 0.0320 (Coord: 0.0134) | Erro Médio: 0.57 px
+Step [110/200] | Total Loss: 0.0166 (Coord: 0.0124) | Erro Médio: 0.56 px
+Step [120/200] | Total Loss: 0.0187 (Coord: 0.0100) | Erro Médio: 0.51 px
+Step [130/200] | Total Loss: 0.0624 (Coord: 0.0431) | Erro Médio: 1.11 px
+Step [140/200] | Total Loss: 0.0204 (Coord: 0.0146) | Erro Médio: 0.59 px
+Step [150/200] | Total Loss: 0.0456 (Coord: 0.0258) | Erro Médio: 0.82 px
+Step [160/200] | Total Loss: 0.0403 (Coord: 0.0312) | Erro Médio: 0.97 px
+Step [170/200] | Total Loss: 0.0341 (Coord: 0.0225) | Erro Médio: 0.75 px
+Step [180/200] | Total Loss: 0.0309 (Coord: 0.0240) | Erro Médio: 0.78 px
+Step [190/200] | Total Loss: 0.0457 (Coord: 0.0301) | Erro Médio: 0.96 px
+Step [200/200] | Total Loss: 0.0131 (Coord: 0.0127) | Erro Médio: 0.57 px
+>>> [DEBUG] A abrir validação da Época 60. Fecha a janela para continuar! <<<
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_10_layers_60epochs_ckpt.pth
+
+Epoch 61/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0540 (Coord: 0.0322) | Erro Médio: 0.99 px
+Step [20/200] | Total Loss: 0.0091 (Coord: 0.0056) | Erro Médio: 0.39 px
+Step [30/200] | Total Loss: 0.0338 (Coord: 0.0210) | Erro Médio: 0.74 px
+Step [40/200] | Total Loss: 0.0264 (Coord: 0.0144) | Erro Médio: 0.61 px
+Step [50/200] | Total Loss: 0.0392 (Coord: 0.0213) | Erro Médio: 0.77 px
+Step [60/200] | Total Loss: 0.0215 (Coord: 0.0194) | Erro Médio: 0.72 px
+Step [70/200] | Total Loss: 0.0310 (Coord: 0.0206) | Erro Médio: 0.71 px
+Step [80/200] | Total Loss: 0.0314 (Coord: 0.0092) | Erro Médio: 0.47 px
+Step [90/200] | Total Loss: 0.0111 (Coord: 0.0088) | Erro Médio: 0.50 px
+Step [100/200] | Total Loss: 0.0286 (Coord: 0.0251) | Erro Médio: 0.80 px
+Step [110/200] | Total Loss: 0.0345 (Coord: 0.0294) | Erro Médio: 0.93 px
+Step [120/200] | Total Loss: 0.0153 (Coord: 0.0128) | Erro Médio: 0.55 px
+Step [130/200] | Total Loss: 0.0118 (Coord: 0.0110) | Erro Médio: 0.51 px
+Step [140/200] | Total Loss: 0.0269 (Coord: 0.0161) | Erro Médio: 0.66 px
+Step [150/200] | Total Loss: 0.0359 (Coord: 0.0298) | Erro Médio: 0.87 px
+Step [160/200] | Total Loss: 0.0719 (Coord: 0.0602) | Erro Médio: 1.47 px
+Step [170/200] | Total Loss: 0.0498 (Coord: 0.0391) | Erro Médio: 1.07 px
+Step [180/200] | Total Loss: 0.0158 (Coord: 0.0108) | Erro Médio: 0.50 px
+Step [190/200] | Total Loss: 0.0445 (Coord: 0.0353) | Erro Médio: 1.04 px
+Step [200/200] | Total Loss: 0.0403 (Coord: 0.0358) | Erro Médio: 0.98 px
+
+Epoch 62/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0408 (Coord: 0.0165) | Erro Médio: 0.64 px
+Step [20/200] | Total Loss: 0.0077 (Coord: 0.0064) | Erro Médio: 0.43 px
+Step [30/200] | Total Loss: 0.0349 (Coord: 0.0207) | Erro Médio: 0.72 px
+Step [40/200] | Total Loss: 0.0418 (Coord: 0.0391) | Erro Médio: 1.00 px
+Step [50/200] | Total Loss: 0.0301 (Coord: 0.0258) | Erro Médio: 0.81 px
+Step [60/200] | Total Loss: 0.0318 (Coord: 0.0206) | Erro Médio: 0.72 px
+Step [70/200] | Total Loss: 0.0216 (Coord: 0.0145) | Erro Médio: 0.61 px
+Step [80/200] | Total Loss: 0.0235 (Coord: 0.0185) | Erro Médio: 0.69 px
+Step [90/200] | Total Loss: 0.0403 (Coord: 0.0265) | Erro Médio: 0.82 px
+Step [100/200] | Total Loss: 0.0215 (Coord: 0.0192) | Erro Médio: 0.71 px
+Step [110/200] | Total Loss: 0.0130 (Coord: 0.0125) | Erro Médio: 0.57 px
+Step [120/200] | Total Loss: 0.0196 (Coord: 0.0124) | Erro Médio: 0.54 px
+Step [130/200] | Total Loss: 0.0306 (Coord: 0.0205) | Erro Médio: 0.72 px
+Step [140/200] | Total Loss: 0.0292 (Coord: 0.0194) | Erro Médio: 0.74 px
+Step [150/200] | Total Loss: 0.0215 (Coord: 0.0178) | Erro Médio: 0.67 px
+Step [160/200] | Total Loss: 0.0551 (Coord: 0.0302) | Erro Médio: 0.91 px
+Step [170/200] | Total Loss: 0.0168 (Coord: 0.0145) | Erro Médio: 0.58 px
+Step [180/200] | Total Loss: 0.0174 (Coord: 0.0083) | Erro Médio: 0.46 px
+Step [190/200] | Total Loss: 0.0334 (Coord: 0.0190) | Erro Médio: 0.68 px
+Step [200/200] | Total Loss: 0.0319 (Coord: 0.0214) | Erro Médio: 0.76 px
+
+Epoch 63/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0223 (Coord: 0.0159) | Erro Médio: 0.64 px
+Step [20/200] | Total Loss: 0.0432 (Coord: 0.0260) | Erro Médio: 0.83 px
+Step [30/200] | Total Loss: 0.0315 (Coord: 0.0171) | Erro Médio: 0.65 px
+Step [40/200] | Total Loss: 0.0145 (Coord: 0.0109) | Erro Médio: 0.52 px
+Step [50/200] | Total Loss: 0.0151 (Coord: 0.0138) | Erro Médio: 0.56 px
+Step [60/200] | Total Loss: 0.0509 (Coord: 0.0247) | Erro Médio: 0.78 px
+Step [70/200] | Total Loss: 0.0405 (Coord: 0.0206) | Erro Médio: 0.73 px
+Step [80/200] | Total Loss: 0.0404 (Coord: 0.0216) | Erro Médio: 0.74 px
+Step [90/200] | Total Loss: 0.0175 (Coord: 0.0142) | Erro Médio: 0.61 px
+Step [100/200] | Total Loss: 0.0244 (Coord: 0.0233) | Erro Médio: 0.77 px
+Step [110/200] | Total Loss: 0.0112 (Coord: 0.0062) | Erro Médio: 0.41 px
+Step [120/200] | Total Loss: 0.0421 (Coord: 0.0215) | Erro Médio: 0.74 px
+Step [130/200] | Total Loss: 0.0102 (Coord: 0.0063) | Erro Médio: 0.41 px
+Step [140/200] | Total Loss: 0.0203 (Coord: 0.0114) | Erro Médio: 0.55 px
+Step [150/200] | Total Loss: 0.0281 (Coord: 0.0181) | Erro Médio: 0.66 px
+Step [160/200] | Total Loss: 0.0146 (Coord: 0.0115) | Erro Médio: 0.54 px
+Step [170/200] | Total Loss: 0.0390 (Coord: 0.0337) | Erro Médio: 0.99 px
+Step [180/200] | Total Loss: 0.0212 (Coord: 0.0174) | Erro Médio: 0.63 px
+Step [190/200] | Total Loss: 0.0249 (Coord: 0.0243) | Erro Médio: 0.83 px
+Step [200/200] | Total Loss: 0.0192 (Coord: 0.0096) | Erro Médio: 0.48 px
+
+Epoch 64/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0545 (Coord: 0.0335) | Erro Médio: 1.03 px
+Step [20/200] | Total Loss: 0.0212 (Coord: 0.0152) | Erro Médio: 0.58 px
+Step [30/200] | Total Loss: 0.0257 (Coord: 0.0120) | Erro Médio: 0.53 px
+Step [40/200] | Total Loss: 0.0155 (Coord: 0.0118) | Erro Médio: 0.54 px
+Step [50/200] | Total Loss: 0.0108 (Coord: 0.0078) | Erro Médio: 0.44 px
+Step [60/200] | Total Loss: 0.0084 (Coord: 0.0069) | Erro Médio: 0.43 px
+Step [70/200] | Total Loss: 0.0171 (Coord: 0.0130) | Erro Médio: 0.56 px
+Step [80/200] | Total Loss: 0.0318 (Coord: 0.0196) | Erro Médio: 0.71 px
+Step [90/200] | Total Loss: 0.0381 (Coord: 0.0198) | Erro Médio: 0.74 px
+Step [100/200] | Total Loss: 0.0218 (Coord: 0.0191) | Erro Médio: 0.71 px
+Step [110/200] | Total Loss: 0.0330 (Coord: 0.0161) | Erro Médio: 0.63 px
+Step [120/200] | Total Loss: 0.0421 (Coord: 0.0242) | Erro Médio: 0.79 px
+Step [130/200] | Total Loss: 0.0477 (Coord: 0.0400) | Erro Médio: 1.01 px
+Step [140/200] | Total Loss: 0.0354 (Coord: 0.0232) | Erro Médio: 0.77 px
+Step [150/200] | Total Loss: 0.0162 (Coord: 0.0133) | Erro Médio: 0.57 px
+Step [160/200] | Total Loss: 0.0338 (Coord: 0.0219) | Erro Médio: 0.76 px
+Step [170/200] | Total Loss: 0.0272 (Coord: 0.0193) | Erro Médio: 0.68 px
+Step [180/200] | Total Loss: 0.0437 (Coord: 0.0305) | Erro Médio: 0.92 px
+Step [190/200] | Total Loss: 0.1028 (Coord: 0.0988) | Erro Médio: 2.16 px
+Step [200/200] | Total Loss: 0.0240 (Coord: 0.0194) | Erro Médio: 0.68 px
+
+Epoch 65/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0230 (Coord: 0.0140) | Erro Médio: 0.60 px
+Step [20/200] | Total Loss: 0.0382 (Coord: 0.0176) | Erro Médio: 0.68 px
+Step [30/200] | Total Loss: 0.0313 (Coord: 0.0290) | Erro Médio: 0.82 px
+Step [40/200] | Total Loss: 0.1006 (Coord: 0.0828) | Erro Médio: 1.75 px
+Step [50/200] | Total Loss: 0.0297 (Coord: 0.0248) | Erro Médio: 0.82 px
+Step [60/200] | Total Loss: 0.0287 (Coord: 0.0283) | Erro Médio: 0.81 px
+Step [70/200] | Total Loss: 0.0451 (Coord: 0.0283) | Erro Médio: 0.88 px
+Step [80/200] | Total Loss: 0.0314 (Coord: 0.0171) | Erro Médio: 0.63 px
+Step [90/200] | Total Loss: 0.0183 (Coord: 0.0151) | Erro Médio: 0.63 px
+Step [100/200] | Total Loss: 0.0185 (Coord: 0.0124) | Erro Médio: 0.54 px
+Step [110/200] | Total Loss: 0.0236 (Coord: 0.0147) | Erro Médio: 0.59 px
+Step [120/200] | Total Loss: 0.0184 (Coord: 0.0145) | Erro Médio: 0.59 px
+Step [130/200] | Total Loss: 0.0166 (Coord: 0.0136) | Erro Médio: 0.58 px
+Step [140/200] | Total Loss: 0.0275 (Coord: 0.0162) | Erro Médio: 0.60 px
+Step [150/200] | Total Loss: 0.0389 (Coord: 0.0235) | Erro Médio: 0.78 px
+Step [160/200] | Total Loss: 0.0273 (Coord: 0.0145) | Erro Médio: 0.60 px
+Step [170/200] | Total Loss: 0.0353 (Coord: 0.0227) | Erro Médio: 0.74 px
+Step [180/200] | Total Loss: 0.0255 (Coord: 0.0179) | Erro Médio: 0.68 px
+Step [190/200] | Total Loss: 0.0175 (Coord: 0.0149) | Erro Médio: 0.62 px
+Step [200/200] | Total Loss: 0.0315 (Coord: 0.0276) | Erro Médio: 0.86 px
+>>> [DEBUG] A abrir validação da Época 65. Fecha a janela para continuar! <<<
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_10_layers_65epochs_ckpt.pth
+
+Epoch 66/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0376 (Coord: 0.0203) | Erro Médio: 0.72 px
+Step [20/200] | Total Loss: 0.0267 (Coord: 0.0122) | Erro Médio: 0.54 px
+Step [30/200] | Total Loss: 0.0272 (Coord: 0.0123) | Erro Médio: 0.57 px
+Step [40/200] | Total Loss: 0.0253 (Coord: 0.0146) | Erro Médio: 0.59 px
+Step [50/200] | Total Loss: 0.0427 (Coord: 0.0293) | Erro Médio: 0.90 px
+Step [60/200] | Total Loss: 0.0310 (Coord: 0.0173) | Erro Médio: 0.63 px
+Step [70/200] | Total Loss: 0.0578 (Coord: 0.0437) | Erro Médio: 1.14 px
+Step [80/200] | Total Loss: 0.0336 (Coord: 0.0208) | Erro Médio: 0.70 px
+Step [90/200] | Total Loss: 0.0434 (Coord: 0.0236) | Erro Médio: 0.79 px
+Step [100/200] | Total Loss: 0.0333 (Coord: 0.0220) | Erro Médio: 0.73 px
+Step [110/200] | Total Loss: 0.0137 (Coord: 0.0087) | Erro Médio: 0.46 px
+Step [120/200] | Total Loss: 0.0416 (Coord: 0.0337) | Erro Médio: 0.93 px
+Step [130/200] | Total Loss: 0.0448 (Coord: 0.0335) | Erro Médio: 0.97 px
+Step [140/200] | Total Loss: 0.0305 (Coord: 0.0280) | Erro Médio: 0.83 px
+Step [150/200] | Total Loss: 0.0174 (Coord: 0.0079) | Erro Médio: 0.41 px
+Step [160/200] | Total Loss: 0.0158 (Coord: 0.0132) | Erro Médio: 0.56 px
+Step [170/200] | Total Loss: 0.0339 (Coord: 0.0269) | Erro Médio: 0.86 px
+Step [180/200] | Total Loss: 0.0495 (Coord: 0.0360) | Erro Médio: 1.01 px
+Step [190/200] | Total Loss: 0.0098 (Coord: 0.0059) | Erro Médio: 0.40 px
+Step [200/200] | Total Loss: 0.0156 (Coord: 0.0133) | Erro Médio: 0.55 px
+
+Epoch 67/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0295 (Coord: 0.0137) | Erro Médio: 0.57 px
+Step [20/200] | Total Loss: 0.0495 (Coord: 0.0473) | Erro Médio: 1.19 px
+Step [30/200] | Total Loss: 0.0334 (Coord: 0.0159) | Erro Médio: 0.62 px
+Step [40/200] | Total Loss: 0.0199 (Coord: 0.0088) | Erro Médio: 0.48 px
+Step [50/200] | Total Loss: 0.0503 (Coord: 0.0382) | Erro Médio: 0.99 px
+Step [60/200] | Total Loss: 0.0257 (Coord: 0.0222) | Erro Médio: 0.77 px
+Step [70/200] | Total Loss: 0.0143 (Coord: 0.0123) | Erro Médio: 0.56 px
+Step [80/200] | Total Loss: 0.0337 (Coord: 0.0182) | Erro Médio: 0.65 px
+Step [90/200] | Total Loss: 0.0266 (Coord: 0.0155) | Erro Médio: 0.63 px
+Step [100/200] | Total Loss: 0.0159 (Coord: 0.0093) | Erro Médio: 0.48 px
+Step [110/200] | Total Loss: 0.0378 (Coord: 0.0268) | Erro Médio: 0.88 px
+Step [120/200] | Total Loss: 0.0317 (Coord: 0.0176) | Erro Médio: 0.65 px
+Step [130/200] | Total Loss: 0.0216 (Coord: 0.0179) | Erro Médio: 0.67 px
+Step [140/200] | Total Loss: 0.0156 (Coord: 0.0124) | Erro Médio: 0.54 px
+Step [150/200] | Total Loss: 0.0281 (Coord: 0.0180) | Erro Médio: 0.66 px
+Step [160/200] | Total Loss: 0.0403 (Coord: 0.0330) | Erro Médio: 0.94 px
+Step [170/200] | Total Loss: 0.0135 (Coord: 0.0093) | Erro Médio: 0.48 px
+Step [180/200] | Total Loss: 0.0181 (Coord: 0.0108) | Erro Médio: 0.51 px
+Step [190/200] | Total Loss: 0.0300 (Coord: 0.0195) | Erro Médio: 0.72 px
+Step [200/200] | Total Loss: 0.0240 (Coord: 0.0154) | Erro Médio: 0.63 px
+
+Epoch 68/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0174 (Coord: 0.0154) | Erro Médio: 0.63 px
+Step [20/200] | Total Loss: 0.0194 (Coord: 0.0165) | Erro Médio: 0.65 px
+Step [30/200] | Total Loss: 0.0184 (Coord: 0.0102) | Erro Médio: 0.49 px
+Step [40/200] | Total Loss: 0.0135 (Coord: 0.0102) | Erro Médio: 0.51 px
+Step [50/200] | Total Loss: 0.0252 (Coord: 0.0127) | Erro Médio: 0.56 px
+Step [60/200] | Total Loss: 0.0207 (Coord: 0.0152) | Erro Médio: 0.59 px
+Step [70/200] | Total Loss: 0.0177 (Coord: 0.0153) | Erro Médio: 0.61 px
+Step [80/200] | Total Loss: 0.0215 (Coord: 0.0107) | Erro Médio: 0.50 px
+Step [90/200] | Total Loss: 0.0467 (Coord: 0.0390) | Erro Médio: 0.99 px
+Step [100/200] | Total Loss: 0.0145 (Coord: 0.0083) | Erro Médio: 0.47 px
+Step [110/200] | Total Loss: 0.0194 (Coord: 0.0101) | Erro Médio: 0.47 px
+Step [120/200] | Total Loss: 0.0188 (Coord: 0.0101) | Erro Médio: 0.47 px
+Step [130/200] | Total Loss: 0.0300 (Coord: 0.0178) | Erro Médio: 0.66 px
+Step [140/200] | Total Loss: 0.0093 (Coord: 0.0067) | Erro Médio: 0.41 px
+Step [150/200] | Total Loss: 0.0109 (Coord: 0.0085) | Erro Médio: 0.46 px
+Step [160/200] | Total Loss: 0.0191 (Coord: 0.0141) | Erro Médio: 0.60 px
+Step [170/200] | Total Loss: 0.0156 (Coord: 0.0131) | Erro Médio: 0.58 px
+Step [180/200] | Total Loss: 0.0197 (Coord: 0.0169) | Erro Médio: 0.62 px
+Step [190/200] | Total Loss: 0.0299 (Coord: 0.0179) | Erro Médio: 0.62 px
+Step [200/200] | Total Loss: 0.0269 (Coord: 0.0230) | Erro Médio: 0.74 px
+
+Epoch 69/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0063 (Coord: 0.0058) | Erro Médio: 0.39 px
+Step [20/200] | Total Loss: 0.0262 (Coord: 0.0165) | Erro Médio: 0.62 px
+Step [30/200] | Total Loss: 0.0603 (Coord: 0.0484) | Erro Médio: 1.17 px
+Step [40/200] | Total Loss: 0.0319 (Coord: 0.0148) | Erro Médio: 0.63 px
+Step [50/200] | Total Loss: 0.0267 (Coord: 0.0244) | Erro Médio: 0.78 px
+Step [60/200] | Total Loss: 0.0269 (Coord: 0.0187) | Erro Médio: 0.66 px
+Step [70/200] | Total Loss: 0.0428 (Coord: 0.0231) | Erro Médio: 0.78 px
+Step [80/200] | Total Loss: 0.0093 (Coord: 0.0087) | Erro Médio: 0.48 px
+Step [90/200] | Total Loss: 0.0304 (Coord: 0.0208) | Erro Médio: 0.69 px
+Step [100/200] | Total Loss: 0.0303 (Coord: 0.0196) | Erro Médio: 0.69 px
+Step [110/200] | Total Loss: 0.0324 (Coord: 0.0173) | Erro Médio: 0.65 px
+Step [120/200] | Total Loss: 0.0236 (Coord: 0.0092) | Erro Médio: 0.48 px
+Step [130/200] | Total Loss: 0.0098 (Coord: 0.0093) | Erro Médio: 0.47 px
+Step [140/200] | Total Loss: 0.0193 (Coord: 0.0113) | Erro Médio: 0.52 px
+Step [150/200] | Total Loss: 0.0215 (Coord: 0.0177) | Erro Médio: 0.66 px
+Step [160/200] | Total Loss: 0.0641 (Coord: 0.0349) | Erro Médio: 1.02 px
+Step [170/200] | Total Loss: 0.0257 (Coord: 0.0232) | Erro Médio: 0.78 px
+Step [180/200] | Total Loss: 0.0527 (Coord: 0.0408) | Erro Médio: 1.04 px
+Step [190/200] | Total Loss: 0.0277 (Coord: 0.0252) | Erro Médio: 0.76 px
+Step [200/200] | Total Loss: 0.0318 (Coord: 0.0192) | Erro Médio: 0.68 px
+
+Epoch 70/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0268 (Coord: 0.0176) | Erro Médio: 0.67 px
+Step [20/200] | Total Loss: 0.0199 (Coord: 0.0106) | Erro Médio: 0.52 px
+Step [30/200] | Total Loss: 0.0215 (Coord: 0.0116) | Erro Médio: 0.52 px
+Step [40/200] | Total Loss: 0.0263 (Coord: 0.0126) | Erro Médio: 0.57 px
+Step [50/200] | Total Loss: 0.0257 (Coord: 0.0183) | Erro Médio: 0.70 px
+Step [60/200] | Total Loss: 0.0299 (Coord: 0.0151) | Erro Médio: 0.57 px
+Step [70/200] | Total Loss: 0.0239 (Coord: 0.0102) | Erro Médio: 0.52 px
+Step [80/200] | Total Loss: 0.0403 (Coord: 0.0269) | Erro Médio: 0.85 px
+Step [90/200] | Total Loss: 0.0252 (Coord: 0.0115) | Erro Médio: 0.54 px
+Step [100/200] | Total Loss: 0.0424 (Coord: 0.0400) | Erro Médio: 1.05 px
+Step [110/200] | Total Loss: 0.0204 (Coord: 0.0158) | Erro Médio: 0.60 px
+Step [120/200] | Total Loss: 0.0469 (Coord: 0.0334) | Erro Médio: 0.93 px
+Step [130/200] | Total Loss: 0.0208 (Coord: 0.0145) | Erro Médio: 0.60 px
+Step [140/200] | Total Loss: 0.0289 (Coord: 0.0194) | Erro Médio: 0.72 px
+Step [150/200] | Total Loss: 0.0265 (Coord: 0.0121) | Erro Médio: 0.54 px
+Step [160/200] | Total Loss: 0.0110 (Coord: 0.0083) | Erro Médio: 0.46 px
+Step [170/200] | Total Loss: 0.0398 (Coord: 0.0352) | Erro Médio: 0.96 px
+Step [180/200] | Total Loss: 0.0136 (Coord: 0.0093) | Erro Médio: 0.47 px
+Step [190/200] | Total Loss: 0.0242 (Coord: 0.0166) | Erro Médio: 0.64 px
+Step [200/200] | Total Loss: 0.0332 (Coord: 0.0259) | Erro Médio: 0.82 px
+>>> [DEBUG] A abrir validação da Época 70. Fecha a janela para continuar! <<<
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_10_layers_70epochs_ckpt.pth
+
+Epoch 71/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0286 (Coord: 0.0130) | Erro Médio: 0.54 px
+Step [20/200] | Total Loss: 0.0172 (Coord: 0.0154) | Erro Médio: 0.61 px
+Step [30/200] | Total Loss: 0.0495 (Coord: 0.0210) | Erro Médio: 0.72 px
+Step [40/200] | Total Loss: 0.0160 (Coord: 0.0125) | Erro Médio: 0.56 px
+Step [50/200] | Total Loss: 0.0108 (Coord: 0.0094) | Erro Médio: 0.51 px
+Step [60/200] | Total Loss: 0.0417 (Coord: 0.0207) | Erro Médio: 0.74 px
+Step [70/200] | Total Loss: 0.0517 (Coord: 0.0340) | Erro Médio: 0.98 px
+Step [80/200] | Total Loss: 0.0204 (Coord: 0.0124) | Erro Médio: 0.56 px
+Step [90/200] | Total Loss: 0.0250 (Coord: 0.0185) | Erro Médio: 0.70 px
+Step [100/200] | Total Loss: 0.0248 (Coord: 0.0161) | Erro Médio: 0.64 px
+Step [110/200] | Total Loss: 0.0223 (Coord: 0.0090) | Erro Médio: 0.46 px
+Step [120/200] | Total Loss: 0.0313 (Coord: 0.0207) | Erro Médio: 0.71 px
+Step [130/200] | Total Loss: 0.0710 (Coord: 0.0692) | Erro Médio: 1.57 px
+Step [140/200] | Total Loss: 0.0148 (Coord: 0.0127) | Erro Médio: 0.56 px
+Step [150/200] | Total Loss: 0.0210 (Coord: 0.0071) | Erro Médio: 0.40 px
+Step [160/200] | Total Loss: 0.0073 (Coord: 0.0064) | Erro Médio: 0.40 px
+Step [170/200] | Total Loss: 0.0278 (Coord: 0.0169) | Erro Médio: 0.64 px
+Step [180/200] | Total Loss: 0.0291 (Coord: 0.0176) | Erro Médio: 0.64 px
+Step [190/200] | Total Loss: 0.0235 (Coord: 0.0103) | Erro Médio: 0.49 px
+Step [200/200] | Total Loss: 0.0225 (Coord: 0.0174) | Erro Médio: 0.68 px
+
+Epoch 72/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0494 (Coord: 0.0343) | Erro Médio: 0.95 px
+Step [20/200] | Total Loss: 0.0349 (Coord: 0.0223) | Erro Médio: 0.76 px
+Step [30/200] | Total Loss: 0.0253 (Coord: 0.0241) | Erro Médio: 0.78 px
+Step [40/200] | Total Loss: 0.0442 (Coord: 0.0277) | Erro Médio: 0.85 px
+Step [50/200] | Total Loss: 0.0236 (Coord: 0.0211) | Erro Médio: 0.73 px
+Step [60/200] | Total Loss: 0.0656 (Coord: 0.0524) | Erro Médio: 1.29 px
+Step [70/200] | Total Loss: 0.0253 (Coord: 0.0165) | Erro Médio: 0.61 px
+Step [80/200] | Total Loss: 0.0422 (Coord: 0.0374) | Erro Médio: 0.95 px
+Step [90/200] | Total Loss: 0.0277 (Coord: 0.0178) | Erro Médio: 0.67 px
+Step [100/200] | Total Loss: 0.0201 (Coord: 0.0115) | Erro Médio: 0.53 px
+Step [110/200] | Total Loss: 0.0158 (Coord: 0.0080) | Erro Médio: 0.47 px
+Step [120/200] | Total Loss: 0.0410 (Coord: 0.0206) | Erro Médio: 0.72 px
+Step [130/200] | Total Loss: 0.0135 (Coord: 0.0121) | Erro Médio: 0.52 px
+Step [140/200] | Total Loss: 0.0205 (Coord: 0.0147) | Erro Médio: 0.60 px
+Step [150/200] | Total Loss: 0.0157 (Coord: 0.0126) | Erro Médio: 0.57 px
+Step [160/200] | Total Loss: 0.0067 (Coord: 0.0059) | Erro Médio: 0.38 px
+Step [170/200] | Total Loss: 0.0620 (Coord: 0.0391) | Erro Médio: 1.08 px
+Step [180/200] | Total Loss: 0.0338 (Coord: 0.0197) | Erro Médio: 0.66 px
+Step [190/200] | Total Loss: 0.0193 (Coord: 0.0112) | Erro Médio: 0.54 px
+Step [200/200] | Total Loss: 0.0199 (Coord: 0.0133) | Erro Médio: 0.60 px
+
+Epoch 73/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0230 (Coord: 0.0116) | Erro Médio: 0.53 px
+Step [20/200] | Total Loss: 0.0088 (Coord: 0.0062) | Erro Médio: 0.39 px
+Step [30/200] | Total Loss: 0.0739 (Coord: 0.0545) | Erro Médio: 1.29 px
+Step [40/200] | Total Loss: 0.0478 (Coord: 0.0396) | Erro Médio: 1.12 px
+Step [50/200] | Total Loss: 0.0192 (Coord: 0.0143) | Erro Médio: 0.60 px
+Step [60/200] | Total Loss: 0.0267 (Coord: 0.0187) | Erro Médio: 0.69 px
+Step [70/200] | Total Loss: 0.0119 (Coord: 0.0105) | Erro Médio: 0.51 px
+Step [80/200] | Total Loss: 0.0147 (Coord: 0.0102) | Erro Médio: 0.50 px
+Step [90/200] | Total Loss: 0.0145 (Coord: 0.0123) | Erro Médio: 0.56 px
+Step [100/200] | Total Loss: 0.0303 (Coord: 0.0204) | Erro Médio: 0.73 px
+Step [110/200] | Total Loss: 0.0347 (Coord: 0.0250) | Erro Médio: 0.76 px
+Step [120/200] | Total Loss: 0.0286 (Coord: 0.0165) | Erro Médio: 0.64 px
+Step [130/200] | Total Loss: 0.0093 (Coord: 0.0076) | Erro Médio: 0.45 px
+Step [140/200] | Total Loss: 0.0203 (Coord: 0.0165) | Erro Médio: 0.65 px
+Step [150/200] | Total Loss: 0.0102 (Coord: 0.0066) | Erro Médio: 0.40 px
+Step [160/200] | Total Loss: 0.0276 (Coord: 0.0236) | Erro Médio: 0.76 px
+Step [170/200] | Total Loss: 0.0199 (Coord: 0.0167) | Erro Médio: 0.64 px
+Step [180/200] | Total Loss: 0.0310 (Coord: 0.0262) | Erro Médio: 0.85 px
+Step [190/200] | Total Loss: 0.0324 (Coord: 0.0220) | Erro Médio: 0.73 px
+Step [200/200] | Total Loss: 0.0096 (Coord: 0.0057) | Erro Médio: 0.39 px
+
+Epoch 74/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0233 (Coord: 0.0105) | Erro Médio: 0.50 px
+Step [20/200] | Total Loss: 0.0272 (Coord: 0.0171) | Erro Médio: 0.64 px
+Step [30/200] | Total Loss: 0.0315 (Coord: 0.0265) | Erro Médio: 0.78 px
+Step [40/200] | Total Loss: 0.0198 (Coord: 0.0102) | Erro Médio: 0.49 px
+Step [50/200] | Total Loss: 0.0167 (Coord: 0.0115) | Erro Médio: 0.57 px
+Step [60/200] | Total Loss: 0.0261 (Coord: 0.0216) | Erro Médio: 0.77 px
+Step [70/200] | Total Loss: 0.0188 (Coord: 0.0119) | Erro Médio: 0.55 px
+Step [80/200] | Total Loss: 0.0226 (Coord: 0.0185) | Erro Médio: 0.64 px
+Step [90/200] | Total Loss: 0.0210 (Coord: 0.0115) | Erro Médio: 0.52 px
+Step [100/200] | Total Loss: 0.0239 (Coord: 0.0207) | Erro Médio: 0.73 px
+Step [110/200] | Total Loss: 0.0280 (Coord: 0.0215) | Erro Médio: 0.77 px
+Step [120/200] | Total Loss: 0.0232 (Coord: 0.0217) | Erro Médio: 0.77 px
+Step [130/200] | Total Loss: 0.0131 (Coord: 0.0097) | Erro Médio: 0.48 px
+Step [140/200] | Total Loss: 0.0290 (Coord: 0.0192) | Erro Médio: 0.69 px
+Step [150/200] | Total Loss: 0.0305 (Coord: 0.0300) | Erro Médio: 0.94 px
+Step [160/200] | Total Loss: 0.0292 (Coord: 0.0143) | Erro Médio: 0.61 px
+Step [170/200] | Total Loss: 0.0104 (Coord: 0.0081) | Erro Médio: 0.45 px
+Step [180/200] | Total Loss: 0.0184 (Coord: 0.0174) | Erro Médio: 0.66 px
+Step [190/200] | Total Loss: 0.0212 (Coord: 0.0124) | Erro Médio: 0.56 px
+Step [200/200] | Total Loss: 0.0190 (Coord: 0.0126) | Erro Médio: 0.56 px
+
+Epoch 75/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0149 (Coord: 0.0119) | Erro Médio: 0.54 px
+Step [20/200] | Total Loss: 0.0378 (Coord: 0.0250) | Erro Médio: 0.78 px
+Step [30/200] | Total Loss: 0.0372 (Coord: 0.0132) | Erro Médio: 0.55 px
+Step [40/200] | Total Loss: 0.0203 (Coord: 0.0192) | Erro Médio: 0.67 px
+Step [50/200] | Total Loss: 0.0260 (Coord: 0.0197) | Erro Médio: 0.67 px
+Step [60/200] | Total Loss: 0.0086 (Coord: 0.0072) | Erro Médio: 0.43 px
+Step [70/200] | Total Loss: 0.0249 (Coord: 0.0139) | Erro Médio: 0.56 px
+Step [80/200] | Total Loss: 0.0281 (Coord: 0.0134) | Erro Médio: 0.60 px
+Step [90/200] | Total Loss: 0.0162 (Coord: 0.0153) | Erro Médio: 0.61 px
+Step [100/200] | Total Loss: 0.0249 (Coord: 0.0149) | Erro Médio: 0.60 px
+Step [110/200] | Total Loss: 0.0324 (Coord: 0.0190) | Erro Médio: 0.67 px
+Step [120/200] | Total Loss: 0.0226 (Coord: 0.0131) | Erro Médio: 0.55 px
+Step [130/200] | Total Loss: 0.0319 (Coord: 0.0147) | Erro Médio: 0.61 px
+Step [140/200] | Total Loss: 0.0515 (Coord: 0.0253) | Erro Médio: 0.81 px
+Step [150/200] | Total Loss: 0.0105 (Coord: 0.0093) | Erro Médio: 0.49 px
+Step [160/200] | Total Loss: 0.0155 (Coord: 0.0128) | Erro Médio: 0.57 px
+Step [170/200] | Total Loss: 0.0284 (Coord: 0.0113) | Erro Médio: 0.50 px
+Step [180/200] | Total Loss: 0.0365 (Coord: 0.0259) | Erro Médio: 0.84 px
+Step [190/200] | Total Loss: 0.0213 (Coord: 0.0135) | Erro Médio: 0.56 px
+Step [200/200] | Total Loss: 0.0122 (Coord: 0.0081) | Erro Médio: 0.47 px
+>>> [DEBUG] A abrir validação da Época 75. Fecha a janela para continuar! <<<
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_10_layers_75epochs_ckpt.pth
+
+Epoch 76/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0240 (Coord: 0.0060) | Erro Médio: 0.41 px
+Step [20/200] | Total Loss: 0.0264 (Coord: 0.0230) | Erro Médio: 0.76 px
+Step [30/200] | Total Loss: 0.0511 (Coord: 0.0425) | Erro Médio: 1.11 px
+Step [40/200] | Total Loss: 0.0117 (Coord: 0.0088) | Erro Médio: 0.47 px
+Step [50/200] | Total Loss: 0.0196 (Coord: 0.0112) | Erro Médio: 0.50 px
+Step [60/200] | Total Loss: 0.0392 (Coord: 0.0243) | Erro Médio: 0.80 px
+Step [70/200] | Total Loss: 0.0580 (Coord: 0.0461) | Erro Médio: 1.12 px
+Step [80/200] | Total Loss: 0.0325 (Coord: 0.0135) | Erro Médio: 0.55 px
+Step [90/200] | Total Loss: 0.0243 (Coord: 0.0180) | Erro Médio: 0.66 px
+Step [100/200] | Total Loss: 0.0293 (Coord: 0.0162) | Erro Médio: 0.63 px
+Step [110/200] | Total Loss: 0.0229 (Coord: 0.0162) | Erro Médio: 0.63 px
+Step [120/200] | Total Loss: 0.0228 (Coord: 0.0144) | Erro Médio: 0.59 px
+Step [130/200] | Total Loss: 0.0473 (Coord: 0.0329) | Erro Médio: 0.95 px
+Step [140/200] | Total Loss: 0.0140 (Coord: 0.0072) | Erro Médio: 0.44 px
+Step [150/200] | Total Loss: 0.0116 (Coord: 0.0093) | Erro Médio: 0.47 px
+Step [160/200] | Total Loss: 0.0141 (Coord: 0.0120) | Erro Médio: 0.53 px
+Step [170/200] | Total Loss: 0.2984 (Coord: 0.2710) | Erro Médio: 4.65 px
+Step [180/200] | Total Loss: 0.0128 (Coord: 0.0115) | Erro Médio: 0.51 px
+Step [190/200] | Total Loss: 0.0512 (Coord: 0.0376) | Erro Médio: 1.05 px
+Step [200/200] | Total Loss: 0.0469 (Coord: 0.0300) | Erro Médio: 0.92 px
+
+Epoch 77/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0280 (Coord: 0.0174) | Erro Médio: 0.67 px
+Step [20/200] | Total Loss: 0.0378 (Coord: 0.0263) | Erro Médio: 0.84 px
+Step [30/200] | Total Loss: 0.0219 (Coord: 0.0160) | Erro Médio: 0.65 px
+Step [40/200] | Total Loss: 0.0093 (Coord: 0.0087) | Erro Médio: 0.45 px
+Step [50/200] | Total Loss: 0.0216 (Coord: 0.0182) | Erro Médio: 0.65 px
+Step [60/200] | Total Loss: 0.0105 (Coord: 0.0089) | Erro Médio: 0.48 px
+Step [70/200] | Total Loss: 0.0278 (Coord: 0.0219) | Erro Médio: 0.75 px
+Step [80/200] | Total Loss: 0.0195 (Coord: 0.0111) | Erro Médio: 0.50 px
+Step [90/200] | Total Loss: 0.0094 (Coord: 0.0084) | Erro Médio: 0.45 px
+Step [100/200] | Total Loss: 0.0236 (Coord: 0.0171) | Erro Médio: 0.64 px
+Step [110/200] | Total Loss: 0.0214 (Coord: 0.0103) | Erro Médio: 0.48 px
+Step [120/200] | Total Loss: 0.0099 (Coord: 0.0086) | Erro Médio: 0.46 px
+Step [130/200] | Total Loss: 0.0179 (Coord: 0.0091) | Erro Médio: 0.48 px
+Step [140/200] | Total Loss: 0.0163 (Coord: 0.0114) | Erro Médio: 0.52 px
+Step [150/200] | Total Loss: 0.0151 (Coord: 0.0100) | Erro Médio: 0.49 px
+Step [160/200] | Total Loss: 0.0108 (Coord: 0.0075) | Erro Médio: 0.44 px
+Step [170/200] | Total Loss: 0.0368 (Coord: 0.0218) | Erro Médio: 0.73 px
+Step [180/200] | Total Loss: 0.0143 (Coord: 0.0137) | Erro Médio: 0.56 px
+Step [190/200] | Total Loss: 0.0280 (Coord: 0.0192) | Erro Médio: 0.70 px
+Step [200/200] | Total Loss: 0.0100 (Coord: 0.0061) | Erro Médio: 0.39 px
+
+Epoch 78/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0366 (Coord: 0.0286) | Erro Médio: 0.83 px
+Step [20/200] | Total Loss: 0.0284 (Coord: 0.0243) | Erro Médio: 0.77 px
+Step [30/200] | Total Loss: 0.0165 (Coord: 0.0102) | Erro Médio: 0.50 px
+Step [40/200] | Total Loss: 0.0211 (Coord: 0.0157) | Erro Médio: 0.63 px
+Step [50/200] | Total Loss: 0.0136 (Coord: 0.0107) | Erro Médio: 0.52 px
+Step [60/200] | Total Loss: 0.0244 (Coord: 0.0168) | Erro Médio: 0.63 px
+Step [70/200] | Total Loss: 0.0344 (Coord: 0.0253) | Erro Médio: 0.77 px
+Step [80/200] | Total Loss: 0.0306 (Coord: 0.0176) | Erro Médio: 0.63 px
+Step [90/200] | Total Loss: 0.0413 (Coord: 0.0350) | Erro Médio: 0.96 px
+Step [100/200] | Total Loss: 0.0199 (Coord: 0.0177) | Erro Médio: 0.66 px
+Step [110/200] | Total Loss: 0.0197 (Coord: 0.0188) | Erro Médio: 0.68 px
+Step [120/200] | Total Loss: 0.0786 (Coord: 0.0535) | Erro Médio: 1.41 px
+Step [130/200] | Total Loss: 0.0322 (Coord: 0.0224) | Erro Médio: 0.79 px
+Step [140/200] | Total Loss: 0.2997 (Coord: 0.2538) | Erro Médio: 4.37 px
+Step [150/200] | Total Loss: 0.0248 (Coord: 0.0116) | Erro Médio: 0.50 px
+Step [160/200] | Total Loss: 0.0235 (Coord: 0.0146) | Erro Médio: 0.59 px
+Step [170/200] | Total Loss: 0.0282 (Coord: 0.0169) | Erro Médio: 0.63 px
+Step [180/200] | Total Loss: 0.0538 (Coord: 0.0523) | Erro Médio: 1.29 px
+Step [190/200] | Total Loss: 0.0302 (Coord: 0.0179) | Erro Médio: 0.64 px
+Step [200/200] | Total Loss: 0.0169 (Coord: 0.0113) | Erro Médio: 0.51 px
+
+Epoch 79/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0236 (Coord: 0.0210) | Erro Médio: 0.74 px
+Step [20/200] | Total Loss: 0.0325 (Coord: 0.0180) | Erro Médio: 0.66 px
+Step [30/200] | Total Loss: 0.0108 (Coord: 0.0094) | Erro Médio: 0.47 px
+Step [40/200] | Total Loss: 0.0288 (Coord: 0.0197) | Erro Médio: 0.69 px
+Step [50/200] | Total Loss: 0.0136 (Coord: 0.0093) | Erro Médio: 0.50 px
+Step [60/200] | Total Loss: 0.0295 (Coord: 0.0152) | Erro Médio: 0.60 px
+Step [70/200] | Total Loss: 0.0183 (Coord: 0.0117) | Erro Médio: 0.54 px
+Step [80/200] | Total Loss: 0.0274 (Coord: 0.0193) | Erro Médio: 0.68 px
+Step [90/200] | Total Loss: 0.0310 (Coord: 0.0162) | Erro Médio: 0.63 px
+Step [100/200] | Total Loss: 0.0357 (Coord: 0.0239) | Erro Médio: 0.80 px
+Step [110/200] | Total Loss: 0.0248 (Coord: 0.0191) | Erro Médio: 0.68 px
+Step [120/200] | Total Loss: 0.0117 (Coord: 0.0082) | Erro Médio: 0.44 px
+Step [130/200] | Total Loss: 0.0142 (Coord: 0.0123) | Erro Médio: 0.57 px
+Step [140/200] | Total Loss: 0.0496 (Coord: 0.0381) | Erro Médio: 1.05 px
+Step [150/200] | Total Loss: 0.0185 (Coord: 0.0114) | Erro Médio: 0.54 px
+Step [160/200] | Total Loss: 0.0289 (Coord: 0.0256) | Erro Médio: 0.83 px
+Step [170/200] | Total Loss: 0.0260 (Coord: 0.0152) | Erro Médio: 0.62 px
+Step [180/200] | Total Loss: 0.0319 (Coord: 0.0304) | Erro Médio: 0.86 px
+Step [190/200] | Total Loss: 0.0244 (Coord: 0.0082) | Erro Médio: 0.43 px
+Step [200/200] | Total Loss: 0.0174 (Coord: 0.0148) | Erro Médio: 0.59 px
+
+Epoch 80/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0149 (Coord: 0.0113) | Erro Médio: 0.53 px
+Step [20/200] | Total Loss: 0.0450 (Coord: 0.0232) | Erro Médio: 0.76 px
+Step [30/200] | Total Loss: 0.0379 (Coord: 0.0228) | Erro Médio: 0.78 px
+Step [40/200] | Total Loss: 0.0355 (Coord: 0.0346) | Erro Médio: 1.04 px
+Step [50/200] | Total Loss: 0.0280 (Coord: 0.0130) | Erro Médio: 0.57 px
+Step [60/200] | Total Loss: 0.0130 (Coord: 0.0085) | Erro Médio: 0.46 px
+Step [70/200] | Total Loss: 0.0209 (Coord: 0.0100) | Erro Médio: 0.52 px
+Step [80/200] | Total Loss: 0.0234 (Coord: 0.0171) | Erro Médio: 0.64 px
+Step [90/200] | Total Loss: 0.0417 (Coord: 0.0320) | Erro Médio: 0.90 px
+Step [100/200] | Total Loss: 0.0632 (Coord: 0.0595) | Erro Médio: 1.35 px
+Step [110/200] | Total Loss: 0.0273 (Coord: 0.0215) | Erro Médio: 0.75 px
+Step [120/200] | Total Loss: 0.0135 (Coord: 0.0132) | Erro Médio: 0.58 px
+Step [130/200] | Total Loss: 0.0269 (Coord: 0.0178) | Erro Médio: 0.64 px
+Step [140/200] | Total Loss: 0.0243 (Coord: 0.0209) | Erro Médio: 0.70 px
+Step [150/200] | Total Loss: 0.0250 (Coord: 0.0188) | Erro Médio: 0.69 px
+Step [160/200] | Total Loss: 0.0132 (Coord: 0.0116) | Erro Médio: 0.50 px
+Step [170/200] | Total Loss: 0.0374 (Coord: 0.0168) | Erro Médio: 0.62 px
+Step [180/200] | Total Loss: 0.0252 (Coord: 0.0193) | Erro Médio: 0.71 px
+Step [190/200] | Total Loss: 0.0142 (Coord: 0.0086) | Erro Médio: 0.46 px
+Step [200/200] | Total Loss: 0.0178 (Coord: 0.0089) | Erro Médio: 0.47 px
+>>> [DEBUG] A abrir validação da Época 80. Fecha a janela para continuar! <<<
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_10_layers_80epochs_ckpt.pth
+
+Epoch 81/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0692 (Coord: 0.0512) | Erro Médio: 1.25 px
+Step [20/200] | Total Loss: 0.0352 (Coord: 0.0177) | Erro Médio: 0.65 px
+Step [30/200] | Total Loss: 0.0211 (Coord: 0.0115) | Erro Médio: 0.55 px
+Step [40/200] | Total Loss: 0.0389 (Coord: 0.0236) | Erro Médio: 0.78 px
+Step [50/200] | Total Loss: 0.0148 (Coord: 0.0132) | Erro Médio: 0.56 px
+Step [60/200] | Total Loss: 0.0347 (Coord: 0.0276) | Erro Médio: 0.85 px
+Step [70/200] | Total Loss: 0.0093 (Coord: 0.0080) | Erro Médio: 0.45 px
+Step [80/200] | Total Loss: 0.0340 (Coord: 0.0196) | Erro Médio: 0.71 px
+Step [90/200] | Total Loss: 0.0233 (Coord: 0.0196) | Erro Médio: 0.72 px
+Step [100/200] | Total Loss: 0.0141 (Coord: 0.0108) | Erro Médio: 0.53 px
+Step [110/200] | Total Loss: 0.0227 (Coord: 0.0213) | Erro Médio: 0.68 px
+Step [120/200] | Total Loss: 0.0185 (Coord: 0.0119) | Erro Médio: 0.55 px
+Step [130/200] | Total Loss: 0.0339 (Coord: 0.0272) | Erro Médio: 0.83 px
+Step [140/200] | Total Loss: 0.0328 (Coord: 0.0198) | Erro Médio: 0.72 px
+Step [150/200] | Total Loss: 0.0188 (Coord: 0.0122) | Erro Médio: 0.55 px
+Step [160/200] | Total Loss: 0.0328 (Coord: 0.0153) | Erro Médio: 0.61 px
+Step [170/200] | Total Loss: 0.0307 (Coord: 0.0270) | Erro Médio: 0.84 px
+Step [180/200] | Total Loss: 0.0272 (Coord: 0.0121) | Erro Médio: 0.55 px
+Step [190/200] | Total Loss: 0.0280 (Coord: 0.0110) | Erro Médio: 0.53 px
+Step [200/200] | Total Loss: 0.0285 (Coord: 0.0164) | Erro Médio: 0.62 px
+
+Epoch 82/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0141 (Coord: 0.0120) | Erro Médio: 0.54 px
+Step [20/200] | Total Loss: 0.0310 (Coord: 0.0195) | Erro Médio: 0.74 px
+Step [30/200] | Total Loss: 0.0101 (Coord: 0.0072) | Erro Médio: 0.43 px
+Step [40/200] | Total Loss: 0.0246 (Coord: 0.0213) | Erro Médio: 0.70 px
+Step [50/200] | Total Loss: 0.0252 (Coord: 0.0125) | Erro Médio: 0.53 px
+Step [60/200] | Total Loss: 0.0159 (Coord: 0.0112) | Erro Médio: 0.54 px
+Step [70/200] | Total Loss: 0.0329 (Coord: 0.0243) | Erro Médio: 0.73 px
+Step [80/200] | Total Loss: 0.0254 (Coord: 0.0106) | Erro Médio: 0.49 px
+Step [90/200] | Total Loss: 0.0315 (Coord: 0.0277) | Erro Médio: 0.76 px
+Step [100/200] | Total Loss: 0.0406 (Coord: 0.0344) | Erro Médio: 0.90 px
+Step [110/200] | Total Loss: 0.0197 (Coord: 0.0171) | Erro Médio: 0.69 px
+Step [120/200] | Total Loss: 0.0143 (Coord: 0.0086) | Erro Médio: 0.47 px
+Step [130/200] | Total Loss: 0.0247 (Coord: 0.0128) | Erro Médio: 0.54 px
+Step [140/200] | Total Loss: 0.2581 (Coord: 0.2356) | Erro Médio: 4.04 px
+Step [150/200] | Total Loss: 0.0192 (Coord: 0.0155) | Erro Médio: 0.60 px
+Step [160/200] | Total Loss: 0.0105 (Coord: 0.0079) | Erro Médio: 0.44 px
+Step [170/200] | Total Loss: 0.0280 (Coord: 0.0149) | Erro Médio: 0.58 px
+Step [180/200] | Total Loss: 0.0250 (Coord: 0.0128) | Erro Médio: 0.58 px
+Step [190/200] | Total Loss: 0.0425 (Coord: 0.0345) | Erro Médio: 0.93 px
+Step [200/200] | Total Loss: 0.0149 (Coord: 0.0077) | Erro Médio: 0.45 px
+
+Epoch 83/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0120 (Coord: 0.0072) | Erro Médio: 0.41 px
+Step [20/200] | Total Loss: 0.0405 (Coord: 0.0285) | Erro Médio: 0.89 px
+Step [30/200] | Total Loss: 0.0162 (Coord: 0.0111) | Erro Médio: 0.51 px
+Step [40/200] | Total Loss: 0.0469 (Coord: 0.0364) | Erro Médio: 0.93 px
+Step [50/200] | Total Loss: 0.0646 (Coord: 0.0498) | Erro Médio: 1.20 px
+Step [60/200] | Total Loss: 0.0171 (Coord: 0.0128) | Erro Médio: 0.55 px
+Step [70/200] | Total Loss: 0.0196 (Coord: 0.0121) | Erro Médio: 0.52 px
+Step [80/200] | Total Loss: 0.0153 (Coord: 0.0144) | Erro Médio: 0.58 px
+Step [90/200] | Total Loss: 0.0189 (Coord: 0.0124) | Erro Médio: 0.57 px
+Step [100/200] | Total Loss: 0.1019 (Coord: 0.0741) | Erro Médio: 1.67 px
+Step [110/200] | Total Loss: 0.0220 (Coord: 0.0151) | Erro Médio: 0.61 px
+Step [120/200] | Total Loss: 0.0410 (Coord: 0.0338) | Erro Médio: 0.95 px
+Step [130/200] | Total Loss: 0.0105 (Coord: 0.0088) | Erro Médio: 0.43 px
+Step [140/200] | Total Loss: 0.0350 (Coord: 0.0272) | Erro Médio: 0.87 px
+Step [150/200] | Total Loss: 0.0197 (Coord: 0.0132) | Erro Médio: 0.57 px
+Step [160/200] | Total Loss: 0.0371 (Coord: 0.0301) | Erro Médio: 0.87 px
+Step [170/200] | Total Loss: 0.0292 (Coord: 0.0130) | Erro Médio: 0.58 px
+Step [180/200] | Total Loss: 0.0300 (Coord: 0.0156) | Erro Médio: 0.60 px
+Step [190/200] | Total Loss: 0.0460 (Coord: 0.0402) | Erro Médio: 1.07 px
+Step [200/200] | Total Loss: 0.0305 (Coord: 0.0207) | Erro Médio: 0.74 px
+
+Epoch 84/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0184 (Coord: 0.0151) | Erro Médio: 0.63 px
+Step [20/200] | Total Loss: 0.0308 (Coord: 0.0188) | Erro Médio: 0.68 px
+Step [30/200] | Total Loss: 0.0359 (Coord: 0.0257) | Erro Médio: 0.83 px
+Step [40/200] | Total Loss: 0.2136 (Coord: 0.2088) | Erro Médio: 4.31 px
+Step [50/200] | Total Loss: 0.0118 (Coord: 0.0103) | Erro Médio: 0.49 px
+Step [60/200] | Total Loss: 0.0106 (Coord: 0.0073) | Erro Médio: 0.44 px
+Step [70/200] | Total Loss: 0.0483 (Coord: 0.0398) | Erro Médio: 1.03 px
+Step [80/200] | Total Loss: 0.0260 (Coord: 0.0135) | Erro Médio: 0.57 px
+Step [90/200] | Total Loss: 0.0186 (Coord: 0.0159) | Erro Médio: 0.62 px
+Step [100/200] | Total Loss: 0.2059 (Coord: 0.1990) | Erro Médio: 4.11 px
+Step [110/200] | Total Loss: 0.0529 (Coord: 0.0286) | Erro Médio: 0.88 px
+Step [120/200] | Total Loss: 0.0093 (Coord: 0.0067) | Erro Médio: 0.41 px
+Step [130/200] | Total Loss: 0.0235 (Coord: 0.0154) | Erro Médio: 0.61 px
+Step [140/200] | Total Loss: 0.0347 (Coord: 0.0304) | Erro Médio: 0.92 px
+Step [150/200] | Total Loss: 0.0115 (Coord: 0.0101) | Erro Médio: 0.50 px
+Step [160/200] | Total Loss: 0.0331 (Coord: 0.0326) | Erro Médio: 0.93 px
+Step [170/200] | Total Loss: 0.0260 (Coord: 0.0093) | Erro Médio: 0.48 px
+Step [180/200] | Total Loss: 0.0343 (Coord: 0.0190) | Erro Médio: 0.69 px
+Step [190/200] | Total Loss: 0.0343 (Coord: 0.0260) | Erro Médio: 0.76 px
+Step [200/200] | Total Loss: 0.0212 (Coord: 0.0128) | Erro Médio: 0.55 px
+
+Epoch 85/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0201 (Coord: 0.0114) | Erro Médio: 0.52 px
+Step [20/200] | Total Loss: 0.0107 (Coord: 0.0093) | Erro Médio: 0.49 px
+Step [30/200] | Total Loss: 0.0175 (Coord: 0.0162) | Erro Médio: 0.63 px
+Step [40/200] | Total Loss: 0.0099 (Coord: 0.0080) | Erro Médio: 0.43 px
+Step [50/200] | Total Loss: 0.0233 (Coord: 0.0179) | Erro Médio: 0.67 px
+Step [60/200] | Total Loss: 0.0343 (Coord: 0.0219) | Erro Médio: 0.78 px
+Step [70/200] | Total Loss: 0.0378 (Coord: 0.0284) | Erro Médio: 0.85 px
+Step [80/200] | Total Loss: 0.0431 (Coord: 0.0227) | Erro Médio: 0.75 px
+Step [90/200] | Total Loss: 0.0223 (Coord: 0.0136) | Erro Médio: 0.57 px
+Step [100/200] | Total Loss: 0.0271 (Coord: 0.0160) | Erro Médio: 0.62 px
+Step [110/200] | Total Loss: 0.0220 (Coord: 0.0104) | Erro Médio: 0.51 px
+Step [120/200] | Total Loss: 0.0176 (Coord: 0.0095) | Erro Médio: 0.50 px
+Step [130/200] | Total Loss: 0.0296 (Coord: 0.0155) | Erro Médio: 0.60 px
+Step [140/200] | Total Loss: 0.0218 (Coord: 0.0149) | Erro Médio: 0.57 px
+Step [150/200] | Total Loss: 0.0160 (Coord: 0.0124) | Erro Médio: 0.56 px
+Step [160/200] | Total Loss: 0.0291 (Coord: 0.0187) | Erro Médio: 0.67 px
+Step [170/200] | Total Loss: 0.0409 (Coord: 0.0386) | Erro Médio: 1.04 px
+Step [180/200] | Total Loss: 0.0340 (Coord: 0.0239) | Erro Médio: 0.78 px
+Step [190/200] | Total Loss: 0.0179 (Coord: 0.0146) | Erro Médio: 0.58 px
+Step [200/200] | Total Loss: 0.0243 (Coord: 0.0139) | Erro Médio: 0.59 px
+>>> [DEBUG] A abrir validação da Época 85. Fecha a janela para continuar! <<<
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_10_layers_85epochs_ckpt.pth
+
+Epoch 86/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0136 (Coord: 0.0124) | Erro Médio: 0.55 px
+Step [20/200] | Total Loss: 0.0198 (Coord: 0.0154) | Erro Médio: 0.60 px
+Step [30/200] | Total Loss: 0.0190 (Coord: 0.0089) | Erro Médio: 0.46 px
+Step [40/200] | Total Loss: 0.0121 (Coord: 0.0085) | Erro Médio: 0.46 px
+Step [50/200] | Total Loss: 0.0280 (Coord: 0.0264) | Erro Médio: 0.81 px
+Step [60/200] | Total Loss: 0.0333 (Coord: 0.0268) | Erro Médio: 0.87 px
+Step [70/200] | Total Loss: 0.0212 (Coord: 0.0101) | Erro Médio: 0.50 px
+Step [80/200] | Total Loss: 0.0237 (Coord: 0.0102) | Erro Médio: 0.50 px
+Step [90/200] | Total Loss: 0.0278 (Coord: 0.0169) | Erro Médio: 0.62 px
+Step [100/200] | Total Loss: 0.0197 (Coord: 0.0104) | Erro Médio: 0.50 px
+Step [110/200] | Total Loss: 0.0157 (Coord: 0.0129) | Erro Médio: 0.58 px
+Step [120/200] | Total Loss: 0.0211 (Coord: 0.0157) | Erro Médio: 0.64 px
+Step [130/200] | Total Loss: 0.0216 (Coord: 0.0161) | Erro Médio: 0.61 px
+Step [140/200] | Total Loss: 0.0101 (Coord: 0.0089) | Erro Médio: 0.49 px
+Step [150/200] | Total Loss: 0.0163 (Coord: 0.0162) | Erro Médio: 0.64 px
+Step [160/200] | Total Loss: 0.0350 (Coord: 0.0171) | Erro Médio: 0.67 px
+Step [170/200] | Total Loss: 0.0288 (Coord: 0.0265) | Erro Médio: 0.80 px
+Step [180/200] | Total Loss: 0.0163 (Coord: 0.0067) | Erro Médio: 0.41 px
+Step [190/200] | Total Loss: 0.0086 (Coord: 0.0065) | Erro Médio: 0.39 px
+Step [200/200] | Total Loss: 0.0241 (Coord: 0.0147) | Erro Médio: 0.60 px
+
+Epoch 87/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0263 (Coord: 0.0144) | Erro Médio: 0.57 px
+Step [20/200] | Total Loss: 0.0218 (Coord: 0.0113) | Erro Médio: 0.55 px
+Step [30/200] | Total Loss: 0.0336 (Coord: 0.0217) | Erro Médio: 0.71 px
+Step [40/200] | Total Loss: 0.0663 (Coord: 0.0379) | Erro Médio: 1.07 px
+Step [50/200] | Total Loss: 0.0143 (Coord: 0.0118) | Erro Médio: 0.54 px
+Step [60/200] | Total Loss: 0.0214 (Coord: 0.0176) | Erro Médio: 0.65 px
+Step [70/200] | Total Loss: 0.0576 (Coord: 0.0340) | Erro Médio: 1.00 px
+Step [80/200] | Total Loss: 0.0112 (Coord: 0.0070) | Erro Médio: 0.42 px
+Step [90/200] | Total Loss: 0.0137 (Coord: 0.0090) | Erro Médio: 0.47 px
+Step [100/200] | Total Loss: 0.0350 (Coord: 0.0220) | Erro Médio: 0.78 px
+Step [110/200] | Total Loss: 0.0275 (Coord: 0.0150) | Erro Médio: 0.59 px
+Step [120/200] | Total Loss: 0.0342 (Coord: 0.0235) | Erro Médio: 0.79 px
+Step [130/200] | Total Loss: 0.0157 (Coord: 0.0133) | Erro Médio: 0.56 px
+Step [140/200] | Total Loss: 0.0358 (Coord: 0.0232) | Erro Médio: 0.79 px
+Step [150/200] | Total Loss: 0.0546 (Coord: 0.0491) | Erro Médio: 1.20 px
+Step [160/200] | Total Loss: 0.0479 (Coord: 0.0399) | Erro Médio: 1.03 px
+Step [170/200] | Total Loss: 0.0495 (Coord: 0.0319) | Erro Médio: 0.98 px
+Step [180/200] | Total Loss: 0.0214 (Coord: 0.0109) | Erro Médio: 0.51 px
+Step [190/200] | Total Loss: 0.0354 (Coord: 0.0161) | Erro Médio: 0.63 px
+Step [200/200] | Total Loss: 0.0250 (Coord: 0.0192) | Erro Médio: 0.68 px
+
+Epoch 88/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0387 (Coord: 0.0202) | Erro Médio: 0.73 px
+Step [20/200] | Total Loss: 0.0569 (Coord: 0.0391) | Erro Médio: 1.10 px
+Step [30/200] | Total Loss: 0.0361 (Coord: 0.0196) | Erro Médio: 0.69 px
+Step [40/200] | Total Loss: 0.0058 (Coord: 0.0047) | Erro Médio: 0.36 px
+Step [50/200] | Total Loss: 0.0226 (Coord: 0.0130) | Erro Médio: 0.54 px
+Step [60/200] | Total Loss: 0.0369 (Coord: 0.0096) | Erro Médio: 0.48 px
+Step [70/200] | Total Loss: 0.0156 (Coord: 0.0109) | Erro Médio: 0.53 px
+Step [80/200] | Total Loss: 0.0339 (Coord: 0.0211) | Erro Médio: 0.72 px
+Step [90/200] | Total Loss: 0.0284 (Coord: 0.0136) | Erro Médio: 0.57 px
+Step [100/200] | Total Loss: 0.0637 (Coord: 0.0464) | Erro Médio: 1.18 px
+Step [110/200] | Total Loss: 0.0105 (Coord: 0.0095) | Erro Médio: 0.47 px
+Step [120/200] | Total Loss: 0.0208 (Coord: 0.0126) | Erro Médio: 0.56 px
+Step [130/200] | Total Loss: 0.1106 (Coord: 0.0863) | Erro Médio: 1.88 px
+Step [140/200] | Total Loss: 0.0299 (Coord: 0.0189) | Erro Médio: 0.71 px
+Step [150/200] | Total Loss: 0.0137 (Coord: 0.0127) | Erro Médio: 0.55 px
+Step [160/200] | Total Loss: 0.0405 (Coord: 0.0211) | Erro Médio: 0.73 px
+Step [170/200] | Total Loss: 0.0140 (Coord: 0.0099) | Erro Médio: 0.48 px
+Step [180/200] | Total Loss: 0.0165 (Coord: 0.0130) | Erro Médio: 0.57 px
+Step [190/200] | Total Loss: 0.0220 (Coord: 0.0117) | Erro Médio: 0.55 px
+Step [200/200] | Total Loss: 0.0178 (Coord: 0.0139) | Erro Médio: 0.56 px
+
+Epoch 89/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0402 (Coord: 0.0245) | Erro Médio: 0.79 px
+Step [20/200] | Total Loss: 0.0361 (Coord: 0.0242) | Erro Médio: 0.74 px
+Step [30/200] | Total Loss: 0.0111 (Coord: 0.0071) | Erro Médio: 0.42 px
+Step [40/200] | Total Loss: 0.0284 (Coord: 0.0192) | Erro Médio: 0.69 px
+Step [50/200] | Total Loss: 0.0271 (Coord: 0.0153) | Erro Médio: 0.61 px
+Step [60/200] | Total Loss: 0.0349 (Coord: 0.0332) | Erro Médio: 0.92 px
+Step [70/200] | Total Loss: 0.0340 (Coord: 0.0200) | Erro Médio: 0.68 px
+Step [80/200] | Total Loss: 0.0235 (Coord: 0.0178) | Erro Médio: 0.65 px
+Step [90/200] | Total Loss: 0.0150 (Coord: 0.0089) | Erro Médio: 0.44 px
+Step [100/200] | Total Loss: 0.0231 (Coord: 0.0193) | Erro Médio: 0.67 px
+Step [110/200] | Total Loss: 0.0200 (Coord: 0.0159) | Erro Médio: 0.62 px
+Step [120/200] | Total Loss: 0.0096 (Coord: 0.0074) | Erro Médio: 0.43 px
+Step [130/200] | Total Loss: 0.0276 (Coord: 0.0170) | Erro Médio: 0.65 px
+Step [140/200] | Total Loss: 0.0473 (Coord: 0.0340) | Erro Médio: 0.98 px
+Step [150/200] | Total Loss: 0.0174 (Coord: 0.0139) | Erro Médio: 0.57 px
+Step [160/200] | Total Loss: 0.0113 (Coord: 0.0100) | Erro Médio: 0.49 px
+Step [170/200] | Total Loss: 0.0094 (Coord: 0.0057) | Erro Médio: 0.38 px
+Step [180/200] | Total Loss: 0.0243 (Coord: 0.0191) | Erro Médio: 0.68 px
+Step [190/200] | Total Loss: 0.0208 (Coord: 0.0192) | Erro Médio: 0.68 px
+Step [200/200] | Total Loss: 0.0177 (Coord: 0.0098) | Erro Médio: 0.49 px
+
+Epoch 90/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0600 (Coord: 0.0565) | Erro Médio: 1.29 px
+Step [20/200] | Total Loss: 0.0096 (Coord: 0.0087) | Erro Médio: 0.48 px
+Step [30/200] | Total Loss: 0.0214 (Coord: 0.0120) | Erro Médio: 0.52 px
+Step [40/200] | Total Loss: 0.0308 (Coord: 0.0216) | Erro Médio: 0.76 px
+Step [50/200] | Total Loss: 0.0096 (Coord: 0.0093) | Erro Médio: 0.47 px
+Step [60/200] | Total Loss: 0.0480 (Coord: 0.0364) | Erro Médio: 1.02 px
+Step [70/200] | Total Loss: 0.0197 (Coord: 0.0120) | Erro Médio: 0.55 px
+Step [80/200] | Total Loss: 0.0337 (Coord: 0.0178) | Erro Médio: 0.67 px
+Step [90/200] | Total Loss: 0.0384 (Coord: 0.0225) | Erro Médio: 0.77 px
+Step [100/200] | Total Loss: 0.0332 (Coord: 0.0256) | Erro Médio: 0.83 px
+Step [110/200] | Total Loss: 0.0286 (Coord: 0.0219) | Erro Médio: 0.72 px
+Step [120/200] | Total Loss: 0.0379 (Coord: 0.0142) | Erro Médio: 0.55 px
+Step [130/200] | Total Loss: 0.0384 (Coord: 0.0184) | Erro Médio: 0.68 px
+Step [140/200] | Total Loss: 0.0191 (Coord: 0.0109) | Erro Médio: 0.51 px
+Step [150/200] | Total Loss: 0.0431 (Coord: 0.0247) | Erro Médio: 0.76 px
+Step [160/200] | Total Loss: 0.0139 (Coord: 0.0086) | Erro Médio: 0.47 px
+Step [170/200] | Total Loss: 0.0099 (Coord: 0.0063) | Erro Médio: 0.41 px
+Step [180/200] | Total Loss: 0.0120 (Coord: 0.0112) | Erro Médio: 0.51 px
+Step [190/200] | Total Loss: 0.0115 (Coord: 0.0114) | Erro Médio: 0.51 px
+Step [200/200] | Total Loss: 0.0235 (Coord: 0.0139) | Erro Médio: 0.58 px
+>>> [DEBUG] A abrir validação da Época 90. Fecha a janela para continuar! <<<
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_10_layers_90epochs_ckpt.pth
+
+Epoch 91/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0378 (Coord: 0.0348) | Erro Médio: 0.96 px
+Step [20/200] | Total Loss: 0.0114 (Coord: 0.0088) | Erro Médio: 0.47 px
+Step [30/200] | Total Loss: 0.0410 (Coord: 0.0354) | Erro Médio: 0.98 px
+Step [40/200] | Total Loss: 0.0245 (Coord: 0.0167) | Erro Médio: 0.63 px
+Step [50/200] | Total Loss: 0.0529 (Coord: 0.0451) | Erro Médio: 1.15 px
+Step [60/200] | Total Loss: 0.0201 (Coord: 0.0132) | Erro Médio: 0.57 px
+Step [70/200] | Total Loss: 0.0174 (Coord: 0.0109) | Erro Médio: 0.52 px
+Step [80/200] | Total Loss: 0.0425 (Coord: 0.0305) | Erro Médio: 0.86 px
+Step [90/200] | Total Loss: 0.0354 (Coord: 0.0261) | Erro Médio: 0.80 px
+Step [100/200] | Total Loss: 0.0267 (Coord: 0.0245) | Erro Médio: 0.80 px
+Step [110/200] | Total Loss: 0.0106 (Coord: 0.0088) | Erro Médio: 0.46 px
+Step [120/200] | Total Loss: 0.0130 (Coord: 0.0092) | Erro Médio: 0.48 px
+Step [130/200] | Total Loss: 0.0299 (Coord: 0.0213) | Erro Médio: 0.73 px
+Step [140/200] | Total Loss: 0.0240 (Coord: 0.0205) | Erro Médio: 0.72 px
+Step [150/200] | Total Loss: 0.0280 (Coord: 0.0221) | Erro Médio: 0.73 px
+Step [160/200] | Total Loss: 0.0076 (Coord: 0.0068) | Erro Médio: 0.42 px
+Step [170/200] | Total Loss: 0.0213 (Coord: 0.0130) | Erro Médio: 0.56 px
+Step [180/200] | Total Loss: 0.0186 (Coord: 0.0123) | Erro Médio: 0.54 px
+Step [190/200] | Total Loss: 0.0153 (Coord: 0.0115) | Erro Médio: 0.52 px
+Step [200/200] | Total Loss: 0.0072 (Coord: 0.0053) | Erro Médio: 0.37 px
+
+Epoch 92/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0076 (Coord: 0.0073) | Erro Médio: 0.42 px
+Step [20/200] | Total Loss: 0.0485 (Coord: 0.0222) | Erro Médio: 0.77 px
+Step [30/200] | Total Loss: 0.0214 (Coord: 0.0137) | Erro Médio: 0.56 px
+Step [40/200] | Total Loss: 0.0196 (Coord: 0.0117) | Erro Médio: 0.56 px
+Step [50/200] | Total Loss: 0.0427 (Coord: 0.0406) | Erro Médio: 1.05 px
+Step [60/200] | Total Loss: 0.0097 (Coord: 0.0084) | Erro Médio: 0.46 px
+Step [70/200] | Total Loss: 0.0368 (Coord: 0.0154) | Erro Médio: 0.61 px
+Step [80/200] | Total Loss: 0.0094 (Coord: 0.0069) | Erro Médio: 0.41 px
+Step [90/200] | Total Loss: 0.0317 (Coord: 0.0199) | Erro Médio: 0.70 px
+Step [100/200] | Total Loss: 0.0331 (Coord: 0.0297) | Erro Médio: 0.81 px
+Step [110/200] | Total Loss: 0.0169 (Coord: 0.0102) | Erro Médio: 0.47 px
+Step [120/200] | Total Loss: 0.0174 (Coord: 0.0144) | Erro Médio: 0.61 px
+Step [130/200] | Total Loss: 0.0215 (Coord: 0.0204) | Erro Médio: 0.61 px
+Step [140/200] | Total Loss: 0.0360 (Coord: 0.0264) | Erro Médio: 0.84 px
+Step [150/200] | Total Loss: 0.0135 (Coord: 0.0082) | Erro Médio: 0.43 px
+Step [160/200] | Total Loss: 0.0160 (Coord: 0.0114) | Erro Médio: 0.53 px
+Step [170/200] | Total Loss: 0.0167 (Coord: 0.0135) | Erro Médio: 0.57 px
+Step [180/200] | Total Loss: 0.0437 (Coord: 0.0185) | Erro Médio: 0.66 px
+Step [190/200] | Total Loss: 0.0084 (Coord: 0.0070) | Erro Médio: 0.41 px
+Step [200/200] | Total Loss: 0.0104 (Coord: 0.0089) | Erro Médio: 0.47 px
+
+Epoch 93/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0087 (Coord: 0.0071) | Erro Médio: 0.42 px
+Step [20/200] | Total Loss: 0.0552 (Coord: 0.0489) | Erro Médio: 1.23 px
+Step [30/200] | Total Loss: 0.0227 (Coord: 0.0116) | Erro Médio: 0.51 px
+Step [40/200] | Total Loss: 0.0206 (Coord: 0.0176) | Erro Médio: 0.63 px
+Step [50/200] | Total Loss: 0.0361 (Coord: 0.0225) | Erro Médio: 0.74 px
+Step [60/200] | Total Loss: 0.0169 (Coord: 0.0164) | Erro Médio: 0.64 px
+Step [70/200] | Total Loss: 0.0138 (Coord: 0.0068) | Erro Médio: 0.43 px
+Step [80/200] | Total Loss: 0.0416 (Coord: 0.0292) | Erro Médio: 0.91 px
+Step [90/200] | Total Loss: 0.0289 (Coord: 0.0106) | Erro Médio: 0.51 px
+Step [100/200] | Total Loss: 0.0366 (Coord: 0.0120) | Erro Médio: 0.56 px
+Step [110/200] | Total Loss: 0.0268 (Coord: 0.0227) | Erro Médio: 0.76 px
+Step [120/200] | Total Loss: 0.0635 (Coord: 0.0442) | Erro Médio: 1.17 px
+Step [130/200] | Total Loss: 0.0310 (Coord: 0.0121) | Erro Médio: 0.51 px
+Step [140/200] | Total Loss: 0.0228 (Coord: 0.0121) | Erro Médio: 0.55 px
+Step [150/200] | Total Loss: 0.0141 (Coord: 0.0097) | Erro Médio: 0.49 px
+Step [160/200] | Total Loss: 0.1274 (Coord: 0.1228) | Erro Médio: 2.46 px
+Step [170/200] | Total Loss: 0.0387 (Coord: 0.0374) | Erro Médio: 0.99 px
+Step [180/200] | Total Loss: 0.0411 (Coord: 0.0171) | Erro Médio: 0.63 px
+Step [190/200] | Total Loss: 0.0190 (Coord: 0.0092) | Erro Médio: 0.46 px
+Step [200/200] | Total Loss: 0.0107 (Coord: 0.0092) | Erro Médio: 0.45 px
+
+Epoch 94/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0205 (Coord: 0.0179) | Erro Médio: 0.67 px
+Step [20/200] | Total Loss: 0.0607 (Coord: 0.0538) | Erro Médio: 1.33 px
+Step [30/200] | Total Loss: 0.0150 (Coord: 0.0112) | Erro Médio: 0.48 px
+Step [40/200] | Total Loss: 0.0311 (Coord: 0.0223) | Erro Médio: 0.72 px
+Step [50/200] | Total Loss: 0.0154 (Coord: 0.0096) | Erro Médio: 0.50 px
+Step [60/200] | Total Loss: 0.0270 (Coord: 0.0168) | Erro Médio: 0.65 px
+Step [70/200] | Total Loss: 0.0227 (Coord: 0.0091) | Erro Médio: 0.45 px
+Step [80/200] | Total Loss: 0.0322 (Coord: 0.0102) | Erro Médio: 0.48 px
+Step [90/200] | Total Loss: 0.0169 (Coord: 0.0103) | Erro Médio: 0.50 px
+Step [100/200] | Total Loss: 0.0087 (Coord: 0.0076) | Erro Médio: 0.42 px
+Step [110/200] | Total Loss: 0.0107 (Coord: 0.0079) | Erro Médio: 0.45 px
+Step [120/200] | Total Loss: 0.0131 (Coord: 0.0090) | Erro Médio: 0.49 px
+Step [130/200] | Total Loss: 0.0585 (Coord: 0.0448) | Erro Médio: 1.17 px
+Step [140/200] | Total Loss: 0.0216 (Coord: 0.0190) | Erro Médio: 0.69 px
+Step [150/200] | Total Loss: 0.0463 (Coord: 0.0414) | Erro Médio: 1.05 px
+Step [160/200] | Total Loss: 0.2519 (Coord: 0.2317) | Erro Médio: 4.01 px
+Step [170/200] | Total Loss: 0.0247 (Coord: 0.0126) | Erro Médio: 0.53 px
+Step [180/200] | Total Loss: 0.0218 (Coord: 0.0103) | Erro Médio: 0.51 px
+Step [190/200] | Total Loss: 0.0419 (Coord: 0.0237) | Erro Médio: 0.77 px
+Step [200/200] | Total Loss: 0.0138 (Coord: 0.0089) | Erro Médio: 0.45 px
+
+Epoch 95/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0304 (Coord: 0.0274) | Erro Médio: 0.80 px
+Step [20/200] | Total Loss: 0.0793 (Coord: 0.0744) | Erro Médio: 1.72 px
+Step [30/200] | Total Loss: 0.0116 (Coord: 0.0100) | Erro Médio: 0.50 px
+Step [40/200] | Total Loss: 0.0178 (Coord: 0.0160) | Erro Médio: 0.62 px
+Step [50/200] | Total Loss: 0.0184 (Coord: 0.0149) | Erro Médio: 0.59 px
+Step [60/200] | Total Loss: 0.0311 (Coord: 0.0252) | Erro Médio: 0.80 px
+Step [70/200] | Total Loss: 0.0175 (Coord: 0.0151) | Erro Médio: 0.61 px
+Step [80/200] | Total Loss: 0.0254 (Coord: 0.0160) | Erro Médio: 0.60 px
+Step [90/200] | Total Loss: 0.0350 (Coord: 0.0271) | Erro Médio: 0.87 px
+Step [100/200] | Total Loss: 0.0367 (Coord: 0.0214) | Erro Médio: 0.71 px
+Step [110/200] | Total Loss: 0.0223 (Coord: 0.0096) | Erro Médio: 0.49 px
+Step [120/200] | Total Loss: 0.0167 (Coord: 0.0164) | Erro Médio: 0.66 px
+Step [130/200] | Total Loss: 0.0194 (Coord: 0.0190) | Erro Médio: 0.65 px
+Step [140/200] | Total Loss: 0.0133 (Coord: 0.0127) | Erro Médio: 0.55 px
+Step [150/200] | Total Loss: 0.0331 (Coord: 0.0265) | Erro Médio: 0.74 px
+Step [160/200] | Total Loss: 0.0120 (Coord: 0.0087) | Erro Médio: 0.46 px
+Step [170/200] | Total Loss: 0.0395 (Coord: 0.0317) | Erro Médio: 0.94 px
+Step [180/200] | Total Loss: 0.0281 (Coord: 0.0192) | Erro Médio: 0.70 px
+Step [190/200] | Total Loss: 0.0239 (Coord: 0.0157) | Erro Médio: 0.59 px
+Step [200/200] | Total Loss: 0.1991 (Coord: 0.1849) | Erro Médio: 3.82 px
+>>> [DEBUG] A abrir validação da Época 95. Fecha a janela para continuar! <<<
+/home/student/pythonproject_sem2/project_fixpoint/model/fine_tunning_tap_next/train_tapnextpp.py:48: RuntimeWarning: More than 20 figures have been opened. Figures created through the pyplot interface (`matplotlib.pyplot.figure`) are retained until explicitly closed and may consume too much memory. (To control this warning, see the rcParam `figure.max_open_warning`). Consider using `matplotlib.pyplot.close()`.
+  plt.figure(figsize=(8, 8))
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_10_layers_95epochs_ckpt.pth
+
+Epoch 96/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0216 (Coord: 0.0070) | Erro Médio: 0.41 px
+Step [20/200] | Total Loss: 0.0101 (Coord: 0.0053) | Erro Médio: 0.36 px
+Step [30/200] | Total Loss: 0.0219 (Coord: 0.0131) | Erro Médio: 0.54 px
+Step [40/200] | Total Loss: 0.0405 (Coord: 0.0279) | Erro Médio: 0.86 px
+Step [50/200] | Total Loss: 0.0203 (Coord: 0.0185) | Erro Médio: 0.69 px
+Step [60/200] | Total Loss: 0.0159 (Coord: 0.0097) | Erro Médio: 0.46 px
+Step [70/200] | Total Loss: 0.0231 (Coord: 0.0161) | Erro Médio: 0.64 px
+Step [80/200] | Total Loss: 0.0346 (Coord: 0.0226) | Erro Médio: 0.76 px
+Step [90/200] | Total Loss: 0.0264 (Coord: 0.0172) | Erro Médio: 0.63 px
+Step [100/200] | Total Loss: 0.0330 (Coord: 0.0214) | Erro Médio: 0.76 px
+Step [110/200] | Total Loss: 0.0178 (Coord: 0.0108) | Erro Médio: 0.55 px
+Step [120/200] | Total Loss: 0.0327 (Coord: 0.0259) | Erro Médio: 0.81 px
+Step [130/200] | Total Loss: 0.0321 (Coord: 0.0236) | Erro Médio: 0.75 px
+Step [140/200] | Total Loss: 0.0238 (Coord: 0.0141) | Erro Médio: 0.57 px
+Step [150/200] | Total Loss: 0.0320 (Coord: 0.0266) | Erro Médio: 0.84 px
+Step [160/200] | Total Loss: 0.0196 (Coord: 0.0119) | Erro Médio: 0.53 px
+Step [170/200] | Total Loss: 0.0278 (Coord: 0.0142) | Erro Médio: 0.59 px
+Step [180/200] | Total Loss: 0.0107 (Coord: 0.0078) | Erro Médio: 0.45 px
+Step [190/200] | Total Loss: 0.0101 (Coord: 0.0084) | Erro Médio: 0.45 px
+Step [200/200] | Total Loss: 0.0084 (Coord: 0.0071) | Erro Médio: 0.41 px
+
+Epoch 97/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0308 (Coord: 0.0127) | Erro Médio: 0.53 px
+Step [20/200] | Total Loss: 0.0288 (Coord: 0.0098) | Erro Médio: 0.49 px
+Step [30/200] | Total Loss: 0.0792 (Coord: 0.0553) | Erro Médio: 1.37 px
+Step [40/200] | Total Loss: 0.0313 (Coord: 0.0164) | Erro Médio: 0.65 px
+Step [50/200] | Total Loss: 0.0337 (Coord: 0.0274) | Erro Médio: 0.85 px
+Step [60/200] | Total Loss: 0.0285 (Coord: 0.0200) | Erro Médio: 0.71 px
+Step [70/200] | Total Loss: 0.0330 (Coord: 0.0161) | Erro Médio: 0.62 px
+Step [80/200] | Total Loss: 0.0424 (Coord: 0.0294) | Erro Médio: 0.88 px
+Step [90/200] | Total Loss: 0.0214 (Coord: 0.0126) | Erro Médio: 0.51 px
+Step [100/200] | Total Loss: 0.0216 (Coord: 0.0207) | Erro Médio: 0.76 px
+Step [110/200] | Total Loss: 0.0235 (Coord: 0.0121) | Erro Médio: 0.53 px
+Step [120/200] | Total Loss: 0.0101 (Coord: 0.0082) | Erro Médio: 0.43 px
+Step [130/200] | Total Loss: 0.0142 (Coord: 0.0102) | Erro Médio: 0.49 px
+Step [140/200] | Total Loss: 0.0231 (Coord: 0.0164) | Erro Médio: 0.62 px
+Step [150/200] | Total Loss: 0.0596 (Coord: 0.0325) | Erro Médio: 0.96 px
+Step [160/200] | Total Loss: 0.0450 (Coord: 0.0169) | Erro Médio: 0.64 px
+Step [170/200] | Total Loss: 0.0139 (Coord: 0.0126) | Erro Médio: 0.57 px
+Step [180/200] | Total Loss: 0.0101 (Coord: 0.0083) | Erro Médio: 0.46 px
+Step [190/200] | Total Loss: 0.0429 (Coord: 0.0375) | Erro Médio: 0.99 px
+Step [200/200] | Total Loss: 0.0223 (Coord: 0.0134) | Erro Médio: 0.55 px
+
+Epoch 98/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0083 (Coord: 0.0056) | Erro Médio: 0.37 px
+Step [20/200] | Total Loss: 0.0143 (Coord: 0.0116) | Erro Médio: 0.50 px
+Step [30/200] | Total Loss: 0.0291 (Coord: 0.0174) | Erro Médio: 0.66 px
+Step [40/200] | Total Loss: 0.0300 (Coord: 0.0195) | Erro Médio: 0.70 px
+Step [50/200] | Total Loss: 0.0094 (Coord: 0.0083) | Erro Médio: 0.45 px
+Step [60/200] | Total Loss: 0.0274 (Coord: 0.0222) | Erro Médio: 0.72 px
+Step [70/200] | Total Loss: 0.0295 (Coord: 0.0280) | Erro Médio: 0.90 px
+Step [80/200] | Total Loss: 0.0386 (Coord: 0.0318) | Erro Médio: 0.98 px
+Step [90/200] | Total Loss: 0.0402 (Coord: 0.0292) | Erro Médio: 0.87 px
+Step [100/200] | Total Loss: 0.0286 (Coord: 0.0191) | Erro Médio: 0.63 px
+Step [110/200] | Total Loss: 0.0228 (Coord: 0.0136) | Erro Médio: 0.56 px
+Step [120/200] | Total Loss: 0.2700 (Coord: 0.2374) | Erro Médio: 4.13 px
+Step [130/200] | Total Loss: 0.0213 (Coord: 0.0146) | Erro Médio: 0.59 px
+Step [140/200] | Total Loss: 0.0162 (Coord: 0.0084) | Erro Médio: 0.46 px
+Step [150/200] | Total Loss: 0.0189 (Coord: 0.0148) | Erro Médio: 0.59 px
+Step [160/200] | Total Loss: 0.0173 (Coord: 0.0135) | Erro Médio: 0.57 px
+Step [170/200] | Total Loss: 0.0215 (Coord: 0.0163) | Erro Médio: 0.64 px
+Step [180/200] | Total Loss: 0.0133 (Coord: 0.0122) | Erro Médio: 0.56 px
+Step [190/200] | Total Loss: 0.0086 (Coord: 0.0060) | Erro Médio: 0.39 px
+Step [200/200] | Total Loss: 0.0203 (Coord: 0.0174) | Erro Médio: 0.62 px
+
+Epoch 99/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0285 (Coord: 0.0169) | Erro Médio: 0.64 px
+Step [20/200] | Total Loss: 0.0563 (Coord: 0.0471) | Erro Médio: 1.18 px
+Step [30/200] | Total Loss: 0.0367 (Coord: 0.0341) | Erro Médio: 0.93 px
+Step [40/200] | Total Loss: 0.0198 (Coord: 0.0126) | Erro Médio: 0.57 px
+Step [50/200] | Total Loss: 0.0109 (Coord: 0.0095) | Erro Médio: 0.46 px
+Step [60/200] | Total Loss: 0.0076 (Coord: 0.0069) | Erro Médio: 0.44 px
+Step [70/200] | Total Loss: 0.0154 (Coord: 0.0112) | Erro Médio: 0.52 px
+Step [80/200] | Total Loss: 0.0325 (Coord: 0.0207) | Erro Médio: 0.73 px
+Step [90/200] | Total Loss: 0.0201 (Coord: 0.0133) | Erro Médio: 0.58 px
+Step [100/200] | Total Loss: 0.0181 (Coord: 0.0086) | Erro Médio: 0.45 px
+Step [110/200] | Total Loss: 0.0202 (Coord: 0.0158) | Erro Médio: 0.63 px
+Step [120/200] | Total Loss: 0.0146 (Coord: 0.0072) | Erro Médio: 0.42 px
+Step [130/200] | Total Loss: 0.0097 (Coord: 0.0057) | Erro Médio: 0.38 px
+Step [140/200] | Total Loss: 0.0110 (Coord: 0.0060) | Erro Médio: 0.40 px
+Step [150/200] | Total Loss: 0.0218 (Coord: 0.0158) | Erro Médio: 0.59 px
+Step [160/200] | Total Loss: 0.0452 (Coord: 0.0418) | Erro Médio: 1.04 px
+Step [170/200] | Total Loss: 0.0207 (Coord: 0.0147) | Erro Médio: 0.60 px
+Step [180/200] | Total Loss: 0.0135 (Coord: 0.0097) | Erro Médio: 0.48 px
+Step [190/200] | Total Loss: 0.0208 (Coord: 0.0161) | Erro Médio: 0.66 px
+Step [200/200] | Total Loss: 0.0133 (Coord: 0.0120) | Erro Médio: 0.53 px
+
+Epoch 100/100 | Fase: 2
+Step [10/200] | Total Loss: 0.0131 (Coord: 0.0084) | Erro Médio: 0.46 px
+Step [20/200] | Total Loss: 0.0234 (Coord: 0.0101) | Erro Médio: 0.49 px
+Step [30/200] | Total Loss: 0.0150 (Coord: 0.0117) | Erro Médio: 0.51 px
+Step [40/200] | Total Loss: 0.0204 (Coord: 0.0093) | Erro Médio: 0.46 px
+Step [50/200] | Total Loss: 0.0311 (Coord: 0.0220) | Erro Médio: 0.73 px
+Step [60/200] | Total Loss: 0.0202 (Coord: 0.0147) | Erro Médio: 0.58 px
+Step [70/200] | Total Loss: 0.0163 (Coord: 0.0068) | Erro Médio: 0.41 px
+Step [80/200] | Total Loss: 0.0299 (Coord: 0.0168) | Erro Médio: 0.61 px
+Step [90/200] | Total Loss: 0.0284 (Coord: 0.0151) | Erro Médio: 0.62 px
+Step [100/200] | Total Loss: 0.0157 (Coord: 0.0122) | Erro Médio: 0.55 px
+Step [110/200] | Total Loss: 0.0128 (Coord: 0.0114) | Erro Médio: 0.53 px
+Step [120/200] | Total Loss: 0.2042 (Coord: 0.1977) | Erro Médio: 4.10 px
+Step [130/200] | Total Loss: 0.0266 (Coord: 0.0183) | Erro Médio: 0.67 px
+Step [140/200] | Total Loss: 0.0422 (Coord: 0.0318) | Erro Médio: 0.91 px
+Step [150/200] | Total Loss: 0.0265 (Coord: 0.0142) | Erro Médio: 0.57 px
+Step [160/200] | Total Loss: 0.0196 (Coord: 0.0167) | Erro Médio: 0.63 px
+Step [170/200] | Total Loss: 0.0238 (Coord: 0.0111) | Erro Médio: 0.52 px
+Step [180/200] | Total Loss: 0.0104 (Coord: 0.0086) | Erro Médio: 0.46 px
+Step [190/200] | Total Loss: 0.0384 (Coord: 0.0247) | Erro Médio: 0.77 px
+Step [200/200] | Total Loss: 0.0123 (Coord: 0.0112) | Erro Médio: 0.54 px
+>>> [DEBUG] A abrir validação da Época 100. Fecha a janela para continuar! <<<
+Model saved in: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp/tapnextpp_10_layers_100epochs_ckpt.pth
