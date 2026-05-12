@@ -83,13 +83,13 @@ video_information = {
 for i in range(2):
     print(i)
 
-    model_name = 'tapnextpp_fine_tunned_10layers_32frames'
+    model_name = 'tapnextpp_headsonly_48frames'
 
     #epoch = 'BEST'
     #ckpt_path = get_finetunning_weights_tapnext_best(model_name)
 
     epoch = 100
-    ckpt_path = get_finetunning_weights_tapnext(model_name, epoch)
+    ckpt_path = get_finetunning_weights_tapnext(model_name, epoch, layers = 'heads_only')
 
     type_tumor_idx, video_idx = i, 1
 

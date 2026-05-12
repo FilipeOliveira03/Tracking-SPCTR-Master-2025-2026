@@ -1,6 +1,8 @@
 import os
 import sys
 
+import torchvision.transforms as T
+
 root_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
 if root_path not in sys.path:
     sys.path.append(root_path)
@@ -63,7 +65,7 @@ def show_debug_image(frames_tensor, coords_tensor, vis_tensor, title="Debug Batc
 
     plt.axis('off')
     plt.tight_layout()
-    #plt.show()
+    plt.show()
 
 
 def get_video_data(tumor_idx, video_idx):
@@ -174,13 +176,55 @@ def get_random_sample(window_size=32, train_mode=True, is_validation=False):
     if train_mode:
         frames_tensor, coords_tensor, visibility_tensor = apply_augmentations(frames_tensor, coords_tensor,
                                                                               visibility_tensor,
+                                                                              light_aug = False,
+                                                                              roll_aug = False,
                                                                               image_size=MODEL_RES[0])
 
     return frames_tensor, coords_tensor, visibility_tensor
 
+def apply_augmentations(frames, coords, visibility, light_aug=False, roll_aug=False, image_size=256):
+    if light_aug is True:
+        # Inversão Temporal
+        if random.random() < 0.5:
+            frames = frames.flip(dims=[0])
+            coords = coords.flip(dims=[0])
+            visibility = visibility.flip(dims=[0])
+
+        frames_01 = (frames + 1.0) / 2.0
+
+        # Color Jitter
+        if random.random() < 0.5:
+            jitter = T.ColorJitter(brightness=0.3, contrast=0.3, saturation=0.3, hue=0.1)
+            frames_01 = jitter(frames_01)
+
+        # Gaussian Blur
+        if random.random() < 0.3:
+            blur = T.GaussianBlur(kernel_size=(5, 5), sigma=(0.1, 1.5))
+            frames_01 = blur(frames_01)
+
+        frames = (frames_01 * 2.0) - 1.0
+
+    if roll_aug is True:
+        if random.random() < 0.5:
+            T_frames = frames.shape[0]
+            H, W = image_size, image_size
+
+            vx = random.uniform(-4.0, 4.0)
+            vy = random.uniform(-4.0, 4.0)
+
+            start_x = random.randint(0, W - 1)
+            start_y = random.randint(0, H - 1)
+
+            for t in range(T_frames):
+                shift_x = int(start_x + t * vx) % W
+                shift_y = int(start_y + t * vy) % H
+
+                frames[t] = torch.roll(frames[t], shifts=(shift_y, shift_x), dims=(1, 2))
+
+                coords[t, :, 0] = (coords[t, :, 0] + shift_y) % H  # Eixo Y
+                coords[t, :, 1] = (coords[t, :, 1] + shift_x) % W  # Eixo X
 
 
-def apply_augmentations(frames, coords, visibility, image_size=256):
     return frames, coords, visibility
 
 
