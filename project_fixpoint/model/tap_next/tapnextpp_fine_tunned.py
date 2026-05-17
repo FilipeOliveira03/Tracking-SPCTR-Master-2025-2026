@@ -9,6 +9,7 @@ from PIL import Image
 # TAPNet git repo imports
 from tapnet.tapnext.tapnext_torch import TAPNext
 from tapnet.tapnext.tapnext_torch_utils import restore_model_from_jax_checkpoint
+from torch import nn
 
 from paths.get_path import *
 
@@ -83,7 +84,7 @@ video_information = {
 for i in range(2):
     print(i)
 
-    model_name = 'tapnextpp_headsonly_48frames'
+    model_name = 'tapnextpp_headsonly_48frames_lightrollaug'
 
     #epoch = 'BEST'
     #ckpt_path = get_finetunning_weights_tapnext_best(model_name)
@@ -258,14 +259,11 @@ for i in range(2):
         model = TAPNext(image_size=(256, 256))
         ckpt = torch.load(ckpt_path, map_location='cpu')
 
-        # Se for o ficheiro do Google, tem o formato {'state_dict': ...}
         if isinstance(ckpt, dict) and 'state_dict' in ckpt:
             state_dict = ckpt['state_dict']
-        # Se for o seu modelo treinado, é apenas o OrderedDict diretamente
         else:
             state_dict = ckpt
 
-        # Remover o prefixo 'tapnext.' caso exista (no seu modelo treinado provavelmente já não existe, mas assim fica seguro)
         clean_state_dict = {}
         for k, v in state_dict.items():
             clean_key = k.replace('tapnext.', '')
@@ -274,7 +272,6 @@ for i in range(2):
         #state_dict_to_load = ckpt['state_dict'] if isinstance(ckpt, dict) and 'state_dict' in ckpt else ckpt
         #model.load_state_dict({k.replace('tapnext.', ''): v for k, v in state_dict_to_load.items()})
 
-        # Carregar com strict=True para garantir que o PyTorch dá erro se faltar alguma camada!
         model.load_state_dict(clean_state_dict, strict=True)
         print("Pesos carregados com sucesso!")
 

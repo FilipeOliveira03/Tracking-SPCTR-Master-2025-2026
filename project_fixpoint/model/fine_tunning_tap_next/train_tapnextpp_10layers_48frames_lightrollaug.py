@@ -299,7 +299,6 @@ if __name__ == '__main__':
     val_iterations_per_epoch = 40
 
     for epoch in range(epochs):
-        torch.cuda.empty_cache()
 
         if epoch == epoch_to_unfreeze:
             save_path_phase1 = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp_10layers_48frames_lightrollaug/tapnextpp_PHASE1_FINAL_{epoch}epochs_ckpt.pth"
@@ -325,6 +324,8 @@ if __name__ == '__main__':
                     head_params_p2.append(param)
                 else:
                     backbone_params_p2.append(param)
+
+            del optimizer
 
             optimizer = AdamW([
                 {'params': head_params_p2, 'lr': 1e-4},
@@ -352,7 +353,7 @@ if __name__ == '__main__':
         for step, (frames, coords, vis) in enumerate(batch_generator):
             if epoch == 0 and step == 0:
                 print('debug')
-                #show_debug_image(frames, coords, vis, title="DEBUG: Check if the Green point is correct")
+                # show_debug_image(frames, coords, vis, title="DEBUG: Check if the Green point is correct")
 
             frames = frames.to(device, non_blocking=True)
             coords = coords.to(device, non_blocking=True)
@@ -454,7 +455,6 @@ if __name__ == '__main__':
 
         print(f" -> Validation Loss: {avg_val_loss:.4f} | Validation Mean Error: {avg_val_error:.2f} px")
 
-        torch.cuda.empty_cache()
         if avg_val_error < best_val_error:
             best_val_error = avg_val_error
             best_save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp_10layers_48frames_lightrollaug/tapnextpp_BEST_MODEL.pth"
@@ -463,13 +463,13 @@ if __name__ == '__main__':
             torch.save(model.state_dict(), best_save_path)
             print(f" *** NEW BEST MODEL SAVED! (Error: {best_val_error:.2f} px) ***")
 
-        if (epoch + 1) % 5 == 0 or epoch == 0:
+        if (epoch + 1) % 1 == 0 or epoch == 0:
             print(f"debug")
             # show_debug_image(debug_v_frames.permute(0, 1, 4, 2, 3), debug_v_coords, debug_v_vis,
             #                  title=f"Val Predictions Epoch {epoch + 1}", is_pred=True,
             #                  pred_coords=debug_v_pred_coords)
 
-        if (epoch + 1) % 5 == 0:
+        if (epoch + 1) % 25 == 0:
             num_layers_str = "0" if epoch < epoch_to_unfreeze else str(layers_unfroze_phase2)
             save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp_10layers_48frames_lightrollaug/tapnextpp_{num_layers_str}_layers_{epoch + 1}epochs_ckpt.pth"
             save_dir = os.path.dirname(save_path)

@@ -13,9 +13,10 @@ for i in range(2):
         f'tapnextpp_fine_tunned_10layers_48frames',
         f'tapnextpp_fine_tunned_10layers_32frames',
         f'tapnextpp_headsonly_48frames',
+        f'tapnextpp_headsonly_48frames_lightrollaug',
     ]
 
-    model_name = models[3]
+    model_name = models[5]
 
     type_tumor_idx, video_idx = i, 1
 

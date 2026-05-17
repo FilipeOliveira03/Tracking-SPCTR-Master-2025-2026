@@ -108,7 +108,6 @@ def apply_augmentations(frames, coords, visibility, light_aug=False, roll_aug=Fa
 def tapnext_loss(pred_coords, pred_vis_logits, target_coords, target_visibility):
     huber_loss = F.huber_loss(pred_coords, target_coords, reduction='none').mean(dim=-1)
 
-    # Implementação baseada no paper: peso 0.2 para pontos ocluídos
     weights = torch.where(target_visibility.squeeze(-1) == 1.0, 1.0, 0.2)
     visible_points = weights.sum() + 1e-6
     coord_loss = (huber_loss * weights).sum() / visible_points * 0.1
@@ -125,7 +124,6 @@ class TAPDataset(Dataset):
         self.is_training = is_training
         self.is_validation = is_validation
 
-        # Flags de augmentation (são alteradas externamente pelo loop de treino)
         self.light_aug = False
         self.roll_aug = False
 
@@ -161,19 +159,21 @@ class TAPDataset(Dataset):
         crop_size = self.window_size * step
 
         if total_frames <= crop_size:
-            # Fallback seguro para evitar recursão no DataLoader
             start_frame = 0
             step = max(1, total_frames // self.window_size)
         else:
-            valid_start = False
-            attempts = 0
-            while not valid_start and attempts < 50:
-                start_frame = random.randint(0, total_frames - crop_size - 1)
-                if points_coords['visibility'].iloc[start_frame] == 2:
-                    valid_start = True
-                attempts += 1
-            if not valid_start:
+            if self.is_validation:
                 start_frame = 0
+            else:
+                valid_start = False
+                attempts = 0
+                while not valid_start and attempts < 50:
+                    start_frame = random.randint(0, total_frames - crop_size - 1)
+                    if points_coords['visibility'].iloc[start_frame] == 2:
+                        valid_start = True
+                    attempts += 1
+                if not valid_start:
+                    start_frame = 0
 
         frames_train_paths = frames_raw[start_frame: start_frame + crop_size: step][:self.window_size]
         sampled_coords = points_coords.iloc[start_frame: start_frame + crop_size: step].iloc[:self.window_size]
@@ -206,34 +206,61 @@ class TAPDataset(Dataset):
         return frames_tensor, coords_tensor, visibility_tensor
 
 
+# ---------------------------------------------------------
+# NOVO FILTRO DE COORDENADAS
+# ---------------------------------------------------------
+class CoordinateFilter(nn.Module):
+    def __init__(self):
+        super().__init__()
+        # Recebe (x, y), expande para 16 dimensões e volta a colapsar para (x, y)
+        self.refine = nn.Sequential(
+            nn.Linear(2, 16),
+            nn.GELU(),
+            nn.Linear(16, 2)
+        )
+        # Inicializar a zero garante que na iteração 0 o output é exatamente o do modelo base
+        nn.init.zeros_(self.refine[-1].weight)
+        nn.init.zeros_(self.refine[-1].bias)
+
+    def forward(self, coords):
+        # coords tem shape [batch, num_queries, time, 2]
+        # O self.refine atua perfeitamente sobre a última dimensão
+        return coords + self.refine(coords)
+
+
 if __name__ == '__main__':
     ckpt_path = get_weights_tapnextpp()
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
+    # Carregar modelo base e pesos
     model = TAPNext(image_size=MODEL_RES)
     ckpt = torch.load(ckpt_path, map_location='cpu')
-    model.load_state_dict({k.replace('tapnext.', ''): v for k, v in ckpt['state_dict'].items()})
 
+    if isinstance(ckpt, dict) and 'state_dict' in ckpt:
+        state_dict = ckpt['state_dict']
+    else:
+        state_dict = ckpt
+
+    model.load_state_dict({k.replace('tapnext.', ''): v for k, v in state_dict.items()})
+
+    # CONGELAR COMPLETAMENTE O MODELO BASE
     for param in model.parameters():
         param.requires_grad = False
 
-    refinement_layer = nn.Linear(512, 512)
-    nn.init.eye_(refinement_layer.weight)
-    nn.init.zeros_(refinement_layer.bias)
-
-    model.coordinate_head = nn.Sequential(
-        model.coordinate_head,
-        refinement_layer
-    )
-
-    for name, param in model.named_parameters():
-        if "coordinate_head" in name or "visible_head" in name:
-            param.requires_grad = True
-
     model.to(device)
+    model.eval()  # Força BatchNorm e Dropout a ficarem estáticos
 
-    head_params = [p for n, p in model.named_parameters() if p.requires_grad]
-    optimizer = AdamW(head_params, lr=1e-4, weight_decay=1e-3)
+    # INSTANCIAR O FILTRO NOVO
+    coord_filter = CoordinateFilter().to(device)
+    coord_filter.train()
+
+    # O otimizador agora controla EXCLUSIVAMENTE o coord_filter
+    filter_params = list(coord_filter.parameters())
+    print(
+        f"\nNúmero de tensores a treinar no filtro (esperado: 4 -> W/B da layer1 + W/B da layer2): {len(filter_params)}\n")
+
+    # Podemos voltar ao 1e-4 porque estamos a treinar uma rede pequena do zero
+    optimizer = AdamW(filter_params, lr=1e-4, weight_decay=1e-3)
 
     epochs = 100
     iterations_per_epoch = 200
@@ -241,7 +268,6 @@ if __name__ == '__main__':
     window_size = 48
     accumulation_steps = 4
     batch_size = 1
-
     num_workers = 4
 
     train_dataset = TAPDataset(epoch_size=iterations_per_epoch, window_size=window_size, is_training=True,
@@ -259,8 +285,6 @@ if __name__ == '__main__':
     best_val_error = float('inf')
 
     for epoch in range(epochs):
-        torch.cuda.empty_cache()
-
         if epoch >= 10:
             train_dataset.light_aug = True
             train_dataset.roll_aug = True
@@ -270,7 +294,7 @@ if __name__ == '__main__':
 
         print(f" Epoch {epoch + 1}/{epochs}")
 
-        model.train()
+        coord_filter.train()
         accumulated_loss = 0.0
         accumulated_coord_loss = 0.0
         accumulated_vis_loss = 0.0
@@ -290,8 +314,14 @@ if __name__ == '__main__':
             query_points = torch.stack([initial_t, initial_y, initial_x], dim=-1)
 
             with torch.amp.autocast(device_type='cuda', dtype=torch.bfloat16):
-                pred_coords, track_features, pred_vis_logits, _ = model(frames, query_points)
+                # 1. O modelo base faz a previsão (SEM GRAVAR GRADIENTES para poupar memória)
+                with torch.no_grad():
+                    base_coords, track_features, pred_vis_logits, _ = model(frames, query_points)
 
+                # 2. O filtro processa e corrige as coordenadas base
+                pred_coords = coord_filter(base_coords)
+
+                # 3. Calcula a loss com as coordenadas filtradas
                 coord_loss, vis_loss = tapnext_loss(pred_coords, pred_vis_logits, coords, vis.unsqueeze(-1))
                 loss_val = (coord_loss + vis_loss) / accumulation_steps
 
@@ -313,13 +343,12 @@ if __name__ == '__main__':
             accumulated_pixel_error += batch_pixel_error
 
             if (step + 1) % accumulation_steps == 0:
-                torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+                torch.nn.utils.clip_grad_norm_(coord_filter.parameters(), max_norm=1.0)
                 optimizer.step()
                 scheduler.step()
                 optimizer.zero_grad(set_to_none=True)
 
             if (step + 1) % 10 == 0:
-                avg_coord = accumulated_coord_loss / 10
                 avg_px_error = accumulated_pixel_error / 10
                 print(
                     f" Train Step [{step + 1}/{iterations_per_epoch}] | Loss: {(accumulated_loss / 10):.4f} | Error: {avg_px_error:.2f} px")
@@ -330,7 +359,7 @@ if __name__ == '__main__':
                 accumulated_pixel_error = 0.0
 
         print("\n--- Running Validation ---")
-        model.eval()
+        coord_filter.eval()
         val_loss_total = 0.0
         val_pixel_error_total = 0.0
 
@@ -346,7 +375,12 @@ if __name__ == '__main__':
                 v_query_points = torch.stack([v_init_t, v_init_y, v_init_x], dim=-1)
 
                 with torch.amp.autocast(device_type='cuda', dtype=torch.bfloat16):
-                    v_pred_coords, _, v_pred_vis_logits, _ = model(v_frames, v_query_points)
+                    # Previsão base
+                    base_coords, _, v_pred_vis_logits, _ = model(v_frames, v_query_points)
+
+                    # Filtro de Validação
+                    v_pred_coords = coord_filter(base_coords)
+
                     v_coord_loss, v_vis_loss = tapnext_loss(v_pred_coords, v_pred_vis_logits, v_coords,
                                                             v_vis.unsqueeze(-1))
 
@@ -366,12 +400,12 @@ if __name__ == '__main__':
 
         if avg_val_error < best_val_error:
             best_val_error = avg_val_error
-            best_save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp_adding_layer/tapnextpp_BEST_MODEL.pth"
+            best_save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp_adding_layer/tapnextpp_BEST_FILTER.pth"
             save_dir = os.path.dirname(best_save_path)
             os.makedirs(save_dir, exist_ok=True)
-            torch.save(model.state_dict(), best_save_path)
-            print(f" *** NEW BEST MODEL SAVED! (Error: {best_val_error:.2f} px) ***")
+            torch.save(coord_filter.state_dict(), best_save_path)
+            print(f" *** NEW BEST FILTER SAVED! (Error: {best_val_error:.2f} px) ***")
 
-        if (epoch + 1) % 5 == 0:
-            save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp_adding_layer/tapnextpp_heads_only_{epoch + 1}epochs_ckpt.pth"
-            torch.save(model.state_dict(), save_path)
+        if (epoch + 1) % 25 == 0:
+            save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp_adding_layer/tapnextpp_filter_layer_{epoch + 1}epochs_ckpt.pth"
+            torch.save(coord_filter.state_dict(), save_path)

@@ -1,12 +1,5 @@
 import os
 import sys
-
-import torchvision.transforms as T
-
-root_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
-if root_path not in sys.path:
-    sys.path.append(root_path)
-
 import random
 import numpy as np
 import pandas as pd
@@ -14,19 +7,24 @@ import torch
 import matplotlib.pyplot as plt
 from PIL import Image
 import torchvision.transforms.functional as TF
+import torchvision.transforms as T
 import torch.nn.functional as F
 from torch.optim import AdamW
 from torch.optim.lr_scheduler import CosineAnnealingLR
+from torch.utils.data import Dataset, DataLoader
+
+# Paths configuration
+root_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
+if root_path not in sys.path:
+    sys.path.append(root_path)
 
 from tapnet.tapnext.tapnext_torch import TAPNext
 from paths.get_path import *
 
 os.environ['XLA_PYTHON_CLIENT_PREALLOCATE'] = 'false'
-root_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
-sys.path.append(root_path)
 
 MODEL_RES = [256, 256]
-DATASET = {}
+DATASET_CACHE = {}
 
 
 def show_debug_image(frames_tensor, coords_tensor, vis_tensor, title="Debug Batch", is_pred=False, pred_coords=None):
@@ -72,7 +70,7 @@ def show_debug_image(frames_tensor, coords_tensor, vis_tensor, title="Debug Batc
 def get_video_data(tumor_idx, video_idx):
     cache_key = f"{tumor_idx}_{video_idx}"
 
-    if cache_key not in DATASET:
+    if cache_key not in DATASET_CACHE:
         raw_frames_path = get_raw_frames_path(tumor_idx, video_idx)
         ground_truth_csv_path = get_ground_truth_csv_path(tumor_idx, video_idx)
 
@@ -82,7 +80,6 @@ def get_video_data(tumor_idx, video_idx):
         points_coords.columns = points_coords.columns.str.strip()
 
         all_frames_df = pd.DataFrame({'frame': np.arange(len(frames_raw))})
-
         merged_coords = pd.merge(all_frames_df, points_coords, on='frame', how='left')
 
         merged_coords['visibility'] = merged_coords['visibility'].fillna(0)
@@ -95,7 +92,7 @@ def get_video_data(tumor_idx, video_idx):
         first_img_path = os.path.join(raw_frames_path, frames_raw[0])
         orig_w, orig_h = Image.open(first_img_path).size
 
-        DATASET[cache_key] = {
+        DATASET_CACHE[cache_key] = {
             'frames_raw': frames_raw,
             'points_coords': merged_coords,
             'orig_w': orig_w,
@@ -103,89 +100,11 @@ def get_video_data(tumor_idx, video_idx):
             'folder_path': raw_frames_path
         }
 
-    return DATASET[cache_key]
-
-
-def get_random_sample(window_size=32, train_mode=True, is_validation=False):
-    target_span_frames = 1024
-
-    type_tumor_list = get_type_tumor_list()
-    number_video_list = get_number_video_list()
-
-    if '1' in number_video_list:
-        number_video_list.remove('1')
-
-    if is_validation:
-        random_tumor = 1
-        random_video = 0
-    else:
-        random_tumor = random.randrange(len(type_tumor_list) - 1)
-        random_video = random.randrange(len(number_video_list) - 1)
-
-        while (random_tumor == 0 and random_video == 0) or (random_tumor == 1 and random_video == 0):
-            random_tumor = random.randrange(len(type_tumor_list) - 1)
-            random_video = random.randrange(len(number_video_list) - 1)
-
-    video_data = get_video_data(random_tumor, random_video)
-    frames_raw = video_data['frames_raw']
-    points_coords = video_data['points_coords']
-    orig_w = video_data['orig_w']
-    orig_h = video_data['orig_h']
-    raw_frames_path = video_data['folder_path']
-
-    total_frames = len(frames_raw)
-    safe_limit = total_frames
-
-    actual_span = min(target_span_frames, safe_limit)
-    step = max(1, actual_span // window_size)
-    crop_size = window_size * step
-
-    if safe_limit <= crop_size:
-        return get_random_sample(window_size=window_size, train_mode=train_mode, is_validation=is_validation)
-
-    valid_start = False
-    while not valid_start:
-        start_frame = random.randint(0, safe_limit - crop_size - 1)
-        if points_coords['visibility'].iloc[start_frame] == 2:
-            valid_start = True
-
-    frames_train_paths = frames_raw[start_frame: start_frame + crop_size: step][:window_size]
-    sampled_coords = points_coords.iloc[start_frame: start_frame + crop_size: step].iloc[:window_size]
-
-    frames_tensor = []
-
-    for frame_name in frames_train_paths:
-        img_path = os.path.join(raw_frames_path, frame_name)
-        img = Image.open(img_path).convert('RGB')
-        img_resized = TF.resize(img, MODEL_RES)
-
-        img_tensor = TF.to_tensor(img_resized)
-        img_tensor = (img_tensor * 2.0) - 1.0
-        frames_tensor.append(img_tensor)
-
-    frames_tensor = torch.stack(frames_tensor)
-
-    x_coords = (sampled_coords['x'].values / orig_w) * MODEL_RES[0]
-    y_coords = (sampled_coords['y'].values / orig_h) * MODEL_RES[1]
-
-    coords_tensor = torch.tensor(np.stack([y_coords, x_coords], axis=-1), dtype=torch.float32).unsqueeze(1)
-
-    vis_raw = sampled_coords['visibility'].values
-    vis_mapped = np.where(vis_raw == 2, 1.0, 0.0)
-    visibility_tensor = torch.tensor(vis_mapped, dtype=torch.float32).unsqueeze(1)
-
-    if train_mode:
-        frames_tensor, coords_tensor, visibility_tensor = apply_augmentations(frames_tensor, coords_tensor,
-                                                                              visibility_tensor,
-                                                                              light_aug=True,
-                                                                              roll_aug=True,
-                                                                              image_size=MODEL_RES[0])
-
-    return frames_tensor, coords_tensor, visibility_tensor
+    return DATASET_CACHE[cache_key]
 
 
 def apply_augmentations(frames, coords, visibility, light_aug=False, roll_aug=False, image_size=256):
-    if light_aug is True:
+    if light_aug:
         # Inversão Temporal
         if random.random() < 0.5:
             frames = frames.flip(dims=[0])
@@ -206,7 +125,7 @@ def apply_augmentations(frames, coords, visibility, light_aug=False, roll_aug=Fa
 
         frames = (frames_01 * 2.0) - 1.0
 
-    if roll_aug is True:
+    if roll_aug:
         if random.random() < 0.5:
             T_frames = frames.shape[0]
             H, W = image_size, image_size
@@ -222,14 +141,14 @@ def apply_augmentations(frames, coords, visibility, light_aug=False, roll_aug=Fa
                 shift_y = int(start_y + t * vy) % H
 
                 frames[t] = torch.roll(frames[t], shifts=(shift_y, shift_x), dims=(1, 2))
-
-                coords[t, :, 0] = (coords[t, :, 0] + shift_y) % H  # Eixo Y
-                coords[t, :, 1] = (coords[t, :, 1] + shift_x) % W  # Eixo X
+                coords[t, :, 0] = (coords[t, :, 0] + shift_y) % H
+                coords[t, :, 1] = (coords[t, :, 1] + shift_x) % W
 
     return frames, coords, visibility
 
 
 def tapnext_loss(pred_coords, pred_vis_logits, target_coords, target_visibility):
+    # Usando a versão de loss presente no código 2 (peso 0.0 para invisível)
     huber_loss = F.huber_loss(pred_coords, target_coords, reduction='none').mean(dim=-1)
     weights = torch.where(target_visibility.squeeze(-1) == 1.0, 1.0, 0.0)
     visible_points = weights.sum() + 1e-6
@@ -238,23 +157,94 @@ def tapnext_loss(pred_coords, pred_vis_logits, target_coords, target_visibility)
     return coord_loss, vis_loss
 
 
-def generate_batches(num_videos=256, batch_size=1, window_size=256, is_training=True, is_validation=False):
-    for _ in range(num_videos):
-        batch_frames = []
-        batch_coords = []
-        batch_vis = []
+class TAPDataset(Dataset):
+    def __init__(self, epoch_size, window_size=32, is_training=True, is_validation=False):
+        self.epoch_size = epoch_size
+        self.window_size = window_size
+        self.target_span_frames = 1024
+        self.is_training = is_training
+        self.is_validation = is_validation
 
-        for _ in range(batch_size):
-            f, c, v = get_random_sample(window_size, train_mode=is_training, is_validation=is_validation)
-            batch_frames.append(f)
-            batch_coords.append(c)
-            batch_vis.append(v)
+        self.light_aug = False
+        self.roll_aug = False
 
-        yield (
-            torch.stack(batch_frames),
-            torch.stack(batch_coords),
-            torch.stack(batch_vis)
-        )
+        self.type_tumor_list = get_type_tumor_list()
+        self.number_video_list = get_number_video_list()
+        if '1' in self.number_video_list:
+            self.number_video_list.remove('1')
+
+    def __len__(self):
+        return self.epoch_size
+
+    def __getitem__(self, idx):
+        if self.is_validation:
+            random_tumor = 1
+            random_video = 0
+        else:
+            random_tumor = random.randrange(len(self.type_tumor_list) - 1)
+            random_video = random.randrange(len(self.number_video_list) - 1)
+            while (random_tumor == 0 and random_video == 0) or (random_tumor == 1 and random_video == 0):
+                random_tumor = random.randrange(len(self.type_tumor_list) - 1)
+                random_video = random.randrange(len(self.number_video_list) - 1)
+
+        video_data = get_video_data(random_tumor, random_video)
+        frames_raw = video_data['frames_raw']
+        points_coords = video_data['points_coords']
+        orig_w = video_data['orig_w']
+        orig_h = video_data['orig_h']
+        raw_frames_path = video_data['folder_path']
+
+        total_frames = len(frames_raw)
+        actual_span = min(self.target_span_frames, total_frames)
+        step = max(1, actual_span // self.window_size)
+        crop_size = self.window_size * step
+
+        if total_frames <= crop_size:
+            start_frame = 0
+            step = max(1, total_frames // self.window_size)
+        else:
+            if self.is_validation:
+                start_frame = 0
+            else:
+                valid_start = False
+                attempts = 0
+                while not valid_start and attempts < 50:
+                    start_frame = random.randint(0, total_frames - crop_size - 1)
+                    if points_coords['visibility'].iloc[start_frame] == 2:
+                        valid_start = True
+                    attempts += 1
+                if not valid_start:
+                    start_frame = 0
+
+        frames_train_paths = frames_raw[start_frame: start_frame + crop_size: step][:self.window_size]
+        sampled_coords = points_coords.iloc[start_frame: start_frame + crop_size: step].iloc[:self.window_size]
+
+        frames_tensor = []
+        for frame_name in frames_train_paths:
+            img_path = os.path.join(raw_frames_path, frame_name)
+            img = Image.open(img_path).convert('RGB')
+            img_resized = TF.resize(img, MODEL_RES)
+            img_tensor = TF.to_tensor(img_resized)
+            img_tensor = (img_tensor * 2.0) - 1.0
+            frames_tensor.append(img_tensor)
+
+        frames_tensor = torch.stack(frames_tensor)
+
+        x_coords = (sampled_coords['x'].values / orig_w) * MODEL_RES[0]
+        y_coords = (sampled_coords['y'].values / orig_h) * MODEL_RES[1]
+        coords_tensor = torch.tensor(np.stack([y_coords, x_coords], axis=-1), dtype=torch.float32).unsqueeze(1)
+
+        vis_raw = sampled_coords['visibility'].values
+        vis_mapped = np.where(vis_raw == 2, 1.0, 0.0)
+        visibility_tensor = torch.tensor(vis_mapped, dtype=torch.float32).unsqueeze(1)
+
+        if self.is_training:
+            frames_tensor, coords_tensor, visibility_tensor = apply_augmentations(
+                frames_tensor, coords_tensor, visibility_tensor,
+                light_aug=self.light_aug, roll_aug=self.roll_aug, image_size=MODEL_RES[0]
+            )
+
+        return frames_tensor, coords_tensor, visibility_tensor
 
 
 if __name__ == '__main__':
@@ -263,7 +253,13 @@ if __name__ == '__main__':
 
     model = TAPNext(image_size=MODEL_RES)
     ckpt = torch.load(ckpt_path, map_location='cpu')
-    model.load_state_dict({k.replace('tapnext.', ''): v for k, v in ckpt['state_dict'].items()})
+
+    if isinstance(ckpt, dict) and 'state_dict' in ckpt:
+        state_dict = ckpt['state_dict']
+    else:
+        state_dict = ckpt
+
+    model.load_state_dict({k.replace('tapnext.', ''): v for k, v in state_dict.items()})
 
     for param in model.parameters():
         param.requires_grad = False
@@ -289,16 +285,36 @@ if __name__ == '__main__':
     epoch_to_unfreeze = 15
     layers_unfroze_phase2 = 2
     iterations_per_epoch = 200
+    val_iterations_per_epoch = 40
     window_size = 48
     accumulation_steps = 4
+    batch_size = 1
+    num_workers = 4
+
+    # Setup Otimizado dos DataLoaders
+    train_dataset = TAPDataset(epoch_size=iterations_per_epoch, window_size=window_size, is_training=True,
+                               is_validation=False)
+    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True, num_workers=num_workers,
+                              pin_memory=True)
+
+    val_dataset = TAPDataset(epoch_size=val_iterations_per_epoch, window_size=window_size, is_training=False,
+                             is_validation=True)
+    val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False, num_workers=num_workers, pin_memory=True)
 
     total_effective_steps_phase1 = epoch_to_unfreeze * (iterations_per_epoch // accumulation_steps)
     scheduler = CosineAnnealingLR(optimizer, T_max=total_effective_steps_phase1)
 
     best_val_error = float('inf')
-    val_iterations_per_epoch = 40
 
     for epoch in range(epochs):
+        # Controle de Data Augmentations nativo do seu Dataset
+        if epoch >= 10:
+            train_dataset.light_aug = True
+            train_dataset.roll_aug = True
+        else:
+            train_dataset.light_aug = False
+            train_dataset.roll_aug = False
+
         torch.cuda.empty_cache()
 
         if epoch == epoch_to_unfreeze:
@@ -345,19 +361,16 @@ if __name__ == '__main__':
         accumulated_vis_loss = 0.0
         accumulated_pixel_error = 0.0
 
-        batch_generator = generate_batches(num_videos=iterations_per_epoch, batch_size=1, window_size=window_size,
-                                           is_training=True, is_validation=False)
         optimizer.zero_grad(set_to_none=True)
 
-        for step, (frames, coords, vis) in enumerate(batch_generator):
+        for step, (frames, coords, vis) in enumerate(train_loader):
             if epoch == 0 and step == 0:
                 print('debug')
-                #show_debug_image(frames, coords, vis, title="DEBUG: Check if the Green point is correct")
+                # show_debug_image(frames, coords, vis, title="DEBUG: Check if the Green point is correct")
 
-            frames = frames.to(device, non_blocking=True)
+            frames = frames.to(device, non_blocking=True).permute(0, 1, 3, 4, 2)
             coords = coords.to(device, non_blocking=True)
             vis = vis.to(device, non_blocking=True)
-            frames = frames.permute(0, 1, 3, 4, 2)
 
             initial_y = coords[:, 0, :, 0]
             initial_x = coords[:, 0, :, 1]
@@ -412,11 +425,14 @@ if __name__ == '__main__':
         val_loss_total = 0.0
         val_pixel_error_total = 0.0
 
-        val_generator = generate_batches(num_videos=val_iterations_per_epoch, batch_size=1, window_size=window_size,
-                                         is_training=False, is_validation=True)
+        # Variáveis de debug guardadas localmente para desenhar após o loop
+        debug_v_frames = None
+        debug_v_coords = None
+        debug_v_vis = None
+        debug_v_pred_coords = None
 
         with torch.no_grad():
-            for v_step, (v_frames, v_coords, v_vis) in enumerate(val_generator):
+            for v_step, (v_frames, v_coords, v_vis) in enumerate(val_loader):
 
                 v_frames = v_frames.to(device, non_blocking=True).permute(0, 1, 3, 4, 2)
                 v_coords = v_coords.to(device, non_blocking=True)
@@ -454,7 +470,6 @@ if __name__ == '__main__':
 
         print(f" -> Validation Loss: {avg_val_loss:.4f} | Validation Mean Error: {avg_val_error:.2f} px")
 
-        torch.cuda.empty_cache()
         if avg_val_error < best_val_error:
             best_val_error = avg_val_error
             best_save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp_2layers_48frames_lightrollaug/tapnextpp_BEST_MODEL.pth"
@@ -465,11 +480,12 @@ if __name__ == '__main__':
 
         if (epoch + 1) % 5 == 0 or epoch == 0:
             print(f"debug")
-            # show_debug_image(debug_v_frames.permute(0, 1, 4, 2, 3), debug_v_coords, debug_v_vis,
-            #                  title=f"Val Predictions Epoch {epoch + 1}", is_pred=True,
-            #                  pred_coords=debug_v_pred_coords)
+            # if debug_v_frames is not None:
+            #     show_debug_image(debug_v_frames.permute(0, 1, 4, 2, 3), debug_v_coords, debug_v_vis,
+            #                      title=f"Val Predictions Epoch {epoch + 1}", is_pred=True,
+            #                      pred_coords=debug_v_pred_coords)
 
-        if (epoch + 1) % 5 == 0:
+        if (epoch + 1) % 25 == 0:
             num_layers_str = "0" if epoch < epoch_to_unfreeze else str(layers_unfroze_phase2)
             save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp_2layers_48frames_lightrollaug/tapnextpp_{num_layers_str}_layers_{epoch + 1}epochs_ckpt.pth"
             save_dir = os.path.dirname(save_path)

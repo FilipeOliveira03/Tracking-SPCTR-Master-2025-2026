@@ -1,0 +1,1987 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1779032964.703609  396426 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1779032966.171064  396426 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+ Epoch 1/100 | Phase: 1
+debug
+ Train Step [10/200] | Loss: 1.0038 | Error: 10.62 px
+ Train Step [20/200] | Loss: 1.2037 | Error: 10.73 px
+ Train Step [30/200] | Loss: 1.0672 | Error: 11.66 px
+ Train Step [40/200] | Loss: 0.8574 | Error: 9.70 px
+ Train Step [50/200] | Loss: 0.5180 | Error: 3.97 px
+ Train Step [60/200] | Loss: 0.7035 | Error: 7.72 px
+ Train Step [70/200] | Loss: 0.5419 | Error: 5.81 px
+ Train Step [80/200] | Loss: 0.4341 | Error: 4.12 px
+ Train Step [90/200] | Loss: 1.0530 | Error: 10.25 px
+ Train Step [100/200] | Loss: 0.9345 | Error: 8.88 px
+ Train Step [110/200] | Loss: 0.8015 | Error: 8.73 px
+ Train Step [120/200] | Loss: 0.4911 | Error: 5.54 px
+ Train Step [130/200] | Loss: 0.4685 | Error: 4.96 px
+ Train Step [140/200] | Loss: 0.5363 | Error: 5.39 px
+ Train Step [150/200] | Loss: 0.4541 | Error: 4.39 px
+ Train Step [160/200] | Loss: 0.3142 | Error: 4.19 px
+ Train Step [170/200] | Loss: 0.5848 | Error: 7.47 px
+ Train Step [180/200] | Loss: 0.2906 | Error: 3.22 px
+ Train Step [190/200] | Loss: 0.3639 | Error: 3.17 px
+ Train Step [200/200] | Loss: 0.6662 | Error: 9.67 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2852 | Validation Mean Error: 3.23 px
+ *** NEW BEST MODEL SAVED! (Error: 3.23 px) ***
+debug
+ Epoch 2/100 | Phase: 1
+ Train Step [10/200] | Loss: 0.6314 | Error: 6.88 px
+ Train Step [20/200] | Loss: 0.8694 | Error: 11.58 px
+ Train Step [30/200] | Loss: 0.3120 | Error: 3.07 px
+ Train Step [40/200] | Loss: 0.5876 | Error: 7.36 px
+ Train Step [50/200] | Loss: 0.4093 | Error: 4.38 px
+ Train Step [60/200] | Loss: 0.5549 | Error: 8.57 px
+ Train Step [70/200] | Loss: 0.4027 | Error: 5.68 px
+ Train Step [80/200] | Loss: 0.7048 | Error: 9.39 px
+ Train Step [90/200] | Loss: 0.3162 | Error: 4.84 px
+ Train Step [100/200] | Loss: 0.8468 | Error: 8.63 px
+ Train Step [110/200] | Loss: 0.3647 | Error: 4.45 px
+ Train Step [120/200] | Loss: 0.7186 | Error: 8.64 px
+ Train Step [130/200] | Loss: 0.2942 | Error: 3.91 px
+ Train Step [140/200] | Loss: 0.5400 | Error: 6.54 px
+ Train Step [150/200] | Loss: 0.2486 | Error: 3.36 px
+ Train Step [160/200] | Loss: 0.2818 | Error: 2.51 px
+ Train Step [170/200] | Loss: 0.5918 | Error: 7.40 px
+ Train Step [180/200] | Loss: 0.4321 | Error: 5.62 px
+ Train Step [190/200] | Loss: 0.2922 | Error: 4.16 px
+ Train Step [200/200] | Loss: 0.5654 | Error: 7.53 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1991 | Validation Mean Error: 2.18 px
+ *** NEW BEST MODEL SAVED! (Error: 2.18 px) ***
+ Epoch 3/100 | Phase: 1
+ Train Step [10/200] | Loss: 0.2311 | Error: 2.81 px
+ Train Step [20/200] | Loss: 0.3142 | Error: 2.78 px
+ Train Step [30/200] | Loss: 0.3905 | Error: 6.27 px
+ Train Step [40/200] | Loss: 0.8146 | Error: 10.47 px
+ Train Step [50/200] | Loss: 1.0540 | Error: 13.63 px
+ Train Step [60/200] | Loss: 1.0477 | Error: 14.49 px
+ Train Step [70/200] | Loss: 0.2532 | Error: 3.63 px
+ Train Step [80/200] | Loss: 0.3388 | Error: 4.21 px
+ Train Step [90/200] | Loss: 0.2044 | Error: 3.05 px
+ Train Step [100/200] | Loss: 0.2928 | Error: 2.57 px
+ Train Step [110/200] | Loss: 0.1715 | Error: 2.29 px
+ Train Step [120/200] | Loss: 0.2369 | Error: 3.05 px
+ Train Step [130/200] | Loss: 0.5898 | Error: 8.33 px
+ Train Step [140/200] | Loss: 0.2163 | Error: 3.35 px
+ Train Step [150/200] | Loss: 0.1702 | Error: 2.72 px
+ Train Step [160/200] | Loss: 0.6287 | Error: 6.95 px
+ Train Step [170/200] | Loss: 0.5608 | Error: 8.31 px
+ Train Step [180/200] | Loss: 0.5513 | Error: 7.42 px
+ Train Step [190/200] | Loss: 0.3246 | Error: 2.49 px
+ Train Step [200/200] | Loss: 0.3691 | Error: 5.76 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2182 | Validation Mean Error: 2.60 px
+ Epoch 4/100 | Phase: 1
+ Train Step [10/200] | Loss: 0.5184 | Error: 7.76 px
+ Train Step [20/200] | Loss: 0.2157 | Error: 3.34 px
+ Train Step [30/200] | Loss: 0.2297 | Error: 2.44 px
+ Train Step [40/200] | Loss: 0.1934 | Error: 2.62 px
+ Train Step [50/200] | Loss: 0.1713 | Error: 2.13 px
+ Train Step [60/200] | Loss: 0.2681 | Error: 3.06 px
+ Train Step [70/200] | Loss: 0.1828 | Error: 2.28 px
+ Train Step [80/200] | Loss: 0.2128 | Error: 3.19 px
+ Train Step [90/200] | Loss: 0.1929 | Error: 2.10 px
+ Train Step [100/200] | Loss: 0.2265 | Error: 2.61 px
+ Train Step [110/200] | Loss: 0.9016 | Error: 13.03 px
+ Train Step [120/200] | Loss: 0.1518 | Error: 1.83 px
+ Train Step [130/200] | Loss: 0.4437 | Error: 5.89 px
+ Train Step [140/200] | Loss: 0.1848 | Error: 2.66 px
+ Train Step [150/200] | Loss: 0.1522 | Error: 1.87 px
+ Train Step [160/200] | Loss: 0.1574 | Error: 1.59 px
+ Train Step [170/200] | Loss: 0.1254 | Error: 1.61 px
+ Train Step [180/200] | Loss: 0.5760 | Error: 7.53 px
+ Train Step [190/200] | Loss: 0.2296 | Error: 3.20 px
+ Train Step [200/200] | Loss: 0.4050 | Error: 6.01 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1556 | Validation Mean Error: 1.40 px
+ *** NEW BEST MODEL SAVED! (Error: 1.40 px) ***
+ Epoch 5/100 | Phase: 1
+ Train Step [10/200] | Loss: 0.3458 | Error: 5.40 px
+ Train Step [20/200] | Loss: 0.3330 | Error: 3.56 px
+ Train Step [30/200] | Loss: 0.4347 | Error: 4.87 px
+ Train Step [40/200] | Loss: 0.1767 | Error: 2.10 px
+ Train Step [50/200] | Loss: 0.2221 | Error: 1.76 px
+ Train Step [60/200] | Loss: 0.1628 | Error: 2.47 px
+ Train Step [70/200] | Loss: 0.3573 | Error: 5.98 px
+ Train Step [80/200] | Loss: 0.1343 | Error: 1.67 px
+ Train Step [90/200] | Loss: 0.1440 | Error: 2.29 px
+ Train Step [100/200] | Loss: 0.1151 | Error: 1.31 px
+ Train Step [110/200] | Loss: 0.3891 | Error: 4.85 px
+ Train Step [120/200] | Loss: 0.2619 | Error: 2.77 px
+ Train Step [130/200] | Loss: 0.3421 | Error: 4.53 px
+ Train Step [140/200] | Loss: 0.7017 | Error: 10.82 px
+ Train Step [150/200] | Loss: 0.4849 | Error: 5.79 px
+ Train Step [160/200] | Loss: 0.3602 | Error: 5.76 px
+ Train Step [170/200] | Loss: 0.4337 | Error: 5.37 px
+ Train Step [180/200] | Loss: 0.2261 | Error: 2.40 px
+ Train Step [190/200] | Loss: 0.3699 | Error: 3.99 px
+ Train Step [200/200] | Loss: 0.5673 | Error: 7.75 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1515 | Validation Mean Error: 1.33 px
+ *** NEW BEST MODEL SAVED! (Error: 1.33 px) ***
+debug
+ Epoch 6/100 | Phase: 1
+ Train Step [10/200] | Loss: 0.2496 | Error: 2.67 px
+ Train Step [20/200] | Loss: 0.1676 | Error: 1.71 px
+ Train Step [30/200] | Loss: 0.2013 | Error: 2.27 px
+ Train Step [40/200] | Loss: 0.0900 | Error: 1.14 px
+ Train Step [50/200] | Loss: 0.4836 | Error: 6.72 px
+ Train Step [60/200] | Loss: 0.2479 | Error: 4.13 px
+ Train Step [70/200] | Loss: 0.3891 | Error: 5.24 px
+ Train Step [80/200] | Loss: 0.0949 | Error: 1.57 px
+ Train Step [90/200] | Loss: 0.5746 | Error: 7.54 px
+ Train Step [100/200] | Loss: 0.2855 | Error: 3.58 px
+ Train Step [110/200] | Loss: 0.2199 | Error: 3.02 px
+ Train Step [120/200] | Loss: 0.2356 | Error: 3.45 px
+ Train Step [130/200] | Loss: 0.1805 | Error: 2.52 px
+ Train Step [140/200] | Loss: 0.1690 | Error: 2.73 px
+ Train Step [150/200] | Loss: 0.1220 | Error: 1.48 px
+ Train Step [160/200] | Loss: 0.3376 | Error: 3.67 px
+ Train Step [170/200] | Loss: 0.4593 | Error: 5.82 px
+ Train Step [180/200] | Loss: 0.1429 | Error: 2.07 px
+ Train Step [190/200] | Loss: 0.1522 | Error: 1.72 px
+ Train Step [200/200] | Loss: 0.4753 | Error: 6.19 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1686 | Validation Mean Error: 1.52 px
+ Epoch 7/100 | Phase: 1
+ Train Step [10/200] | Loss: 0.3376 | Error: 4.41 px
+ Train Step [20/200] | Loss: 0.2035 | Error: 2.89 px
+ Train Step [30/200] | Loss: 0.1850 | Error: 2.11 px
+ Train Step [40/200] | Loss: 0.2748 | Error: 4.31 px
+ Train Step [50/200] | Loss: 0.3353 | Error: 5.28 px
+ Train Step [60/200] | Loss: 0.0947 | Error: 1.31 px
+ Train Step [70/200] | Loss: 0.2828 | Error: 4.60 px
+ Train Step [80/200] | Loss: 0.1069 | Error: 1.33 px
+ Train Step [90/200] | Loss: 0.2415 | Error: 3.93 px
+ Train Step [100/200] | Loss: 0.2086 | Error: 2.28 px
+ Train Step [110/200] | Loss: 0.2800 | Error: 3.41 px
+ Train Step [120/200] | Loss: 0.4482 | Error: 5.27 px
+ Train Step [130/200] | Loss: 0.1293 | Error: 2.07 px
+ Train Step [140/200] | Loss: 0.1762 | Error: 2.87 px
+ Train Step [150/200] | Loss: 0.1573 | Error: 1.43 px
+ Train Step [160/200] | Loss: 0.1088 | Error: 1.52 px
+ Train Step [170/200] | Loss: 0.1771 | Error: 2.83 px
+ Train Step [180/200] | Loss: 0.0833 | Error: 1.11 px
+ Train Step [190/200] | Loss: 0.2265 | Error: 2.33 px
+ Train Step [200/200] | Loss: 0.1635 | Error: 1.93 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1745 | Validation Mean Error: 1.62 px
+ Epoch 8/100 | Phase: 1
+ Train Step [10/200] | Loss: 0.1858 | Error: 1.83 px
+ Train Step [20/200] | Loss: 0.2046 | Error: 2.50 px
+ Train Step [30/200] | Loss: 0.2277 | Error: 2.77 px
+ Train Step [40/200] | Loss: 0.1065 | Error: 1.30 px
+ Train Step [50/200] | Loss: 0.1101 | Error: 1.74 px
+ Train Step [60/200] | Loss: 0.1815 | Error: 2.33 px
+ Train Step [70/200] | Loss: 0.0970 | Error: 1.32 px
+ Train Step [80/200] | Loss: 0.0832 | Error: 1.59 px
+ Train Step [90/200] | Loss: 0.3902 | Error: 4.66 px
+ Train Step [100/200] | Loss: 0.1492 | Error: 2.13 px
+ Train Step [110/200] | Loss: 0.3306 | Error: 5.06 px
+ Train Step [120/200] | Loss: 0.2057 | Error: 2.77 px
+ Train Step [130/200] | Loss: 0.2400 | Error: 3.04 px
+ Train Step [140/200] | Loss: 0.3402 | Error: 4.84 px
+ Train Step [150/200] | Loss: 0.1180 | Error: 1.67 px
+ Train Step [160/200] | Loss: 0.1919 | Error: 2.75 px
+ Train Step [170/200] | Loss: 0.3562 | Error: 4.01 px
+ Train Step [180/200] | Loss: 0.0546 | Error: 0.87 px
+ Train Step [190/200] | Loss: 0.1554 | Error: 2.18 px
+ Train Step [200/200] | Loss: 0.5567 | Error: 8.34 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1637 | Validation Mean Error: 1.42 px
+ Epoch 9/100 | Phase: 1
+ Train Step [10/200] | Loss: 0.1688 | Error: 3.03 px
+ Train Step [20/200] | Loss: 0.1088 | Error: 1.86 px
+ Train Step [30/200] | Loss: 0.3214 | Error: 5.06 px
+ Train Step [40/200] | Loss: 0.1459 | Error: 1.84 px
+ Train Step [50/200] | Loss: 0.2231 | Error: 2.81 px
+ Train Step [60/200] | Loss: 0.1771 | Error: 2.70 px
+ Train Step [70/200] | Loss: 0.1545 | Error: 2.45 px
+ Train Step [80/200] | Loss: 0.2737 | Error: 3.35 px
+ Train Step [90/200] | Loss: 0.1002 | Error: 1.30 px
+ Train Step [100/200] | Loss: 0.1698 | Error: 2.26 px
+ Train Step [110/200] | Loss: 0.2412 | Error: 3.53 px
+ Train Step [120/200] | Loss: 0.0996 | Error: 1.40 px
+ Train Step [130/200] | Loss: 0.1056 | Error: 0.90 px
+ Train Step [140/200] | Loss: 0.1207 | Error: 1.32 px
+ Train Step [150/200] | Loss: 0.2280 | Error: 2.03 px
+ Train Step [160/200] | Loss: 0.3854 | Error: 4.43 px
+ Train Step [170/200] | Loss: 0.2081 | Error: 2.08 px
+ Train Step [180/200] | Loss: 0.1759 | Error: 2.38 px
+ Train Step [190/200] | Loss: 0.1435 | Error: 1.91 px
+ Train Step [200/200] | Loss: 0.4807 | Error: 5.88 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1637 | Validation Mean Error: 1.40 px
+ Epoch 10/100 | Phase: 1
+ Train Step [10/200] | Loss: 0.2523 | Error: 4.22 px
+ Train Step [20/200] | Loss: 0.2386 | Error: 3.62 px
+ Train Step [30/200] | Loss: 0.1145 | Error: 1.95 px
+ Train Step [40/200] | Loss: 0.1977 | Error: 3.33 px
+ Train Step [50/200] | Loss: 0.1977 | Error: 3.19 px
+ Train Step [60/200] | Loss: 0.1449 | Error: 2.09 px
+ Train Step [70/200] | Loss: 0.2710 | Error: 3.47 px
+ Train Step [80/200] | Loss: 0.0615 | Error: 1.32 px
+ Train Step [90/200] | Loss: 0.1686 | Error: 2.69 px
+ Train Step [100/200] | Loss: 0.1713 | Error: 2.82 px
+ Train Step [110/200] | Loss: 0.1174 | Error: 1.71 px
+ Train Step [120/200] | Loss: 0.1116 | Error: 1.90 px
+ Train Step [130/200] | Loss: 0.2340 | Error: 3.87 px
+ Train Step [140/200] | Loss: 0.2574 | Error: 3.21 px
+ Train Step [150/200] | Loss: 0.1288 | Error: 2.17 px
+ Train Step [160/200] | Loss: 0.0402 | Error: 0.82 px
+ Train Step [170/200] | Loss: 0.2182 | Error: 3.12 px
+ Train Step [180/200] | Loss: 0.1356 | Error: 2.38 px
+ Train Step [190/200] | Loss: 0.3828 | Error: 6.77 px
+ Train Step [200/200] | Loss: 0.2242 | Error: 2.97 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1732 | Validation Mean Error: 1.57 px
+debug
+ Epoch 11/100 | Phase: 1
+ Train Step [10/200] | Loss: 6.3847 | Error: 86.02 px
+ Train Step [20/200] | Loss: 2.3256 | Error: 31.02 px
+ Train Step [30/200] | Loss: 1.5868 | Error: 17.18 px
+ Train Step [40/200] | Loss: 4.3512 | Error: 60.91 px
+ Train Step [50/200] | Loss: 2.1833 | Error: 33.33 px
+ Train Step [60/200] | Loss: 1.7655 | Error: 24.07 px
+ Train Step [70/200] | Loss: 3.3540 | Error: 48.72 px
+ Train Step [80/200] | Loss: 3.9213 | Error: 50.29 px
+ Train Step [90/200] | Loss: 1.9792 | Error: 31.04 px
+ Train Step [100/200] | Loss: 2.0746 | Error: 26.82 px
+ Train Step [110/200] | Loss: 4.7056 | Error: 70.33 px
+ Train Step [120/200] | Loss: 1.7675 | Error: 25.03 px
+ Train Step [130/200] | Loss: 1.9350 | Error: 33.74 px
+ Train Step [140/200] | Loss: 7.4010 | Error: 105.32 px
+ Train Step [150/200] | Loss: 4.3978 | Error: 69.19 px
+ Train Step [160/200] | Loss: 3.3006 | Error: 48.89 px
+ Train Step [170/200] | Loss: 3.4813 | Error: 49.66 px
+ Train Step [180/200] | Loss: 2.4517 | Error: 38.01 px
+ Train Step [190/200] | Loss: 3.0583 | Error: 49.38 px
+ Train Step [200/200] | Loss: 5.7784 | Error: 83.79 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1702 | Validation Mean Error: 1.38 px
+ Epoch 12/100 | Phase: 1
+ Train Step [10/200] | Loss: 4.5859 | Error: 75.17 px
+ Train Step [20/200] | Loss: 1.5601 | Error: 24.01 px
+ Train Step [30/200] | Loss: 2.3174 | Error: 39.62 px
+ Train Step [40/200] | Loss: 3.5364 | Error: 54.24 px
+ Train Step [50/200] | Loss: 3.5748 | Error: 59.54 px
+ Train Step [60/200] | Loss: 0.8728 | Error: 11.70 px
+ Train Step [70/200] | Loss: 3.8645 | Error: 58.64 px
+ Train Step [80/200] | Loss: 2.6416 | Error: 40.67 px
+ Train Step [90/200] | Loss: 0.9868 | Error: 14.09 px
+ Train Step [100/200] | Loss: 1.7355 | Error: 27.58 px
+ Train Step [110/200] | Loss: 2.9018 | Error: 42.56 px
+ Train Step [120/200] | Loss: 2.6030 | Error: 40.02 px
+ Train Step [130/200] | Loss: 4.5130 | Error: 67.16 px
+ Train Step [140/200] | Loss: 3.2880 | Error: 52.88 px
+ Train Step [150/200] | Loss: 4.7670 | Error: 73.87 px
+ Train Step [160/200] | Loss: 1.9212 | Error: 28.38 px
+ Train Step [170/200] | Loss: 2.7530 | Error: 40.52 px
+ Train Step [180/200] | Loss: 0.6840 | Error: 8.79 px
+ Train Step [190/200] | Loss: 2.4391 | Error: 39.54 px
+ Train Step [200/200] | Loss: 2.4112 | Error: 38.91 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1652 | Validation Mean Error: 1.25 px
+ *** NEW BEST MODEL SAVED! (Error: 1.25 px) ***
+ Epoch 13/100 | Phase: 1
+ Train Step [10/200] | Loss: 2.2362 | Error: 36.57 px
+ Train Step [20/200] | Loss: 1.9375 | Error: 31.56 px
+ Train Step [30/200] | Loss: 2.9461 | Error: 40.98 px
+ Train Step [40/200] | Loss: 1.0663 | Error: 19.12 px
+ Train Step [50/200] | Loss: 2.2418 | Error: 37.08 px
+ Train Step [60/200] | Loss: 3.3055 | Error: 49.90 px
+ Train Step [70/200] | Loss: 1.9210 | Error: 29.06 px
+ Train Step [80/200] | Loss: 5.5982 | Error: 94.54 px
+ Train Step [90/200] | Loss: 4.4193 | Error: 72.45 px
+ Train Step [100/200] | Loss: 1.9909 | Error: 32.91 px
+ Train Step [110/200] | Loss: 2.1768 | Error: 33.48 px
+ Train Step [120/200] | Loss: 3.3068 | Error: 52.82 px
+ Train Step [130/200] | Loss: 3.1177 | Error: 47.19 px
+ Train Step [140/200] | Loss: 2.6738 | Error: 43.18 px
+ Train Step [150/200] | Loss: 0.8895 | Error: 12.57 px
+ Train Step [160/200] | Loss: 4.5636 | Error: 68.04 px
+ Train Step [170/200] | Loss: 3.2796 | Error: 47.26 px
+ Train Step [180/200] | Loss: 1.2325 | Error: 19.05 px
+ Train Step [190/200] | Loss: 1.5017 | Error: 25.32 px
+ Train Step [200/200] | Loss: 1.3607 | Error: 19.03 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1651 | Validation Mean Error: 1.26 px
+ Epoch 14/100 | Phase: 1
+ Train Step [10/200] | Loss: 2.4951 | Error: 38.11 px
+ Train Step [20/200] | Loss: 2.4420 | Error: 34.98 px
+ Train Step [30/200] | Loss: 4.5441 | Error: 70.82 px
+ Train Step [40/200] | Loss: 4.3015 | Error: 66.64 px
+ Train Step [50/200] | Loss: 6.0851 | Error: 93.90 px
+ Train Step [60/200] | Loss: 1.5552 | Error: 28.10 px
+ Train Step [70/200] | Loss: 2.8073 | Error: 40.50 px
+ Train Step [80/200] | Loss: 1.7393 | Error: 24.11 px
+ Train Step [90/200] | Loss: 0.5473 | Error: 6.92 px
+ Train Step [100/200] | Loss: 0.3996 | Error: 6.50 px
+ Train Step [110/200] | Loss: 1.3500 | Error: 20.55 px
+ Train Step [120/200] | Loss: 0.8498 | Error: 13.29 px
+ Train Step [130/200] | Loss: 6.2233 | Error: 91.04 px
+ Train Step [140/200] | Loss: 2.3345 | Error: 39.58 px
+ Train Step [150/200] | Loss: 2.0886 | Error: 33.12 px
+ Train Step [160/200] | Loss: 3.2109 | Error: 47.61 px
+ Train Step [170/200] | Loss: 2.6760 | Error: 42.75 px
+ Train Step [180/200] | Loss: 2.9433 | Error: 41.43 px
+ Train Step [190/200] | Loss: 1.9028 | Error: 30.67 px
+ Train Step [200/200] | Loss: 1.4475 | Error: 24.68 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1652 | Validation Mean Error: 1.28 px
+ Epoch 15/100 | Phase: 1
+ Train Step [10/200] | Loss: 2.3285 | Error: 33.34 px
+ Train Step [20/200] | Loss: 1.4234 | Error: 21.77 px
+ Train Step [30/200] | Loss: 2.9592 | Error: 45.17 px
+ Train Step [40/200] | Loss: 2.7398 | Error: 46.29 px
+ Train Step [50/200] | Loss: 2.4574 | Error: 40.38 px
+ Train Step [60/200] | Loss: 2.6218 | Error: 38.75 px
+ Train Step [70/200] | Loss: 1.9845 | Error: 28.47 px
+ Train Step [80/200] | Loss: 3.2710 | Error: 49.71 px
+ Train Step [90/200] | Loss: 2.4150 | Error: 42.79 px
+ Train Step [100/200] | Loss: 2.1901 | Error: 37.25 px
+ Train Step [110/200] | Loss: 3.0391 | Error: 49.17 px
+ Train Step [120/200] | Loss: 4.9252 | Error: 73.34 px
+ Train Step [130/200] | Loss: 5.6008 | Error: 82.51 px
+ Train Step [140/200] | Loss: 2.7202 | Error: 39.35 px
+ Train Step [150/200] | Loss: 2.0871 | Error: 30.02 px
+ Train Step [160/200] | Loss: 1.0206 | Error: 17.67 px
+ Train Step [170/200] | Loss: 3.0062 | Error: 51.03 px
+ Train Step [180/200] | Loss: 4.1880 | Error: 69.00 px
+ Train Step [190/200] | Loss: 4.0605 | Error: 60.96 px
+ Train Step [200/200] | Loss: 2.8256 | Error: 40.01 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1652 | Validation Mean Error: 1.28 px
+debug
+Phase 1 saved on: /home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp_2layers_48frames_lightrollaug/tapnextpp_PHASE1_FINAL_15epochs_ckpt.pth
+ Epoch 16/100 | Phase: 2
+ Train Step [10/200] | Loss: 2.6264 | Error: 42.26 px
+ Train Step [20/200] | Loss: 2.4661 | Error: 36.83 px
+ Train Step [30/200] | Loss: 2.3902 | Error: 37.33 px
+ Train Step [40/200] | Loss: 3.8545 | Error: 59.06 px
+ Train Step [50/200] | Loss: 3.3429 | Error: 52.63 px
+ Train Step [60/200] | Loss: 1.9220 | Error: 27.08 px
+ Train Step [70/200] | Loss: 2.3940 | Error: 43.36 px
+ Train Step [80/200] | Loss: 2.7157 | Error: 39.46 px
+ Train Step [90/200] | Loss: 4.0972 | Error: 65.45 px
+ Train Step [100/200] | Loss: 3.9625 | Error: 54.64 px
+ Train Step [110/200] | Loss: 1.6979 | Error: 28.09 px
+ Train Step [120/200] | Loss: 4.1761 | Error: 64.12 px
+ Train Step [130/200] | Loss: 5.6611 | Error: 90.93 px
+ Train Step [140/200] | Loss: 2.5505 | Error: 39.15 px
+ Train Step [150/200] | Loss: 3.6402 | Error: 62.76 px
+ Train Step [160/200] | Loss: 1.6969 | Error: 27.74 px
+ Train Step [170/200] | Loss: 3.5269 | Error: 54.49 px
+ Train Step [180/200] | Loss: 3.2846 | Error: 50.41 px
+ Train Step [190/200] | Loss: 4.1872 | Error: 66.27 px
+ Train Step [200/200] | Loss: 3.3487 | Error: 51.94 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1605 | Validation Mean Error: 1.36 px
+ Epoch 17/100 | Phase: 2
+ Train Step [10/200] | Loss: 2.3408 | Error: 35.42 px
+ Train Step [20/200] | Loss: 1.1867 | Error: 20.02 px
+ Train Step [30/200] | Loss: 2.6915 | Error: 41.85 px
+ Train Step [40/200] | Loss: 1.3709 | Error: 21.47 px
+ Train Step [50/200] | Loss: 3.0194 | Error: 52.52 px
+ Train Step [60/200] | Loss: 2.3878 | Error: 36.65 px
+ Train Step [70/200] | Loss: 2.3355 | Error: 37.05 px
+ Train Step [80/200] | Loss: 2.8227 | Error: 45.11 px
+ Train Step [90/200] | Loss: 2.1191 | Error: 35.26 px
+ Train Step [100/200] | Loss: 1.9920 | Error: 30.65 px
+ Train Step [110/200] | Loss: 4.7782 | Error: 75.76 px
+ Train Step [120/200] | Loss: 3.9971 | Error: 60.46 px
+ Train Step [130/200] | Loss: 1.9974 | Error: 34.01 px
+ Train Step [140/200] | Loss: 4.7174 | Error: 72.22 px
+ Train Step [150/200] | Loss: 0.6677 | Error: 10.18 px
+ Train Step [160/200] | Loss: 1.5005 | Error: 22.59 px
+ Train Step [170/200] | Loss: 1.4235 | Error: 20.68 px
+ Train Step [180/200] | Loss: 2.3098 | Error: 32.96 px
+ Train Step [190/200] | Loss: 1.5916 | Error: 24.28 px
+ Train Step [200/200] | Loss: 1.3890 | Error: 22.04 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1717 | Validation Mean Error: 1.69 px
+ Epoch 18/100 | Phase: 2
+ Train Step [10/200] | Loss: 2.7218 | Error: 43.18 px
+ Train Step [20/200] | Loss: 1.4613 | Error: 24.13 px
+ Train Step [30/200] | Loss: 0.8198 | Error: 13.80 px
+ Train Step [40/200] | Loss: 1.5442 | Error: 24.76 px
+ Train Step [50/200] | Loss: 2.0503 | Error: 33.41 px
+ Train Step [60/200] | Loss: 1.9396 | Error: 29.47 px
+ Train Step [70/200] | Loss: 2.2730 | Error: 33.19 px
+ Train Step [80/200] | Loss: 4.2402 | Error: 70.50 px
+ Train Step [90/200] | Loss: 1.9581 | Error: 30.55 px
+ Train Step [100/200] | Loss: 4.2438 | Error: 66.28 px
+ Train Step [110/200] | Loss: 2.8295 | Error: 47.14 px
+ Train Step [120/200] | Loss: 2.7068 | Error: 43.03 px
+ Train Step [130/200] | Loss: 0.7794 | Error: 10.87 px
+ Train Step [140/200] | Loss: 1.0890 | Error: 17.75 px
+ Train Step [150/200] | Loss: 2.6550 | Error: 44.00 px
+ Train Step [160/200] | Loss: 1.1457 | Error: 15.76 px
+ Train Step [170/200] | Loss: 2.3908 | Error: 40.80 px
+ Train Step [180/200] | Loss: 1.1466 | Error: 17.53 px
+ Train Step [190/200] | Loss: 2.8309 | Error: 43.84 px
+ Train Step [200/200] | Loss: 1.9601 | Error: 29.81 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1756 | Validation Mean Error: 1.70 px
+ Epoch 19/100 | Phase: 2
+ Train Step [10/200] | Loss: 2.6315 | Error: 43.47 px
+ Train Step [20/200] | Loss: 2.7134 | Error: 46.85 px
+ Train Step [30/200] | Loss: 2.4213 | Error: 35.05 px
+ Train Step [40/200] | Loss: 1.7277 | Error: 27.43 px
+ Train Step [50/200] | Loss: 0.4434 | Error: 6.19 px
+ Train Step [60/200] | Loss: 4.4759 | Error: 65.62 px
+ Train Step [70/200] | Loss: 3.0890 | Error: 47.67 px
+ Train Step [80/200] | Loss: 2.9359 | Error: 45.82 px
+ Train Step [90/200] | Loss: 1.5317 | Error: 24.17 px
+ Train Step [100/200] | Loss: 3.5450 | Error: 56.46 px
+ Train Step [110/200] | Loss: 3.4151 | Error: 54.75 px
+ Train Step [120/200] | Loss: 1.9059 | Error: 30.32 px
+ Train Step [130/200] | Loss: 1.5044 | Error: 22.64 px
+ Train Step [140/200] | Loss: 1.4857 | Error: 22.84 px
+ Train Step [150/200] | Loss: 0.5672 | Error: 8.36 px
+ Train Step [160/200] | Loss: 1.8738 | Error: 29.26 px
+ Train Step [170/200] | Loss: 0.7084 | Error: 10.60 px
+ Train Step [180/200] | Loss: 1.8049 | Error: 25.70 px
+ Train Step [190/200] | Loss: 1.9473 | Error: 32.29 px
+ Train Step [200/200] | Loss: 2.1231 | Error: 35.25 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1579 | Validation Mean Error: 1.34 px
+ Epoch 20/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.6728 | Error: 25.58 px
+ Train Step [20/200] | Loss: 2.9348 | Error: 44.85 px
+ Train Step [30/200] | Loss: 1.6989 | Error: 27.98 px
+ Train Step [40/200] | Loss: 1.5296 | Error: 25.21 px
+ Train Step [50/200] | Loss: 1.3730 | Error: 21.40 px
+ Train Step [60/200] | Loss: 3.9531 | Error: 61.66 px
+ Train Step [70/200] | Loss: 2.1957 | Error: 35.24 px
+ Train Step [80/200] | Loss: 0.5629 | Error: 8.47 px
+ Train Step [90/200] | Loss: 2.7526 | Error: 46.14 px
+ Train Step [100/200] | Loss: 2.9692 | Error: 45.56 px
+ Train Step [110/200] | Loss: 1.0734 | Error: 17.11 px
+ Train Step [120/200] | Loss: 2.3068 | Error: 38.64 px
+ Train Step [130/200] | Loss: 2.7139 | Error: 41.71 px
+ Train Step [140/200] | Loss: 1.1296 | Error: 18.98 px
+ Train Step [150/200] | Loss: 2.1276 | Error: 33.05 px
+ Train Step [160/200] | Loss: 1.1528 | Error: 17.30 px
+ Train Step [170/200] | Loss: 1.5190 | Error: 24.63 px
+ Train Step [180/200] | Loss: 1.5342 | Error: 25.13 px
+ Train Step [190/200] | Loss: 3.4479 | Error: 60.75 px
+ Train Step [200/200] | Loss: 2.0597 | Error: 31.87 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1565 | Validation Mean Error: 1.33 px
+debug
+ Epoch 21/100 | Phase: 2
+ Train Step [10/200] | Loss: 2.1149 | Error: 33.06 px
+ Train Step [20/200] | Loss: 2.9409 | Error: 46.13 px
+ Train Step [30/200] | Loss: 0.8348 | Error: 11.65 px
+ Train Step [40/200] | Loss: 0.5383 | Error: 7.39 px
+ Train Step [50/200] | Loss: 3.3461 | Error: 56.50 px
+ Train Step [60/200] | Loss: 0.6509 | Error: 9.22 px
+ Train Step [70/200] | Loss: 1.7847 | Error: 27.90 px
+ Train Step [80/200] | Loss: 3.9953 | Error: 62.55 px
+ Train Step [90/200] | Loss: 2.4048 | Error: 38.20 px
+ Train Step [100/200] | Loss: 2.7367 | Error: 45.14 px
+ Train Step [110/200] | Loss: 1.9348 | Error: 30.37 px
+ Train Step [120/200] | Loss: 2.1995 | Error: 34.24 px
+ Train Step [130/200] | Loss: 1.8987 | Error: 31.10 px
+ Train Step [140/200] | Loss: 3.6154 | Error: 58.59 px
+ Train Step [150/200] | Loss: 1.8842 | Error: 32.43 px
+ Train Step [160/200] | Loss: 2.0052 | Error: 31.17 px
+ Train Step [170/200] | Loss: 2.7202 | Error: 48.25 px
+ Train Step [180/200] | Loss: 2.9270 | Error: 47.65 px
+ Train Step [190/200] | Loss: 0.6114 | Error: 10.19 px
+ Train Step [200/200] | Loss: 1.9562 | Error: 33.39 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1752 | Validation Mean Error: 1.62 px
+ Epoch 22/100 | Phase: 2
+ Train Step [10/200] | Loss: 2.2764 | Error: 34.78 px
+ Train Step [20/200] | Loss: 1.1960 | Error: 18.11 px
+ Train Step [30/200] | Loss: 2.1669 | Error: 31.13 px
+ Train Step [40/200] | Loss: 2.8088 | Error: 43.11 px
+ Train Step [50/200] | Loss: 0.8758 | Error: 12.23 px
+ Train Step [60/200] | Loss: 1.1097 | Error: 19.29 px
+ Train Step [70/200] | Loss: 1.6026 | Error: 24.46 px
+ Train Step [80/200] | Loss: 2.8498 | Error: 44.38 px
+ Train Step [90/200] | Loss: 1.3941 | Error: 22.92 px
+ Train Step [100/200] | Loss: 2.5731 | Error: 38.37 px
+ Train Step [110/200] | Loss: 1.5287 | Error: 21.27 px
+ Train Step [120/200] | Loss: 2.7947 | Error: 46.19 px
+ Train Step [130/200] | Loss: 1.0644 | Error: 17.17 px
+ Train Step [140/200] | Loss: 1.7730 | Error: 31.08 px
+ Train Step [150/200] | Loss: 1.0517 | Error: 18.27 px
+ Train Step [160/200] | Loss: 2.0654 | Error: 31.74 px
+ Train Step [170/200] | Loss: 1.6173 | Error: 26.60 px
+ Train Step [180/200] | Loss: 2.2601 | Error: 35.70 px
+ Train Step [190/200] | Loss: 2.3688 | Error: 40.82 px
+ Train Step [200/200] | Loss: 2.7578 | Error: 44.04 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1613 | Validation Mean Error: 1.36 px
+ Epoch 23/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.9031 | Error: 15.70 px
+ Train Step [20/200] | Loss: 3.0736 | Error: 41.75 px
+ Train Step [30/200] | Loss: 0.4898 | Error: 6.46 px
+ Train Step [40/200] | Loss: 2.0765 | Error: 33.68 px
+ Train Step [50/200] | Loss: 1.8648 | Error: 26.93 px
+ Train Step [60/200] | Loss: 1.1958 | Error: 19.90 px
+ Train Step [70/200] | Loss: 0.4230 | Error: 6.95 px
+ Train Step [80/200] | Loss: 1.6599 | Error: 29.38 px
+ Train Step [90/200] | Loss: 3.6723 | Error: 61.79 px
+ Train Step [100/200] | Loss: 1.0159 | Error: 15.94 px
+ Train Step [110/200] | Loss: 1.6990 | Error: 26.32 px
+ Train Step [120/200] | Loss: 2.1159 | Error: 37.08 px
+ Train Step [130/200] | Loss: 3.3807 | Error: 52.00 px
+ Train Step [140/200] | Loss: 2.3782 | Error: 39.52 px
+ Train Step [150/200] | Loss: 2.2087 | Error: 33.13 px
+ Train Step [160/200] | Loss: 3.0200 | Error: 52.30 px
+ Train Step [170/200] | Loss: 2.7135 | Error: 42.69 px
+ Train Step [180/200] | Loss: 1.2437 | Error: 21.93 px
+ Train Step [190/200] | Loss: 1.6754 | Error: 27.23 px
+ Train Step [200/200] | Loss: 2.0750 | Error: 35.74 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1564 | Validation Mean Error: 1.27 px
+ Epoch 24/100 | Phase: 2
+ Train Step [10/200] | Loss: 3.2359 | Error: 50.50 px
+ Train Step [20/200] | Loss: 1.0183 | Error: 17.29 px
+ Train Step [30/200] | Loss: 3.5352 | Error: 58.39 px
+ Train Step [40/200] | Loss: 1.4938 | Error: 24.02 px
+ Train Step [50/200] | Loss: 1.3720 | Error: 21.58 px
+ Train Step [60/200] | Loss: 2.3955 | Error: 38.53 px
+ Train Step [70/200] | Loss: 0.6011 | Error: 9.41 px
+ Train Step [80/200] | Loss: 1.4539 | Error: 25.08 px
+ Train Step [90/200] | Loss: 1.7284 | Error: 28.32 px
+ Train Step [100/200] | Loss: 1.5954 | Error: 26.29 px
+ Train Step [110/200] | Loss: 1.4677 | Error: 20.85 px
+ Train Step [120/200] | Loss: 3.2162 | Error: 50.53 px
+ Train Step [130/200] | Loss: 1.0363 | Error: 16.97 px
+ Train Step [140/200] | Loss: 2.8880 | Error: 44.07 px
+ Train Step [150/200] | Loss: 1.1455 | Error: 19.10 px
+ Train Step [160/200] | Loss: 1.4515 | Error: 25.98 px
+ Train Step [170/200] | Loss: 1.5898 | Error: 25.87 px
+ Train Step [180/200] | Loss: 1.2254 | Error: 21.34 px
+ Train Step [190/200] | Loss: 1.3428 | Error: 20.93 px
+ Train Step [200/200] | Loss: 0.2487 | Error: 4.19 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1679 | Validation Mean Error: 1.38 px
+ Epoch 25/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.1026 | Error: 17.04 px
+ Train Step [20/200] | Loss: 2.0331 | Error: 34.56 px
+ Train Step [30/200] | Loss: 1.1492 | Error: 16.96 px
+ Train Step [40/200] | Loss: 1.0135 | Error: 17.15 px
+ Train Step [50/200] | Loss: 2.0598 | Error: 35.69 px
+ Train Step [60/200] | Loss: 1.8927 | Error: 31.28 px
+ Train Step [70/200] | Loss: 2.4687 | Error: 41.52 px
+ Train Step [80/200] | Loss: 1.2596 | Error: 19.25 px
+ Train Step [90/200] | Loss: 1.3071 | Error: 21.90 px
+ Train Step [100/200] | Loss: 1.5346 | Error: 23.43 px
+ Train Step [110/200] | Loss: 2.9920 | Error: 43.50 px
+ Train Step [120/200] | Loss: 2.3128 | Error: 35.32 px
+ Train Step [130/200] | Loss: 2.0256 | Error: 30.49 px
+ Train Step [140/200] | Loss: 2.7421 | Error: 42.21 px
+ Train Step [150/200] | Loss: 2.3776 | Error: 37.01 px
+ Train Step [160/200] | Loss: 1.9592 | Error: 32.08 px
+ Train Step [170/200] | Loss: 3.7744 | Error: 61.62 px
+ Train Step [180/200] | Loss: 1.7927 | Error: 28.82 px
+ Train Step [190/200] | Loss: 2.0649 | Error: 35.42 px
+ Train Step [200/200] | Loss: 2.3670 | Error: 37.10 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1635 | Validation Mean Error: 1.27 px
+debug
+ Epoch 26/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.0237 | Error: 16.87 px
+ Train Step [20/200] | Loss: 4.7343 | Error: 67.70 px
+ Train Step [30/200] | Loss: 0.8501 | Error: 14.16 px
+ Train Step [40/200] | Loss: 2.6305 | Error: 40.59 px
+ Train Step [50/200] | Loss: 2.1083 | Error: 34.81 px
+ Train Step [60/200] | Loss: 2.2468 | Error: 37.50 px
+ Train Step [70/200] | Loss: 2.2143 | Error: 34.08 px
+ Train Step [80/200] | Loss: 0.4034 | Error: 5.98 px
+ Train Step [90/200] | Loss: 2.8841 | Error: 44.50 px
+ Train Step [100/200] | Loss: 1.3192 | Error: 21.27 px
+ Train Step [110/200] | Loss: 1.8403 | Error: 30.51 px
+ Train Step [120/200] | Loss: 1.7652 | Error: 29.31 px
+ Train Step [130/200] | Loss: 1.6174 | Error: 27.42 px
+ Train Step [140/200] | Loss: 2.9106 | Error: 43.99 px
+ Train Step [150/200] | Loss: 1.7993 | Error: 29.23 px
+ Train Step [160/200] | Loss: 2.0751 | Error: 32.90 px
+ Train Step [170/200] | Loss: 2.4834 | Error: 38.06 px
+ Train Step [180/200] | Loss: 1.5976 | Error: 26.71 px
+ Train Step [190/200] | Loss: 2.1120 | Error: 34.83 px
+ Train Step [200/200] | Loss: 1.1843 | Error: 18.63 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1895 | Validation Mean Error: 1.70 px
+ Epoch 27/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.7721 | Error: 29.94 px
+ Train Step [20/200] | Loss: 2.5234 | Error: 41.69 px
+ Train Step [30/200] | Loss: 0.4430 | Error: 6.63 px
+ Train Step [40/200] | Loss: 1.4034 | Error: 23.32 px
+ Train Step [50/200] | Loss: 1.8978 | Error: 33.35 px
+ Train Step [60/200] | Loss: 1.9791 | Error: 31.70 px
+ Train Step [70/200] | Loss: 1.6375 | Error: 29.16 px
+ Train Step [80/200] | Loss: 0.9422 | Error: 14.48 px
+ Train Step [90/200] | Loss: 2.4667 | Error: 42.28 px
+ Train Step [100/200] | Loss: 1.8305 | Error: 30.41 px
+ Train Step [110/200] | Loss: 4.3167 | Error: 68.13 px
+ Train Step [120/200] | Loss: 1.1816 | Error: 17.24 px
+ Train Step [130/200] | Loss: 1.7238 | Error: 27.59 px
+ Train Step [140/200] | Loss: 1.1892 | Error: 19.56 px
+ Train Step [150/200] | Loss: 1.2180 | Error: 22.30 px
+ Train Step [160/200] | Loss: 1.0231 | Error: 15.19 px
+ Train Step [170/200] | Loss: 0.9878 | Error: 18.22 px
+ Train Step [180/200] | Loss: 1.6356 | Error: 27.23 px
+ Train Step [190/200] | Loss: 2.3583 | Error: 38.66 px
+ Train Step [200/200] | Loss: 1.3163 | Error: 20.45 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1744 | Validation Mean Error: 1.39 px
+ Epoch 28/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.6352 | Error: 25.96 px
+ Train Step [20/200] | Loss: 1.5432 | Error: 24.51 px
+ Train Step [30/200] | Loss: 1.4163 | Error: 22.90 px
+ Train Step [40/200] | Loss: 2.9063 | Error: 48.14 px
+ Train Step [50/200] | Loss: 1.9593 | Error: 32.22 px
+ Train Step [60/200] | Loss: 1.6513 | Error: 27.00 px
+ Train Step [70/200] | Loss: 3.5617 | Error: 58.78 px
+ Train Step [80/200] | Loss: 2.1772 | Error: 32.60 px
+ Train Step [90/200] | Loss: 3.2312 | Error: 56.00 px
+ Train Step [100/200] | Loss: 0.8621 | Error: 14.58 px
+ Train Step [110/200] | Loss: 1.2676 | Error: 18.75 px
+ Train Step [120/200] | Loss: 1.1533 | Error: 18.47 px
+ Train Step [130/200] | Loss: 1.4810 | Error: 24.32 px
+ Train Step [140/200] | Loss: 2.2672 | Error: 33.45 px
+ Train Step [150/200] | Loss: 0.9677 | Error: 15.74 px
+ Train Step [160/200] | Loss: 1.2515 | Error: 18.72 px
+ Train Step [170/200] | Loss: 1.0026 | Error: 16.58 px
+ Train Step [180/200] | Loss: 0.5512 | Error: 8.97 px
+ Train Step [190/200] | Loss: 0.5004 | Error: 8.68 px
+ Train Step [200/200] | Loss: 3.9248 | Error: 61.70 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1994 | Validation Mean Error: 1.74 px
+ Epoch 29/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.8587 | Error: 12.97 px
+ Train Step [20/200] | Loss: 1.5724 | Error: 24.62 px
+ Train Step [30/200] | Loss: 2.2042 | Error: 33.12 px
+ Train Step [40/200] | Loss: 1.4831 | Error: 26.73 px
+ Train Step [50/200] | Loss: 2.9937 | Error: 45.13 px
+ Train Step [60/200] | Loss: 0.8060 | Error: 13.94 px
+ Train Step [70/200] | Loss: 1.1684 | Error: 18.64 px
+ Train Step [80/200] | Loss: 1.3806 | Error: 21.02 px
+ Train Step [90/200] | Loss: 3.3948 | Error: 52.90 px
+ Train Step [100/200] | Loss: 1.3393 | Error: 21.51 px
+ Train Step [110/200] | Loss: 1.4259 | Error: 24.84 px
+ Train Step [120/200] | Loss: 2.7886 | Error: 45.80 px
+ Train Step [130/200] | Loss: 2.7470 | Error: 41.27 px
+ Train Step [140/200] | Loss: 1.7425 | Error: 29.87 px
+ Train Step [150/200] | Loss: 1.3293 | Error: 21.05 px
+ Train Step [160/200] | Loss: 0.5991 | Error: 9.94 px
+ Train Step [170/200] | Loss: 1.3792 | Error: 23.08 px
+ Train Step [180/200] | Loss: 0.8132 | Error: 11.16 px
+ Train Step [190/200] | Loss: 2.4229 | Error: 36.11 px
+ Train Step [200/200] | Loss: 2.0409 | Error: 33.37 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2022 | Validation Mean Error: 1.63 px
+ Epoch 30/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.7795 | Error: 29.84 px
+ Train Step [20/200] | Loss: 1.7560 | Error: 26.32 px
+ Train Step [30/200] | Loss: 1.0178 | Error: 15.42 px
+ Train Step [40/200] | Loss: 3.1850 | Error: 47.15 px
+ Train Step [50/200] | Loss: 0.4889 | Error: 7.52 px
+ Train Step [60/200] | Loss: 0.6968 | Error: 11.33 px
+ Train Step [70/200] | Loss: 2.1986 | Error: 37.64 px
+ Train Step [80/200] | Loss: 1.3420 | Error: 20.42 px
+ Train Step [90/200] | Loss: 1.5967 | Error: 26.32 px
+ Train Step [100/200] | Loss: 2.0006 | Error: 32.96 px
+ Train Step [110/200] | Loss: 1.9179 | Error: 28.95 px
+ Train Step [120/200] | Loss: 1.9859 | Error: 31.96 px
+ Train Step [130/200] | Loss: 1.2243 | Error: 20.43 px
+ Train Step [140/200] | Loss: 1.6343 | Error: 22.13 px
+ Train Step [150/200] | Loss: 0.9249 | Error: 15.64 px
+ Train Step [160/200] | Loss: 1.5740 | Error: 26.42 px
+ Train Step [170/200] | Loss: 1.4712 | Error: 24.61 px
+ Train Step [180/200] | Loss: 0.8810 | Error: 14.36 px
+ Train Step [190/200] | Loss: 1.1603 | Error: 19.23 px
+ Train Step [200/200] | Loss: 1.9679 | Error: 29.58 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1896 | Validation Mean Error: 1.35 px
+debug
+ Epoch 31/100 | Phase: 2
+ Train Step [10/200] | Loss: 2.6684 | Error: 40.26 px
+ Train Step [20/200] | Loss: 1.9865 | Error: 32.13 px
+ Train Step [30/200] | Loss: 1.8177 | Error: 29.24 px
+ Train Step [40/200] | Loss: 1.3891 | Error: 23.94 px
+ Train Step [50/200] | Loss: 1.1689 | Error: 18.59 px
+ Train Step [60/200] | Loss: 1.7888 | Error: 26.63 px
+ Train Step [70/200] | Loss: 2.5116 | Error: 38.32 px
+ Train Step [80/200] | Loss: 0.9535 | Error: 14.94 px
+ Train Step [90/200] | Loss: 2.4824 | Error: 40.05 px
+ Train Step [100/200] | Loss: 0.6128 | Error: 9.37 px
+ Train Step [110/200] | Loss: 1.2797 | Error: 20.77 px
+ Train Step [120/200] | Loss: 1.5383 | Error: 24.83 px
+ Train Step [130/200] | Loss: 2.4492 | Error: 37.07 px
+ Train Step [140/200] | Loss: 1.1793 | Error: 19.66 px
+ Train Step [150/200] | Loss: 1.4238 | Error: 24.50 px
+ Train Step [160/200] | Loss: 1.9091 | Error: 27.17 px
+ Train Step [170/200] | Loss: 1.0975 | Error: 17.70 px
+ Train Step [180/200] | Loss: 1.6468 | Error: 25.76 px
+ Train Step [190/200] | Loss: 0.5957 | Error: 9.12 px
+ Train Step [200/200] | Loss: 0.6093 | Error: 9.90 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2018 | Validation Mean Error: 1.65 px
+ Epoch 32/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.3480 | Error: 22.78 px
+ Train Step [20/200] | Loss: 2.0182 | Error: 31.81 px
+ Train Step [30/200] | Loss: 0.9181 | Error: 14.79 px
+ Train Step [40/200] | Loss: 1.2755 | Error: 19.17 px
+ Train Step [50/200] | Loss: 1.5737 | Error: 26.30 px
+ Train Step [60/200] | Loss: 1.7635 | Error: 27.17 px
+ Train Step [70/200] | Loss: 2.4736 | Error: 37.44 px
+ Train Step [80/200] | Loss: 0.1786 | Error: 2.49 px
+ Train Step [90/200] | Loss: 1.2488 | Error: 19.73 px
+ Train Step [100/200] | Loss: 0.7580 | Error: 12.62 px
+ Train Step [110/200] | Loss: 1.2671 | Error: 21.40 px
+ Train Step [120/200] | Loss: 2.1675 | Error: 33.97 px
+ Train Step [130/200] | Loss: 2.3317 | Error: 36.57 px
+ Train Step [140/200] | Loss: 3.3557 | Error: 48.60 px
+ Train Step [150/200] | Loss: 1.9311 | Error: 31.46 px
+ Train Step [160/200] | Loss: 1.5153 | Error: 22.20 px
+ Train Step [170/200] | Loss: 2.5069 | Error: 38.19 px
+ Train Step [180/200] | Loss: 2.5047 | Error: 38.34 px
+ Train Step [190/200] | Loss: 3.0876 | Error: 50.04 px
+ Train Step [200/200] | Loss: 1.0599 | Error: 16.09 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.1890 | Validation Mean Error: 1.33 px
+ Epoch 33/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.6686 | Error: 26.12 px
+ Train Step [20/200] | Loss: 0.6537 | Error: 9.46 px
+ Train Step [30/200] | Loss: 2.4445 | Error: 37.41 px
+ Train Step [40/200] | Loss: 1.7274 | Error: 24.92 px
+ Train Step [50/200] | Loss: 0.9522 | Error: 15.14 px
+ Train Step [60/200] | Loss: 1.9158 | Error: 28.83 px
+ Train Step [70/200] | Loss: 1.4411 | Error: 22.94 px
+ Train Step [80/200] | Loss: 0.9443 | Error: 16.31 px
+ Train Step [90/200] | Loss: 1.0551 | Error: 16.22 px
+ Train Step [100/200] | Loss: 1.2522 | Error: 16.46 px
+ Train Step [110/200] | Loss: 1.4381 | Error: 22.22 px
+ Train Step [120/200] | Loss: 2.2612 | Error: 36.11 px
+ Train Step [130/200] | Loss: 2.2984 | Error: 40.60 px
+ Train Step [140/200] | Loss: 1.4422 | Error: 21.71 px
+ Train Step [150/200] | Loss: 1.6227 | Error: 24.96 px
+ Train Step [160/200] | Loss: 1.5132 | Error: 24.43 px
+ Train Step [170/200] | Loss: 1.5268 | Error: 24.79 px
+ Train Step [180/200] | Loss: 2.7312 | Error: 41.65 px
+ Train Step [190/200] | Loss: 0.8025 | Error: 13.83 px
+ Train Step [200/200] | Loss: 1.5712 | Error: 27.12 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2144 | Validation Mean Error: 1.86 px
+ Epoch 34/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.8324 | Error: 12.97 px
+ Train Step [20/200] | Loss: 2.4870 | Error: 37.86 px
+ Train Step [30/200] | Loss: 1.5093 | Error: 26.10 px
+ Train Step [40/200] | Loss: 0.6855 | Error: 10.37 px
+ Train Step [50/200] | Loss: 2.3765 | Error: 35.35 px
+ Train Step [60/200] | Loss: 1.5644 | Error: 24.92 px
+ Train Step [70/200] | Loss: 1.5149 | Error: 23.78 px
+ Train Step [80/200] | Loss: 1.9591 | Error: 32.01 px
+ Train Step [90/200] | Loss: 2.3294 | Error: 34.02 px
+ Train Step [100/200] | Loss: 1.3867 | Error: 23.38 px
+ Train Step [110/200] | Loss: 0.9726 | Error: 13.83 px
+ Train Step [120/200] | Loss: 0.7129 | Error: 12.04 px
+ Train Step [130/200] | Loss: 1.2039 | Error: 21.45 px
+ Train Step [140/200] | Loss: 1.3206 | Error: 20.85 px
+ Train Step [150/200] | Loss: 1.0029 | Error: 16.37 px
+ Train Step [160/200] | Loss: 1.9282 | Error: 30.68 px
+ Train Step [170/200] | Loss: 1.5428 | Error: 26.71 px
+ Train Step [180/200] | Loss: 1.1728 | Error: 18.53 px
+ Train Step [190/200] | Loss: 1.6361 | Error: 26.01 px
+ Train Step [200/200] | Loss: 1.3611 | Error: 22.82 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2009 | Validation Mean Error: 1.52 px
+ Epoch 35/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.0424 | Error: 17.43 px
+ Train Step [20/200] | Loss: 1.3070 | Error: 19.52 px
+ Train Step [30/200] | Loss: 1.1031 | Error: 15.91 px
+ Train Step [40/200] | Loss: 1.0033 | Error: 14.37 px
+ Train Step [50/200] | Loss: 1.6125 | Error: 24.93 px
+ Train Step [60/200] | Loss: 1.6916 | Error: 25.91 px
+ Train Step [70/200] | Loss: 1.8604 | Error: 31.75 px
+ Train Step [80/200] | Loss: 2.8940 | Error: 45.22 px
+ Train Step [90/200] | Loss: 0.7968 | Error: 12.18 px
+ Train Step [100/200] | Loss: 1.3809 | Error: 24.08 px
+ Train Step [110/200] | Loss: 1.4017 | Error: 22.86 px
+ Train Step [120/200] | Loss: 0.7957 | Error: 12.61 px
+ Train Step [130/200] | Loss: 1.7412 | Error: 28.58 px
+ Train Step [140/200] | Loss: 1.1574 | Error: 17.06 px
+ Train Step [150/200] | Loss: 1.0163 | Error: 14.73 px
+ Train Step [160/200] | Loss: 1.8599 | Error: 28.32 px
+ Train Step [170/200] | Loss: 1.7328 | Error: 26.50 px
+ Train Step [180/200] | Loss: 1.7296 | Error: 28.36 px
+ Train Step [190/200] | Loss: 1.1007 | Error: 18.00 px
+ Train Step [200/200] | Loss: 2.9009 | Error: 45.21 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2048 | Validation Mean Error: 1.48 px
+debug
+ Epoch 36/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.6056 | Error: 27.74 px
+ Train Step [20/200] | Loss: 1.5824 | Error: 25.64 px
+ Train Step [30/200] | Loss: 1.2373 | Error: 21.09 px
+ Train Step [40/200] | Loss: 2.0712 | Error: 31.50 px
+ Train Step [50/200] | Loss: 0.9501 | Error: 15.04 px
+ Train Step [60/200] | Loss: 1.8280 | Error: 30.56 px
+ Train Step [70/200] | Loss: 2.0957 | Error: 36.33 px
+ Train Step [80/200] | Loss: 1.3690 | Error: 20.11 px
+ Train Step [90/200] | Loss: 1.5135 | Error: 24.88 px
+ Train Step [100/200] | Loss: 1.3739 | Error: 20.14 px
+ Train Step [110/200] | Loss: 2.3849 | Error: 38.60 px
+ Train Step [120/200] | Loss: 1.0125 | Error: 16.95 px
+ Train Step [130/200] | Loss: 1.9604 | Error: 32.86 px
+ Train Step [140/200] | Loss: 1.7146 | Error: 28.47 px
+ Train Step [150/200] | Loss: 0.3607 | Error: 6.01 px
+ Train Step [160/200] | Loss: 1.6005 | Error: 27.25 px
+ Train Step [170/200] | Loss: 1.5755 | Error: 24.37 px
+ Train Step [180/200] | Loss: 0.7404 | Error: 11.52 px
+ Train Step [190/200] | Loss: 0.5757 | Error: 9.15 px
+ Train Step [200/200] | Loss: 3.2064 | Error: 48.77 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2122 | Validation Mean Error: 1.56 px
+ Epoch 37/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.7072 | Error: 27.23 px
+ Train Step [20/200] | Loss: 1.8548 | Error: 27.97 px
+ Train Step [30/200] | Loss: 1.5855 | Error: 23.47 px
+ Train Step [40/200] | Loss: 0.9564 | Error: 15.43 px
+ Train Step [50/200] | Loss: 0.8410 | Error: 13.60 px
+ Train Step [60/200] | Loss: 1.1006 | Error: 16.53 px
+ Train Step [70/200] | Loss: 1.8608 | Error: 31.12 px
+ Train Step [80/200] | Loss: 1.8824 | Error: 32.10 px
+ Train Step [90/200] | Loss: 1.9883 | Error: 28.82 px
+ Train Step [100/200] | Loss: 3.1267 | Error: 45.91 px
+ Train Step [110/200] | Loss: 1.6595 | Error: 27.16 px
+ Train Step [120/200] | Loss: 2.9078 | Error: 47.57 px
+ Train Step [130/200] | Loss: 2.2622 | Error: 35.96 px
+ Train Step [140/200] | Loss: 0.8119 | Error: 11.31 px
+ Train Step [150/200] | Loss: 3.4044 | Error: 49.00 px
+ Train Step [160/200] | Loss: 1.7531 | Error: 29.79 px
+ Train Step [170/200] | Loss: 1.1845 | Error: 18.70 px
+ Train Step [180/200] | Loss: 2.1424 | Error: 36.27 px
+ Train Step [190/200] | Loss: 1.7900 | Error: 25.72 px
+ Train Step [200/200] | Loss: 1.2760 | Error: 20.99 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.3879 | Validation Mean Error: 5.08 px
+ Epoch 38/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.5185 | Error: 24.66 px
+ Train Step [20/200] | Loss: 1.3972 | Error: 23.64 px
+ Train Step [30/200] | Loss: 1.1627 | Error: 17.13 px
+ Train Step [40/200] | Loss: 1.1624 | Error: 21.26 px
+ Train Step [50/200] | Loss: 1.2547 | Error: 20.46 px
+ Train Step [60/200] | Loss: 1.8511 | Error: 29.64 px
+ Train Step [70/200] | Loss: 2.0103 | Error: 31.04 px
+ Train Step [80/200] | Loss: 0.8376 | Error: 13.49 px
+ Train Step [90/200] | Loss: 0.9549 | Error: 15.79 px
+ Train Step [100/200] | Loss: 2.0077 | Error: 30.12 px
+ Train Step [110/200] | Loss: 1.4492 | Error: 24.38 px
+ Train Step [120/200] | Loss: 1.2493 | Error: 19.80 px
+ Train Step [130/200] | Loss: 1.9738 | Error: 32.51 px
+ Train Step [140/200] | Loss: 1.0087 | Error: 16.92 px
+ Train Step [150/200] | Loss: 3.4688 | Error: 54.32 px
+ Train Step [160/200] | Loss: 1.1222 | Error: 20.24 px
+ Train Step [170/200] | Loss: 1.8385 | Error: 27.26 px
+ Train Step [180/200] | Loss: 1.0851 | Error: 17.20 px
+ Train Step [190/200] | Loss: 1.3440 | Error: 23.06 px
+ Train Step [200/200] | Loss: 1.2419 | Error: 19.35 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.3127 | Validation Mean Error: 3.50 px
+ Epoch 39/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.8136 | Error: 12.67 px
+ Train Step [20/200] | Loss: 0.9562 | Error: 14.43 px
+ Train Step [30/200] | Loss: 0.9449 | Error: 15.24 px
+ Train Step [40/200] | Loss: 1.2062 | Error: 19.92 px
+ Train Step [50/200] | Loss: 0.6053 | Error: 9.83 px
+ Train Step [60/200] | Loss: 0.7145 | Error: 10.17 px
+ Train Step [70/200] | Loss: 1.8221 | Error: 32.75 px
+ Train Step [80/200] | Loss: 1.1370 | Error: 18.43 px
+ Train Step [90/200] | Loss: 2.3483 | Error: 39.30 px
+ Train Step [100/200] | Loss: 1.5752 | Error: 25.37 px
+ Train Step [110/200] | Loss: 0.7470 | Error: 11.25 px
+ Train Step [120/200] | Loss: 0.8053 | Error: 13.27 px
+ Train Step [130/200] | Loss: 0.9601 | Error: 14.89 px
+ Train Step [140/200] | Loss: 1.3699 | Error: 21.13 px
+ Train Step [150/200] | Loss: 0.9669 | Error: 17.38 px
+ Train Step [160/200] | Loss: 0.4907 | Error: 7.05 px
+ Train Step [170/200] | Loss: 0.9197 | Error: 14.19 px
+ Train Step [180/200] | Loss: 2.1055 | Error: 37.07 px
+ Train Step [190/200] | Loss: 1.9153 | Error: 29.56 px
+ Train Step [200/200] | Loss: 1.3690 | Error: 23.63 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2188 | Validation Mean Error: 1.62 px
+ Epoch 40/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.9824 | Error: 17.25 px
+ Train Step [20/200] | Loss: 1.0885 | Error: 18.97 px
+ Train Step [30/200] | Loss: 2.5236 | Error: 35.59 px
+ Train Step [40/200] | Loss: 0.8724 | Error: 13.99 px
+ Train Step [50/200] | Loss: 1.1354 | Error: 18.71 px
+ Train Step [60/200] | Loss: 0.4983 | Error: 9.09 px
+ Train Step [70/200] | Loss: 3.3784 | Error: 51.31 px
+ Train Step [80/200] | Loss: 1.3125 | Error: 22.03 px
+ Train Step [90/200] | Loss: 2.1570 | Error: 32.90 px
+ Train Step [100/200] | Loss: 0.8665 | Error: 14.94 px
+ Train Step [110/200] | Loss: 1.0512 | Error: 20.28 px
+ Train Step [120/200] | Loss: 0.6936 | Error: 10.91 px
+ Train Step [130/200] | Loss: 0.8579 | Error: 13.92 px
+ Train Step [140/200] | Loss: 1.3013 | Error: 21.57 px
+ Train Step [150/200] | Loss: 1.3587 | Error: 20.94 px
+ Train Step [160/200] | Loss: 0.5241 | Error: 7.89 px
+ Train Step [170/200] | Loss: 0.9394 | Error: 13.75 px
+ Train Step [180/200] | Loss: 2.1537 | Error: 33.43 px
+ Train Step [190/200] | Loss: 0.9692 | Error: 15.40 px
+ Train Step [200/200] | Loss: 1.1887 | Error: 19.12 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2218 | Validation Mean Error: 1.72 px
+debug
+ Epoch 41/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.9752 | Error: 31.63 px
+ Train Step [20/200] | Loss: 2.9047 | Error: 44.96 px
+ Train Step [30/200] | Loss: 1.2128 | Error: 20.15 px
+ Train Step [40/200] | Loss: 0.7087 | Error: 11.13 px
+ Train Step [50/200] | Loss: 0.3703 | Error: 5.40 px
+ Train Step [60/200] | Loss: 1.6702 | Error: 28.98 px
+ Train Step [70/200] | Loss: 1.3746 | Error: 23.72 px
+ Train Step [80/200] | Loss: 0.6939 | Error: 11.84 px
+ Train Step [90/200] | Loss: 1.3191 | Error: 23.16 px
+ Train Step [100/200] | Loss: 2.7016 | Error: 40.78 px
+ Train Step [110/200] | Loss: 1.6720 | Error: 29.77 px
+ Train Step [120/200] | Loss: 1.1250 | Error: 18.00 px
+ Train Step [130/200] | Loss: 0.7533 | Error: 13.10 px
+ Train Step [140/200] | Loss: 1.8863 | Error: 31.82 px
+ Train Step [150/200] | Loss: 1.8153 | Error: 28.97 px
+ Train Step [160/200] | Loss: 0.6847 | Error: 11.16 px
+ Train Step [170/200] | Loss: 0.6155 | Error: 9.14 px
+ Train Step [180/200] | Loss: 0.6301 | Error: 9.53 px
+ Train Step [190/200] | Loss: 1.1068 | Error: 19.34 px
+ Train Step [200/200] | Loss: 0.9389 | Error: 16.19 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2142 | Validation Mean Error: 1.49 px
+ Epoch 42/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.9889 | Error: 28.50 px
+ Train Step [20/200] | Loss: 1.4456 | Error: 20.84 px
+ Train Step [30/200] | Loss: 2.0324 | Error: 33.80 px
+ Train Step [40/200] | Loss: 2.3699 | Error: 35.51 px
+ Train Step [50/200] | Loss: 1.0028 | Error: 15.64 px
+ Train Step [60/200] | Loss: 1.3177 | Error: 22.59 px
+ Train Step [70/200] | Loss: 1.3611 | Error: 22.90 px
+ Train Step [80/200] | Loss: 2.0479 | Error: 32.98 px
+ Train Step [90/200] | Loss: 0.7751 | Error: 10.85 px
+ Train Step [100/200] | Loss: 1.9240 | Error: 33.96 px
+ Train Step [110/200] | Loss: 1.8816 | Error: 31.51 px
+ Train Step [120/200] | Loss: 2.4753 | Error: 35.66 px
+ Train Step [130/200] | Loss: 1.8132 | Error: 28.74 px
+ Train Step [140/200] | Loss: 1.4258 | Error: 23.21 px
+ Train Step [150/200] | Loss: 1.0646 | Error: 16.89 px
+ Train Step [160/200] | Loss: 1.1200 | Error: 19.08 px
+ Train Step [170/200] | Loss: 2.5623 | Error: 40.70 px
+ Train Step [180/200] | Loss: 1.4265 | Error: 23.57 px
+ Train Step [190/200] | Loss: 1.7167 | Error: 28.29 px
+ Train Step [200/200] | Loss: 0.3134 | Error: 4.46 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2196 | Validation Mean Error: 1.52 px
+ Epoch 43/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.6219 | Error: 26.17 px
+ Train Step [20/200] | Loss: 0.8958 | Error: 14.28 px
+ Train Step [30/200] | Loss: 1.1472 | Error: 18.78 px
+ Train Step [40/200] | Loss: 1.2338 | Error: 20.98 px
+ Train Step [50/200] | Loss: 0.7016 | Error: 9.58 px
+ Train Step [60/200] | Loss: 0.5905 | Error: 8.47 px
+ Train Step [70/200] | Loss: 1.2318 | Error: 18.55 px
+ Train Step [80/200] | Loss: 1.4199 | Error: 24.00 px
+ Train Step [90/200] | Loss: 1.5584 | Error: 25.99 px
+ Train Step [100/200] | Loss: 2.2586 | Error: 37.26 px
+ Train Step [110/200] | Loss: 0.6362 | Error: 10.47 px
+ Train Step [120/200] | Loss: 0.4933 | Error: 7.82 px
+ Train Step [130/200] | Loss: 1.2612 | Error: 21.05 px
+ Train Step [140/200] | Loss: 2.0309 | Error: 30.00 px
+ Train Step [150/200] | Loss: 1.5524 | Error: 25.13 px
+ Train Step [160/200] | Loss: 1.2486 | Error: 20.82 px
+ Train Step [170/200] | Loss: 2.1210 | Error: 30.99 px
+ Train Step [180/200] | Loss: 2.5308 | Error: 37.03 px
+ Train Step [190/200] | Loss: 2.9986 | Error: 45.38 px
+ Train Step [200/200] | Loss: 1.1572 | Error: 18.55 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2206 | Validation Mean Error: 1.54 px
+ Epoch 44/100 | Phase: 2
+ Train Step [10/200] | Loss: 2.3802 | Error: 36.96 px
+ Train Step [20/200] | Loss: 2.1268 | Error: 34.86 px
+ Train Step [30/200] | Loss: 0.7150 | Error: 12.44 px
+ Train Step [40/200] | Loss: 1.4248 | Error: 22.36 px
+ Train Step [50/200] | Loss: 0.8593 | Error: 15.44 px
+ Train Step [60/200] | Loss: 0.6170 | Error: 10.75 px
+ Train Step [70/200] | Loss: 0.9172 | Error: 14.77 px
+ Train Step [80/200] | Loss: 1.4762 | Error: 23.20 px
+ Train Step [90/200] | Loss: 1.4803 | Error: 24.80 px
+ Train Step [100/200] | Loss: 1.5879 | Error: 27.02 px
+ Train Step [110/200] | Loss: 2.1981 | Error: 34.08 px
+ Train Step [120/200] | Loss: 0.6678 | Error: 10.67 px
+ Train Step [130/200] | Loss: 1.9649 | Error: 33.00 px
+ Train Step [140/200] | Loss: 1.7048 | Error: 28.67 px
+ Train Step [150/200] | Loss: 0.8736 | Error: 14.92 px
+ Train Step [160/200] | Loss: 0.5748 | Error: 9.67 px
+ Train Step [170/200] | Loss: 0.1514 | Error: 2.03 px
+ Train Step [180/200] | Loss: 1.1529 | Error: 16.89 px
+ Train Step [190/200] | Loss: 1.6714 | Error: 25.18 px
+ Train Step [200/200] | Loss: 0.8836 | Error: 14.20 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2933 | Validation Mean Error: 3.08 px
+ Epoch 45/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.9019 | Error: 31.13 px
+ Train Step [20/200] | Loss: 1.5562 | Error: 25.29 px
+ Train Step [30/200] | Loss: 2.4227 | Error: 37.78 px
+ Train Step [40/200] | Loss: 2.2811 | Error: 34.50 px
+ Train Step [50/200] | Loss: 1.5040 | Error: 24.98 px
+ Train Step [60/200] | Loss: 0.6018 | Error: 10.40 px
+ Train Step [70/200] | Loss: 2.0782 | Error: 34.78 px
+ Train Step [80/200] | Loss: 0.9361 | Error: 14.91 px
+ Train Step [90/200] | Loss: 0.9264 | Error: 16.09 px
+ Train Step [100/200] | Loss: 1.9451 | Error: 28.08 px
+ Train Step [110/200] | Loss: 1.2329 | Error: 19.58 px
+ Train Step [120/200] | Loss: 1.2199 | Error: 19.19 px
+ Train Step [130/200] | Loss: 2.6163 | Error: 40.72 px
+ Train Step [140/200] | Loss: 2.3903 | Error: 37.58 px
+ Train Step [150/200] | Loss: 2.1423 | Error: 32.35 px
+ Train Step [160/200] | Loss: 1.4269 | Error: 23.10 px
+ Train Step [170/200] | Loss: 0.5380 | Error: 8.82 px
+ Train Step [180/200] | Loss: 1.4888 | Error: 24.45 px
+ Train Step [190/200] | Loss: 2.3874 | Error: 38.44 px
+ Train Step [200/200] | Loss: 1.6245 | Error: 25.17 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2031 | Validation Mean Error: 1.29 px
+debug
+ Epoch 46/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.4038 | Error: 5.99 px
+ Train Step [20/200] | Loss: 1.9565 | Error: 29.15 px
+ Train Step [30/200] | Loss: 0.8497 | Error: 13.08 px
+ Train Step [40/200] | Loss: 1.1263 | Error: 18.96 px
+ Train Step [50/200] | Loss: 2.2573 | Error: 34.22 px
+ Train Step [60/200] | Loss: 0.6502 | Error: 11.24 px
+ Train Step [70/200] | Loss: 0.2983 | Error: 4.10 px
+ Train Step [80/200] | Loss: 0.6288 | Error: 9.88 px
+ Train Step [90/200] | Loss: 0.9077 | Error: 13.24 px
+ Train Step [100/200] | Loss: 1.0618 | Error: 17.42 px
+ Train Step [110/200] | Loss: 1.0190 | Error: 17.95 px
+ Train Step [120/200] | Loss: 0.7095 | Error: 12.08 px
+ Train Step [130/200] | Loss: 1.0393 | Error: 16.94 px
+ Train Step [140/200] | Loss: 0.8357 | Error: 13.37 px
+ Train Step [150/200] | Loss: 2.0353 | Error: 33.85 px
+ Train Step [160/200] | Loss: 0.8645 | Error: 14.63 px
+ Train Step [170/200] | Loss: 1.0292 | Error: 16.31 px
+ Train Step [180/200] | Loss: 0.5780 | Error: 9.39 px
+ Train Step [190/200] | Loss: 1.0220 | Error: 17.56 px
+ Train Step [200/200] | Loss: 0.5170 | Error: 8.25 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2199 | Validation Mean Error: 1.51 px
+ Epoch 47/100 | Phase: 2
+ Train Step [10/200] | Loss: 2.2788 | Error: 37.66 px
+ Train Step [20/200] | Loss: 1.4576 | Error: 24.66 px
+ Train Step [30/200] | Loss: 0.7288 | Error: 12.42 px
+ Train Step [40/200] | Loss: 1.1528 | Error: 19.93 px
+ Train Step [50/200] | Loss: 1.2232 | Error: 20.42 px
+ Train Step [60/200] | Loss: 1.4111 | Error: 21.24 px
+ Train Step [70/200] | Loss: 1.8199 | Error: 28.79 px
+ Train Step [80/200] | Loss: 1.1213 | Error: 18.96 px
+ Train Step [90/200] | Loss: 3.2750 | Error: 50.44 px
+ Train Step [100/200] | Loss: 1.3392 | Error: 22.18 px
+ Train Step [110/200] | Loss: 1.8028 | Error: 31.36 px
+ Train Step [120/200] | Loss: 1.9341 | Error: 28.91 px
+ Train Step [130/200] | Loss: 1.7423 | Error: 28.81 px
+ Train Step [140/200] | Loss: 3.1411 | Error: 47.66 px
+ Train Step [150/200] | Loss: 1.4349 | Error: 24.68 px
+ Train Step [160/200] | Loss: 1.1658 | Error: 17.91 px
+ Train Step [170/200] | Loss: 1.8834 | Error: 30.13 px
+ Train Step [180/200] | Loss: 2.2584 | Error: 32.91 px
+ Train Step [190/200] | Loss: 1.4199 | Error: 22.29 px
+ Train Step [200/200] | Loss: 0.9055 | Error: 12.92 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2952 | Validation Mean Error: 3.13 px
+ Epoch 48/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.8861 | Error: 28.33 px
+ Train Step [20/200] | Loss: 1.3192 | Error: 21.07 px
+ Train Step [30/200] | Loss: 0.8309 | Error: 14.52 px
+ Train Step [40/200] | Loss: 0.7858 | Error: 12.04 px
+ Train Step [50/200] | Loss: 1.1496 | Error: 18.65 px
+ Train Step [60/200] | Loss: 0.4798 | Error: 7.79 px
+ Train Step [70/200] | Loss: 0.7120 | Error: 11.98 px
+ Train Step [80/200] | Loss: 1.1434 | Error: 18.04 px
+ Train Step [90/200] | Loss: 1.0418 | Error: 16.14 px
+ Train Step [100/200] | Loss: 0.8977 | Error: 15.50 px
+ Train Step [110/200] | Loss: 3.2564 | Error: 48.18 px
+ Train Step [120/200] | Loss: 1.8395 | Error: 30.76 px
+ Train Step [130/200] | Loss: 0.7035 | Error: 10.53 px
+ Train Step [140/200] | Loss: 0.9759 | Error: 15.00 px
+ Train Step [150/200] | Loss: 1.2722 | Error: 21.64 px
+ Train Step [160/200] | Loss: 1.0079 | Error: 15.81 px
+ Train Step [170/200] | Loss: 0.7508 | Error: 11.80 px
+ Train Step [180/200] | Loss: 2.1968 | Error: 33.69 px
+ Train Step [190/200] | Loss: 2.5367 | Error: 38.29 px
+ Train Step [200/200] | Loss: 1.4655 | Error: 22.30 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2223 | Validation Mean Error: 1.67 px
+ Epoch 49/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.4331 | Error: 7.14 px
+ Train Step [20/200] | Loss: 2.1523 | Error: 32.58 px
+ Train Step [30/200] | Loss: 1.0523 | Error: 17.27 px
+ Train Step [40/200] | Loss: 0.7341 | Error: 11.42 px
+ Train Step [50/200] | Loss: 1.7073 | Error: 27.56 px
+ Train Step [60/200] | Loss: 2.7415 | Error: 45.09 px
+ Train Step [70/200] | Loss: 1.2213 | Error: 20.35 px
+ Train Step [80/200] | Loss: 0.9305 | Error: 14.03 px
+ Train Step [90/200] | Loss: 1.5201 | Error: 23.06 px
+ Train Step [100/200] | Loss: 0.8285 | Error: 13.56 px
+ Train Step [110/200] | Loss: 0.4445 | Error: 6.12 px
+ Train Step [120/200] | Loss: 3.4678 | Error: 53.41 px
+ Train Step [130/200] | Loss: 0.8127 | Error: 13.90 px
+ Train Step [140/200] | Loss: 1.3100 | Error: 22.36 px
+ Train Step [150/200] | Loss: 1.2456 | Error: 21.25 px
+ Train Step [160/200] | Loss: 1.7740 | Error: 28.04 px
+ Train Step [170/200] | Loss: 0.1812 | Error: 3.20 px
+ Train Step [180/200] | Loss: 1.4041 | Error: 23.13 px
+ Train Step [190/200] | Loss: 1.7405 | Error: 25.19 px
+ Train Step [200/200] | Loss: 1.7359 | Error: 25.15 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2162 | Validation Mean Error: 1.51 px
+ Epoch 50/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.2523 | Error: 21.58 px
+ Train Step [20/200] | Loss: 1.6064 | Error: 25.94 px
+ Train Step [30/200] | Loss: 2.6412 | Error: 40.85 px
+ Train Step [40/200] | Loss: 1.9986 | Error: 34.32 px
+ Train Step [50/200] | Loss: 0.9786 | Error: 15.53 px
+ Train Step [60/200] | Loss: 0.6274 | Error: 8.95 px
+ Train Step [70/200] | Loss: 3.2671 | Error: 50.52 px
+ Train Step [80/200] | Loss: 0.7613 | Error: 12.99 px
+ Train Step [90/200] | Loss: 0.7908 | Error: 11.07 px
+ Train Step [100/200] | Loss: 1.2892 | Error: 21.06 px
+ Train Step [110/200] | Loss: 0.7214 | Error: 11.83 px
+ Train Step [120/200] | Loss: 0.6478 | Error: 10.55 px
+ Train Step [130/200] | Loss: 1.1627 | Error: 19.26 px
+ Train Step [140/200] | Loss: 1.3523 | Error: 20.90 px
+ Train Step [150/200] | Loss: 0.8283 | Error: 13.25 px
+ Train Step [160/200] | Loss: 1.0257 | Error: 15.07 px
+ Train Step [170/200] | Loss: 0.7967 | Error: 11.34 px
+ Train Step [180/200] | Loss: 3.1871 | Error: 55.62 px
+ Train Step [190/200] | Loss: 0.7689 | Error: 13.49 px
+ Train Step [200/200] | Loss: 2.3082 | Error: 36.72 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2154 | Validation Mean Error: 1.41 px
+debug
+ Epoch 51/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.5486 | Error: 24.38 px
+ Train Step [20/200] | Loss: 2.4030 | Error: 40.04 px
+ Train Step [30/200] | Loss: 0.4852 | Error: 8.33 px
+ Train Step [40/200] | Loss: 1.9079 | Error: 28.77 px
+ Train Step [50/200] | Loss: 3.2614 | Error: 53.36 px
+ Train Step [60/200] | Loss: 0.8773 | Error: 13.00 px
+ Train Step [70/200] | Loss: 0.4833 | Error: 7.41 px
+ Train Step [80/200] | Loss: 1.1980 | Error: 17.99 px
+ Train Step [90/200] | Loss: 2.2713 | Error: 35.18 px
+ Train Step [100/200] | Loss: 1.2052 | Error: 19.57 px
+ Train Step [110/200] | Loss: 0.4162 | Error: 5.30 px
+ Train Step [120/200] | Loss: 1.9861 | Error: 31.97 px
+ Train Step [130/200] | Loss: 0.7896 | Error: 11.98 px
+ Train Step [140/200] | Loss: 1.6620 | Error: 26.02 px
+ Train Step [150/200] | Loss: 1.5043 | Error: 26.03 px
+ Train Step [160/200] | Loss: 3.2226 | Error: 48.62 px
+ Train Step [170/200] | Loss: 0.8464 | Error: 14.43 px
+ Train Step [180/200] | Loss: 1.5759 | Error: 27.03 px
+ Train Step [190/200] | Loss: 1.5439 | Error: 26.09 px
+ Train Step [200/200] | Loss: 0.5473 | Error: 8.97 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2172 | Validation Mean Error: 1.51 px
+ Epoch 52/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.8123 | Error: 11.12 px
+ Train Step [20/200] | Loss: 1.5769 | Error: 24.00 px
+ Train Step [30/200] | Loss: 1.0667 | Error: 17.38 px
+ Train Step [40/200] | Loss: 1.0759 | Error: 18.02 px
+ Train Step [50/200] | Loss: 2.2778 | Error: 39.14 px
+ Train Step [60/200] | Loss: 0.6736 | Error: 11.28 px
+ Train Step [70/200] | Loss: 2.0731 | Error: 37.26 px
+ Train Step [80/200] | Loss: 0.5554 | Error: 8.42 px
+ Train Step [90/200] | Loss: 0.8436 | Error: 14.75 px
+ Train Step [100/200] | Loss: 0.8377 | Error: 12.84 px
+ Train Step [110/200] | Loss: 1.7166 | Error: 25.21 px
+ Train Step [120/200] | Loss: 1.8634 | Error: 32.78 px
+ Train Step [130/200] | Loss: 0.4979 | Error: 8.55 px
+ Train Step [140/200] | Loss: 0.6496 | Error: 9.41 px
+ Train Step [150/200] | Loss: 1.9235 | Error: 29.12 px
+ Train Step [160/200] | Loss: 0.4141 | Error: 7.27 px
+ Train Step [170/200] | Loss: 2.2060 | Error: 35.97 px
+ Train Step [180/200] | Loss: 1.1551 | Error: 19.60 px
+ Train Step [190/200] | Loss: 1.3024 | Error: 22.04 px
+ Train Step [200/200] | Loss: 0.3941 | Error: 4.88 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2156 | Validation Mean Error: 1.44 px
+ Epoch 53/100 | Phase: 2
+ Train Step [10/200] | Loss: 2.3376 | Error: 37.84 px
+ Train Step [20/200] | Loss: 0.9410 | Error: 14.36 px
+ Train Step [30/200] | Loss: 0.9576 | Error: 14.73 px
+ Train Step [40/200] | Loss: 1.3625 | Error: 23.21 px
+ Train Step [50/200] | Loss: 1.0681 | Error: 17.14 px
+ Train Step [60/200] | Loss: 0.2800 | Error: 4.34 px
+ Train Step [70/200] | Loss: 1.8807 | Error: 33.47 px
+ Train Step [80/200] | Loss: 1.8207 | Error: 29.50 px
+ Train Step [90/200] | Loss: 1.3388 | Error: 23.20 px
+ Train Step [100/200] | Loss: 1.9692 | Error: 36.09 px
+ Train Step [110/200] | Loss: 1.9235 | Error: 33.89 px
+ Train Step [120/200] | Loss: 0.5244 | Error: 8.45 px
+ Train Step [130/200] | Loss: 1.5737 | Error: 25.51 px
+ Train Step [140/200] | Loss: 2.1812 | Error: 36.05 px
+ Train Step [150/200] | Loss: 1.5233 | Error: 26.90 px
+ Train Step [160/200] | Loss: 1.0456 | Error: 15.41 px
+ Train Step [170/200] | Loss: 0.6786 | Error: 10.54 px
+ Train Step [180/200] | Loss: 1.2304 | Error: 19.84 px
+ Train Step [190/200] | Loss: 2.5486 | Error: 39.87 px
+ Train Step [200/200] | Loss: 2.8323 | Error: 44.79 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2170 | Validation Mean Error: 1.43 px
+ Epoch 54/100 | Phase: 2
+ Train Step [10/200] | Loss: 2.5023 | Error: 35.86 px
+ Train Step [20/200] | Loss: 0.7369 | Error: 12.10 px
+ Train Step [30/200] | Loss: 1.6960 | Error: 28.06 px
+ Train Step [40/200] | Loss: 1.7572 | Error: 27.16 px
+ Train Step [50/200] | Loss: 0.8260 | Error: 13.90 px
+ Train Step [60/200] | Loss: 1.9242 | Error: 31.45 px
+ Train Step [70/200] | Loss: 0.8741 | Error: 11.84 px
+ Train Step [80/200] | Loss: 1.6722 | Error: 30.53 px
+ Train Step [90/200] | Loss: 0.7330 | Error: 11.91 px
+ Train Step [100/200] | Loss: 1.5749 | Error: 26.60 px
+ Train Step [110/200] | Loss: 0.9592 | Error: 14.51 px
+ Train Step [120/200] | Loss: 1.7954 | Error: 30.39 px
+ Train Step [130/200] | Loss: 1.5933 | Error: 27.93 px
+ Train Step [140/200] | Loss: 1.9135 | Error: 27.09 px
+ Train Step [150/200] | Loss: 1.1355 | Error: 19.21 px
+ Train Step [160/200] | Loss: 1.3542 | Error: 22.39 px
+ Train Step [170/200] | Loss: 1.0350 | Error: 17.08 px
+ Train Step [180/200] | Loss: 1.0557 | Error: 17.82 px
+ Train Step [190/200] | Loss: 1.2207 | Error: 22.27 px
+ Train Step [200/200] | Loss: 0.6542 | Error: 10.58 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2351 | Validation Mean Error: 1.75 px
+ Epoch 55/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.6673 | Error: 11.55 px
+ Train Step [20/200] | Loss: 2.1081 | Error: 31.66 px
+ Train Step [30/200] | Loss: 0.9245 | Error: 13.47 px
+ Train Step [40/200] | Loss: 1.4095 | Error: 23.78 px
+ Train Step [50/200] | Loss: 1.8345 | Error: 31.24 px
+ Train Step [60/200] | Loss: 2.4152 | Error: 39.09 px
+ Train Step [70/200] | Loss: 2.6702 | Error: 43.00 px
+ Train Step [80/200] | Loss: 2.4729 | Error: 38.19 px
+ Train Step [90/200] | Loss: 1.7151 | Error: 27.92 px
+ Train Step [100/200] | Loss: 1.1131 | Error: 18.83 px
+ Train Step [110/200] | Loss: 2.9036 | Error: 45.96 px
+ Train Step [120/200] | Loss: 1.0834 | Error: 18.12 px
+ Train Step [130/200] | Loss: 1.1568 | Error: 20.30 px
+ Train Step [140/200] | Loss: 0.9682 | Error: 16.90 px
+ Train Step [150/200] | Loss: 1.6681 | Error: 28.22 px
+ Train Step [160/200] | Loss: 1.9301 | Error: 29.77 px
+ Train Step [170/200] | Loss: 1.8580 | Error: 26.24 px
+ Train Step [180/200] | Loss: 2.0673 | Error: 31.60 px
+ Train Step [190/200] | Loss: 0.8831 | Error: 12.35 px
+ Train Step [200/200] | Loss: 2.3063 | Error: 34.54 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2227 | Validation Mean Error: 1.57 px
+debug
+ Epoch 56/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.8445 | Error: 14.80 px
+ Train Step [20/200] | Loss: 1.4802 | Error: 24.68 px
+ Train Step [30/200] | Loss: 1.9182 | Error: 28.79 px
+ Train Step [40/200] | Loss: 0.5729 | Error: 9.54 px
+ Train Step [50/200] | Loss: 1.6201 | Error: 27.49 px
+ Train Step [60/200] | Loss: 1.5824 | Error: 25.43 px
+ Train Step [70/200] | Loss: 0.6184 | Error: 10.60 px
+ Train Step [80/200] | Loss: 1.2315 | Error: 19.02 px
+ Train Step [90/200] | Loss: 2.1634 | Error: 35.02 px
+ Train Step [100/200] | Loss: 1.7791 | Error: 29.23 px
+ Train Step [110/200] | Loss: 0.9351 | Error: 15.06 px
+ Train Step [120/200] | Loss: 1.9908 | Error: 30.20 px
+ Train Step [130/200] | Loss: 0.2991 | Error: 4.72 px
+ Train Step [140/200] | Loss: 2.1255 | Error: 35.22 px
+ Train Step [150/200] | Loss: 0.7218 | Error: 11.59 px
+ Train Step [160/200] | Loss: 0.7398 | Error: 13.01 px
+ Train Step [170/200] | Loss: 2.1387 | Error: 31.20 px
+ Train Step [180/200] | Loss: 1.7129 | Error: 25.39 px
+ Train Step [190/200] | Loss: 1.7049 | Error: 26.77 px
+ Train Step [200/200] | Loss: 0.8575 | Error: 13.79 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2264 | Validation Mean Error: 1.58 px
+ Epoch 57/100 | Phase: 2
+ Train Step [10/200] | Loss: 2.3973 | Error: 36.77 px
+ Train Step [20/200] | Loss: 1.0089 | Error: 15.43 px
+ Train Step [30/200] | Loss: 0.9257 | Error: 16.54 px
+ Train Step [40/200] | Loss: 1.4324 | Error: 21.67 px
+ Train Step [50/200] | Loss: 0.9782 | Error: 16.72 px
+ Train Step [60/200] | Loss: 1.7397 | Error: 30.54 px
+ Train Step [70/200] | Loss: 0.6363 | Error: 10.56 px
+ Train Step [80/200] | Loss: 1.4169 | Error: 23.26 px
+ Train Step [90/200] | Loss: 1.1943 | Error: 19.36 px
+ Train Step [100/200] | Loss: 0.4530 | Error: 6.30 px
+ Train Step [110/200] | Loss: 0.7829 | Error: 11.24 px
+ Train Step [120/200] | Loss: 0.2549 | Error: 3.83 px
+ Train Step [130/200] | Loss: 1.6082 | Error: 24.89 px
+ Train Step [140/200] | Loss: 1.4648 | Error: 23.58 px
+ Train Step [150/200] | Loss: 0.3807 | Error: 5.27 px
+ Train Step [160/200] | Loss: 2.2272 | Error: 35.20 px
+ Train Step [170/200] | Loss: 0.8050 | Error: 12.62 px
+ Train Step [180/200] | Loss: 1.4241 | Error: 23.72 px
+ Train Step [190/200] | Loss: 0.4991 | Error: 7.89 px
+ Train Step [200/200] | Loss: 1.7961 | Error: 26.54 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2185 | Validation Mean Error: 1.50 px
+ Epoch 58/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.5035 | Error: 25.37 px
+ Train Step [20/200] | Loss: 1.0064 | Error: 17.35 px
+ Train Step [30/200] | Loss: 2.1264 | Error: 31.93 px
+ Train Step [40/200] | Loss: 0.7881 | Error: 11.87 px
+ Train Step [50/200] | Loss: 1.1972 | Error: 19.92 px
+ Train Step [60/200] | Loss: 1.1576 | Error: 18.59 px
+ Train Step [70/200] | Loss: 1.0272 | Error: 17.65 px
+ Train Step [80/200] | Loss: 1.1725 | Error: 19.78 px
+ Train Step [90/200] | Loss: 0.8605 | Error: 14.48 px
+ Train Step [100/200] | Loss: 1.2869 | Error: 21.08 px
+ Train Step [110/200] | Loss: 1.1003 | Error: 18.73 px
+ Train Step [120/200] | Loss: 0.9389 | Error: 14.50 px
+ Train Step [130/200] | Loss: 1.0698 | Error: 17.88 px
+ Train Step [140/200] | Loss: 1.2890 | Error: 21.23 px
+ Train Step [150/200] | Loss: 0.9781 | Error: 17.89 px
+ Train Step [160/200] | Loss: 0.4135 | Error: 6.06 px
+ Train Step [170/200] | Loss: 2.0957 | Error: 32.67 px
+ Train Step [180/200] | Loss: 0.4886 | Error: 6.66 px
+ Train Step [190/200] | Loss: 2.6373 | Error: 40.06 px
+ Train Step [200/200] | Loss: 1.8869 | Error: 30.30 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2184 | Validation Mean Error: 1.53 px
+ Epoch 59/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.0857 | Error: 19.07 px
+ Train Step [20/200] | Loss: 2.2130 | Error: 37.49 px
+ Train Step [30/200] | Loss: 0.9089 | Error: 14.53 px
+ Train Step [40/200] | Loss: 2.3760 | Error: 38.97 px
+ Train Step [50/200] | Loss: 2.8103 | Error: 43.48 px
+ Train Step [60/200] | Loss: 1.1991 | Error: 18.94 px
+ Train Step [70/200] | Loss: 0.9667 | Error: 17.22 px
+ Train Step [80/200] | Loss: 0.6417 | Error: 11.23 px
+ Train Step [90/200] | Loss: 1.1790 | Error: 19.88 px
+ Train Step [100/200] | Loss: 2.2410 | Error: 34.12 px
+ Train Step [110/200] | Loss: 1.7222 | Error: 31.80 px
+ Train Step [120/200] | Loss: 1.8445 | Error: 28.06 px
+ Train Step [130/200] | Loss: 1.8742 | Error: 25.77 px
+ Train Step [140/200] | Loss: 0.9545 | Error: 14.53 px
+ Train Step [150/200] | Loss: 0.4970 | Error: 6.38 px
+ Train Step [160/200] | Loss: 0.4408 | Error: 6.97 px
+ Train Step [170/200] | Loss: 0.1860 | Error: 3.13 px
+ Train Step [180/200] | Loss: 0.6606 | Error: 10.86 px
+ Train Step [190/200] | Loss: 0.7978 | Error: 14.40 px
+ Train Step [200/200] | Loss: 0.7604 | Error: 11.80 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2140 | Validation Mean Error: 1.50 px
+ Epoch 60/100 | Phase: 2
+ Train Step [10/200] | Loss: 2.0361 | Error: 35.12 px
+ Train Step [20/200] | Loss: 1.6352 | Error: 24.00 px
+ Train Step [30/200] | Loss: 1.1735 | Error: 22.34 px
+ Train Step [40/200] | Loss: 1.1611 | Error: 19.15 px
+ Train Step [50/200] | Loss: 2.5479 | Error: 37.73 px
+ Train Step [60/200] | Loss: 1.2060 | Error: 20.89 px
+ Train Step [70/200] | Loss: 0.6089 | Error: 9.85 px
+ Train Step [80/200] | Loss: 1.7507 | Error: 26.60 px
+ Train Step [90/200] | Loss: 1.1254 | Error: 18.53 px
+ Train Step [100/200] | Loss: 1.8721 | Error: 31.18 px
+ Train Step [110/200] | Loss: 1.2229 | Error: 20.97 px
+ Train Step [120/200] | Loss: 1.0775 | Error: 19.78 px
+ Train Step [130/200] | Loss: 0.6496 | Error: 10.14 px
+ Train Step [140/200] | Loss: 1.1402 | Error: 20.38 px
+ Train Step [150/200] | Loss: 0.4813 | Error: 7.61 px
+ Train Step [160/200] | Loss: 1.0137 | Error: 18.46 px
+ Train Step [170/200] | Loss: 1.0947 | Error: 18.69 px
+ Train Step [180/200] | Loss: 0.6240 | Error: 9.89 px
+ Train Step [190/200] | Loss: 0.6997 | Error: 9.78 px
+ Train Step [200/200] | Loss: 1.8079 | Error: 26.70 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2248 | Validation Mean Error: 1.62 px
+debug
+ Epoch 61/100 | Phase: 2
+ Train Step [10/200] | Loss: 2.8354 | Error: 44.40 px
+ Train Step [20/200] | Loss: 0.8033 | Error: 12.45 px
+ Train Step [30/200] | Loss: 1.0753 | Error: 19.02 px
+ Train Step [40/200] | Loss: 1.1889 | Error: 19.35 px
+ Train Step [50/200] | Loss: 1.2054 | Error: 19.77 px
+ Train Step [60/200] | Loss: 1.7270 | Error: 29.42 px
+ Train Step [70/200] | Loss: 0.6077 | Error: 8.57 px
+ Train Step [80/200] | Loss: 0.7818 | Error: 12.60 px
+ Train Step [90/200] | Loss: 1.7187 | Error: 27.75 px
+ Train Step [100/200] | Loss: 1.2828 | Error: 21.48 px
+ Train Step [110/200] | Loss: 1.0359 | Error: 16.74 px
+ Train Step [120/200] | Loss: 0.3913 | Error: 6.92 px
+ Train Step [130/200] | Loss: 1.0829 | Error: 18.48 px
+ Train Step [140/200] | Loss: 1.7671 | Error: 28.64 px
+ Train Step [150/200] | Loss: 0.7435 | Error: 11.82 px
+ Train Step [160/200] | Loss: 1.4128 | Error: 24.21 px
+ Train Step [170/200] | Loss: 0.1799 | Error: 2.73 px
+ Train Step [180/200] | Loss: 0.9841 | Error: 14.45 px
+ Train Step [190/200] | Loss: 2.9124 | Error: 46.78 px
+ Train Step [200/200] | Loss: 0.7672 | Error: 11.74 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2220 | Validation Mean Error: 1.57 px
+ Epoch 62/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.4287 | Error: 23.98 px
+ Train Step [20/200] | Loss: 1.0352 | Error: 15.95 px
+ Train Step [30/200] | Loss: 1.6227 | Error: 25.17 px
+ Train Step [40/200] | Loss: 3.4553 | Error: 56.80 px
+ Train Step [50/200] | Loss: 2.4347 | Error: 36.78 px
+ Train Step [60/200] | Loss: 1.1658 | Error: 19.12 px
+ Train Step [70/200] | Loss: 0.8359 | Error: 14.25 px
+ Train Step [80/200] | Loss: 0.8027 | Error: 13.02 px
+ Train Step [90/200] | Loss: 1.6588 | Error: 26.40 px
+ Train Step [100/200] | Loss: 0.4553 | Error: 7.01 px
+ Train Step [110/200] | Loss: 0.4670 | Error: 8.45 px
+ Train Step [120/200] | Loss: 0.6635 | Error: 10.11 px
+ Train Step [130/200] | Loss: 0.5582 | Error: 9.14 px
+ Train Step [140/200] | Loss: 0.9131 | Error: 14.56 px
+ Train Step [150/200] | Loss: 0.8881 | Error: 14.57 px
+ Train Step [160/200] | Loss: 1.5387 | Error: 27.59 px
+ Train Step [170/200] | Loss: 1.3932 | Error: 23.25 px
+ Train Step [180/200] | Loss: 1.0326 | Error: 16.01 px
+ Train Step [190/200] | Loss: 2.2121 | Error: 34.89 px
+ Train Step [200/200] | Loss: 2.2354 | Error: 35.36 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2173 | Validation Mean Error: 1.46 px
+ Epoch 63/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.2421 | Error: 19.87 px
+ Train Step [20/200] | Loss: 0.9814 | Error: 15.61 px
+ Train Step [30/200] | Loss: 2.4004 | Error: 33.70 px
+ Train Step [40/200] | Loss: 0.9430 | Error: 15.10 px
+ Train Step [50/200] | Loss: 0.4725 | Error: 7.51 px
+ Train Step [60/200] | Loss: 0.9628 | Error: 14.80 px
+ Train Step [70/200] | Loss: 2.2817 | Error: 34.12 px
+ Train Step [80/200] | Loss: 1.7510 | Error: 28.70 px
+ Train Step [90/200] | Loss: 1.2190 | Error: 20.99 px
+ Train Step [100/200] | Loss: 1.1450 | Error: 19.23 px
+ Train Step [110/200] | Loss: 1.5090 | Error: 23.92 px
+ Train Step [120/200] | Loss: 0.7952 | Error: 11.75 px
+ Train Step [130/200] | Loss: 0.5451 | Error: 8.94 px
+ Train Step [140/200] | Loss: 2.3032 | Error: 38.81 px
+ Train Step [150/200] | Loss: 1.0124 | Error: 16.39 px
+ Train Step [160/200] | Loss: 1.8351 | Error: 29.86 px
+ Train Step [170/200] | Loss: 1.4074 | Error: 23.23 px
+ Train Step [180/200] | Loss: 2.2478 | Error: 33.74 px
+ Train Step [190/200] | Loss: 1.0340 | Error: 17.91 px
+ Train Step [200/200] | Loss: 1.4557 | Error: 24.83 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2168 | Validation Mean Error: 1.45 px
+ Epoch 64/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.5994 | Error: 9.91 px
+ Train Step [20/200] | Loss: 1.2757 | Error: 20.09 px
+ Train Step [30/200] | Loss: 0.8854 | Error: 16.19 px
+ Train Step [40/200] | Loss: 0.5337 | Error: 9.94 px
+ Train Step [50/200] | Loss: 2.6777 | Error: 43.88 px
+ Train Step [60/200] | Loss: 2.4897 | Error: 37.58 px
+ Train Step [70/200] | Loss: 0.4524 | Error: 7.47 px
+ Train Step [80/200] | Loss: 1.4691 | Error: 24.90 px
+ Train Step [90/200] | Loss: 1.9590 | Error: 28.29 px
+ Train Step [100/200] | Loss: 2.3571 | Error: 34.73 px
+ Train Step [110/200] | Loss: 0.8547 | Error: 14.43 px
+ Train Step [120/200] | Loss: 2.0856 | Error: 33.46 px
+ Train Step [130/200] | Loss: 0.2370 | Error: 3.26 px
+ Train Step [140/200] | Loss: 1.5460 | Error: 26.45 px
+ Train Step [150/200] | Loss: 0.4714 | Error: 7.11 px
+ Train Step [160/200] | Loss: 1.0550 | Error: 16.96 px
+ Train Step [170/200] | Loss: 1.6508 | Error: 25.46 px
+ Train Step [180/200] | Loss: 0.3980 | Error: 5.52 px
+ Train Step [190/200] | Loss: 2.4149 | Error: 37.25 px
+ Train Step [200/200] | Loss: 1.2671 | Error: 21.08 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2209 | Validation Mean Error: 1.57 px
+ Epoch 65/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.9265 | Error: 15.35 px
+ Train Step [20/200] | Loss: 0.4954 | Error: 8.51 px
+ Train Step [30/200] | Loss: 0.5667 | Error: 9.94 px
+ Train Step [40/200] | Loss: 0.5122 | Error: 8.55 px
+ Train Step [50/200] | Loss: 1.4170 | Error: 26.09 px
+ Train Step [60/200] | Loss: 1.0482 | Error: 17.22 px
+ Train Step [70/200] | Loss: 0.8956 | Error: 14.24 px
+ Train Step [80/200] | Loss: 0.3830 | Error: 7.36 px
+ Train Step [90/200] | Loss: 1.4960 | Error: 25.30 px
+ Train Step [100/200] | Loss: 0.8356 | Error: 14.51 px
+ Train Step [110/200] | Loss: 0.6854 | Error: 11.09 px
+ Train Step [120/200] | Loss: 0.4498 | Error: 7.41 px
+ Train Step [130/200] | Loss: 0.9570 | Error: 15.41 px
+ Train Step [140/200] | Loss: 1.8714 | Error: 28.62 px
+ Train Step [150/200] | Loss: 1.8096 | Error: 27.13 px
+ Train Step [160/200] | Loss: 0.6072 | Error: 8.49 px
+ Train Step [170/200] | Loss: 0.5173 | Error: 8.50 px
+ Train Step [180/200] | Loss: 0.6752 | Error: 11.55 px
+ Train Step [190/200] | Loss: 1.1379 | Error: 19.83 px
+ Train Step [200/200] | Loss: 0.5460 | Error: 8.68 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2229 | Validation Mean Error: 1.57 px
+debug
+ Epoch 66/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.5857 | Error: 9.68 px
+ Train Step [20/200] | Loss: 2.5085 | Error: 42.56 px
+ Train Step [30/200] | Loss: 0.9576 | Error: 15.02 px
+ Train Step [40/200] | Loss: 1.8558 | Error: 31.49 px
+ Train Step [50/200] | Loss: 0.7810 | Error: 14.80 px
+ Train Step [60/200] | Loss: 1.0172 | Error: 17.65 px
+ Train Step [70/200] | Loss: 3.5621 | Error: 50.05 px
+ Train Step [80/200] | Loss: 1.4831 | Error: 25.67 px
+ Train Step [90/200] | Loss: 0.5378 | Error: 8.82 px
+ Train Step [100/200] | Loss: 1.4266 | Error: 22.19 px
+ Train Step [110/200] | Loss: 0.4537 | Error: 7.09 px
+ Train Step [120/200] | Loss: 1.3408 | Error: 19.01 px
+ Train Step [130/200] | Loss: 1.4253 | Error: 23.03 px
+ Train Step [140/200] | Loss: 0.3181 | Error: 5.35 px
+ Train Step [150/200] | Loss: 1.2242 | Error: 22.51 px
+ Train Step [160/200] | Loss: 2.3045 | Error: 37.63 px
+ Train Step [170/200] | Loss: 0.6460 | Error: 10.32 px
+ Train Step [180/200] | Loss: 1.8856 | Error: 30.35 px
+ Train Step [190/200] | Loss: 1.5639 | Error: 23.12 px
+ Train Step [200/200] | Loss: 1.8495 | Error: 31.21 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2197 | Validation Mean Error: 1.52 px
+ Epoch 67/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.5631 | Error: 26.83 px
+ Train Step [20/200] | Loss: 0.5481 | Error: 8.21 px
+ Train Step [30/200] | Loss: 1.1211 | Error: 19.62 px
+ Train Step [40/200] | Loss: 0.9841 | Error: 15.39 px
+ Train Step [50/200] | Loss: 1.6922 | Error: 28.85 px
+ Train Step [60/200] | Loss: 1.2004 | Error: 19.79 px
+ Train Step [70/200] | Loss: 0.6254 | Error: 10.25 px
+ Train Step [80/200] | Loss: 1.4017 | Error: 24.45 px
+ Train Step [90/200] | Loss: 2.9603 | Error: 48.46 px
+ Train Step [100/200] | Loss: 1.9262 | Error: 33.03 px
+ Train Step [110/200] | Loss: 0.8392 | Error: 13.42 px
+ Train Step [120/200] | Loss: 2.2469 | Error: 36.73 px
+ Train Step [130/200] | Loss: 0.6452 | Error: 9.88 px
+ Train Step [140/200] | Loss: 0.9612 | Error: 17.13 px
+ Train Step [150/200] | Loss: 0.9201 | Error: 16.13 px
+ Train Step [160/200] | Loss: 1.0773 | Error: 17.94 px
+ Train Step [170/200] | Loss: 2.4230 | Error: 38.89 px
+ Train Step [180/200] | Loss: 2.7755 | Error: 43.01 px
+ Train Step [190/200] | Loss: 0.9482 | Error: 15.00 px
+ Train Step [200/200] | Loss: 2.3600 | Error: 36.26 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2226 | Validation Mean Error: 1.51 px
+ Epoch 68/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.8867 | Error: 15.64 px
+ Train Step [20/200] | Loss: 1.2040 | Error: 20.54 px
+ Train Step [30/200] | Loss: 1.3696 | Error: 23.57 px
+ Train Step [40/200] | Loss: 0.7920 | Error: 13.07 px
+ Train Step [50/200] | Loss: 1.6401 | Error: 27.71 px
+ Train Step [60/200] | Loss: 0.7265 | Error: 12.02 px
+ Train Step [70/200] | Loss: 0.5480 | Error: 8.66 px
+ Train Step [80/200] | Loss: 2.6806 | Error: 40.48 px
+ Train Step [90/200] | Loss: 1.1475 | Error: 20.00 px
+ Train Step [100/200] | Loss: 0.6661 | Error: 12.14 px
+ Train Step [110/200] | Loss: 0.8821 | Error: 14.99 px
+ Train Step [120/200] | Loss: 0.9083 | Error: 16.87 px
+ Train Step [130/200] | Loss: 1.2424 | Error: 21.85 px
+ Train Step [140/200] | Loss: 1.1218 | Error: 17.62 px
+ Train Step [150/200] | Loss: 1.4955 | Error: 23.89 px
+ Train Step [160/200] | Loss: 1.0139 | Error: 16.73 px
+ Train Step [170/200] | Loss: 1.8253 | Error: 29.13 px
+ Train Step [180/200] | Loss: 0.5703 | Error: 9.35 px
+ Train Step [190/200] | Loss: 1.9715 | Error: 32.27 px
+ Train Step [200/200] | Loss: 0.5986 | Error: 9.57 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2188 | Validation Mean Error: 1.52 px
+ Epoch 69/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.9089 | Error: 14.61 px
+ Train Step [20/200] | Loss: 1.5267 | Error: 23.21 px
+ Train Step [30/200] | Loss: 1.9865 | Error: 29.05 px
+ Train Step [40/200] | Loss: 1.3482 | Error: 23.91 px
+ Train Step [50/200] | Loss: 1.1166 | Error: 19.05 px
+ Train Step [60/200] | Loss: 0.6052 | Error: 10.40 px
+ Train Step [70/200] | Loss: 0.3458 | Error: 5.38 px
+ Train Step [80/200] | Loss: 1.0941 | Error: 17.97 px
+ Train Step [90/200] | Loss: 0.9805 | Error: 16.98 px
+ Train Step [100/200] | Loss: 0.9045 | Error: 13.41 px
+ Train Step [110/200] | Loss: 0.9561 | Error: 14.88 px
+ Train Step [120/200] | Loss: 0.4168 | Error: 5.03 px
+ Train Step [130/200] | Loss: 1.3053 | Error: 19.90 px
+ Train Step [140/200] | Loss: 2.7142 | Error: 42.66 px
+ Train Step [150/200] | Loss: 0.6829 | Error: 9.56 px
+ Train Step [160/200] | Loss: 2.2403 | Error: 34.36 px
+ Train Step [170/200] | Loss: 1.0021 | Error: 17.68 px
+ Train Step [180/200] | Loss: 1.0916 | Error: 19.50 px
+ Train Step [190/200] | Loss: 2.0810 | Error: 31.66 px
+ Train Step [200/200] | Loss: 1.7081 | Error: 26.56 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2155 | Validation Mean Error: 1.44 px
+ Epoch 70/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.8341 | Error: 13.16 px
+ Train Step [20/200] | Loss: 1.4780 | Error: 26.15 px
+ Train Step [30/200] | Loss: 1.0265 | Error: 16.10 px
+ Train Step [40/200] | Loss: 0.6784 | Error: 9.73 px
+ Train Step [50/200] | Loss: 1.7681 | Error: 27.64 px
+ Train Step [60/200] | Loss: 0.7498 | Error: 13.45 px
+ Train Step [70/200] | Loss: 0.7576 | Error: 12.98 px
+ Train Step [80/200] | Loss: 1.4235 | Error: 22.51 px
+ Train Step [90/200] | Loss: 0.9656 | Error: 15.46 px
+ Train Step [100/200] | Loss: 0.9181 | Error: 14.09 px
+ Train Step [110/200] | Loss: 1.7123 | Error: 27.19 px
+ Train Step [120/200] | Loss: 1.1971 | Error: 17.60 px
+ Train Step [130/200] | Loss: 2.2626 | Error: 34.84 px
+ Train Step [140/200] | Loss: 1.0822 | Error: 18.57 px
+ Train Step [150/200] | Loss: 0.1993 | Error: 2.16 px
+ Train Step [160/200] | Loss: 1.0970 | Error: 18.51 px
+ Train Step [170/200] | Loss: 0.2607 | Error: 3.07 px
+ Train Step [180/200] | Loss: 2.4366 | Error: 34.55 px
+ Train Step [190/200] | Loss: 2.1910 | Error: 33.44 px
+ Train Step [200/200] | Loss: 0.5857 | Error: 10.51 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2204 | Validation Mean Error: 1.50 px
+debug
+ Epoch 71/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.7203 | Error: 28.39 px
+ Train Step [20/200] | Loss: 0.4644 | Error: 7.52 px
+ Train Step [30/200] | Loss: 0.8547 | Error: 13.17 px
+ Train Step [40/200] | Loss: 0.9847 | Error: 15.18 px
+ Train Step [50/200] | Loss: 0.5847 | Error: 10.02 px
+ Train Step [60/200] | Loss: 0.3088 | Error: 4.93 px
+ Train Step [70/200] | Loss: 0.6628 | Error: 10.16 px
+ Train Step [80/200] | Loss: 0.7042 | Error: 12.44 px
+ Train Step [90/200] | Loss: 1.3715 | Error: 22.66 px
+ Train Step [100/200] | Loss: 0.2935 | Error: 4.68 px
+ Train Step [110/200] | Loss: 1.8606 | Error: 28.87 px
+ Train Step [120/200] | Loss: 1.0222 | Error: 16.20 px
+ Train Step [130/200] | Loss: 1.4593 | Error: 22.62 px
+ Train Step [140/200] | Loss: 0.3297 | Error: 5.77 px
+ Train Step [150/200] | Loss: 0.9546 | Error: 16.76 px
+ Train Step [160/200] | Loss: 1.7218 | Error: 29.61 px
+ Train Step [170/200] | Loss: 1.4682 | Error: 24.68 px
+ Train Step [180/200] | Loss: 1.5601 | Error: 24.15 px
+ Train Step [190/200] | Loss: 1.3335 | Error: 21.68 px
+ Train Step [200/200] | Loss: 1.7673 | Error: 26.57 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2189 | Validation Mean Error: 1.48 px
+ Epoch 72/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.0834 | Error: 16.98 px
+ Train Step [20/200] | Loss: 1.2112 | Error: 20.01 px
+ Train Step [30/200] | Loss: 0.4849 | Error: 7.29 px
+ Train Step [40/200] | Loss: 1.2709 | Error: 22.17 px
+ Train Step [50/200] | Loss: 1.9356 | Error: 28.07 px
+ Train Step [60/200] | Loss: 1.2375 | Error: 21.61 px
+ Train Step [70/200] | Loss: 0.2683 | Error: 4.47 px
+ Train Step [80/200] | Loss: 0.7406 | Error: 10.64 px
+ Train Step [90/200] | Loss: 1.9317 | Error: 31.33 px
+ Train Step [100/200] | Loss: 1.4121 | Error: 22.13 px
+ Train Step [110/200] | Loss: 0.7114 | Error: 11.48 px
+ Train Step [120/200] | Loss: 0.8400 | Error: 14.36 px
+ Train Step [130/200] | Loss: 2.0887 | Error: 33.42 px
+ Train Step [140/200] | Loss: 1.0710 | Error: 17.46 px
+ Train Step [150/200] | Loss: 1.2274 | Error: 19.41 px
+ Train Step [160/200] | Loss: 0.5297 | Error: 7.59 px
+ Train Step [170/200] | Loss: 0.8689 | Error: 12.95 px
+ Train Step [180/200] | Loss: 2.0878 | Error: 33.53 px
+ Train Step [190/200] | Loss: 0.8871 | Error: 14.41 px
+ Train Step [200/200] | Loss: 1.4169 | Error: 23.11 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2214 | Validation Mean Error: 1.55 px
+ Epoch 73/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.8883 | Error: 15.08 px
+ Train Step [20/200] | Loss: 2.7996 | Error: 46.18 px
+ Train Step [30/200] | Loss: 0.4622 | Error: 7.96 px
+ Train Step [40/200] | Loss: 1.2316 | Error: 20.59 px
+ Train Step [50/200] | Loss: 3.2495 | Error: 53.64 px
+ Train Step [60/200] | Loss: 1.1345 | Error: 17.52 px
+ Train Step [70/200] | Loss: 0.7281 | Error: 12.62 px
+ Train Step [80/200] | Loss: 0.5425 | Error: 8.46 px
+ Train Step [90/200] | Loss: 0.2448 | Error: 3.54 px
+ Train Step [100/200] | Loss: 2.0948 | Error: 31.52 px
+ Train Step [110/200] | Loss: 1.0237 | Error: 15.63 px
+ Train Step [120/200] | Loss: 0.8615 | Error: 14.88 px
+ Train Step [130/200] | Loss: 0.8662 | Error: 12.68 px
+ Train Step [140/200] | Loss: 1.3110 | Error: 21.39 px
+ Train Step [150/200] | Loss: 1.3651 | Error: 21.71 px
+ Train Step [160/200] | Loss: 1.6926 | Error: 25.85 px
+ Train Step [170/200] | Loss: 0.9891 | Error: 17.90 px
+ Train Step [180/200] | Loss: 0.5666 | Error: 9.04 px
+ Train Step [190/200] | Loss: 0.7792 | Error: 11.29 px
+ Train Step [200/200] | Loss: 0.9214 | Error: 15.63 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2217 | Validation Mean Error: 1.54 px
+ Epoch 74/100 | Phase: 2
+ Train Step [10/200] | Loss: 2.9209 | Error: 49.69 px
+ Train Step [20/200] | Loss: 1.4418 | Error: 25.18 px
+ Train Step [30/200] | Loss: 0.9902 | Error: 17.15 px
+ Train Step [40/200] | Loss: 1.5211 | Error: 24.96 px
+ Train Step [50/200] | Loss: 2.5370 | Error: 41.07 px
+ Train Step [60/200] | Loss: 1.5710 | Error: 21.88 px
+ Train Step [70/200] | Loss: 0.1280 | Error: 1.95 px
+ Train Step [80/200] | Loss: 0.6819 | Error: 11.36 px
+ Train Step [90/200] | Loss: 2.2185 | Error: 32.00 px
+ Train Step [100/200] | Loss: 2.2445 | Error: 33.04 px
+ Train Step [110/200] | Loss: 2.2738 | Error: 36.27 px
+ Train Step [120/200] | Loss: 4.0468 | Error: 57.47 px
+ Train Step [130/200] | Loss: 0.5997 | Error: 10.44 px
+ Train Step [140/200] | Loss: 0.3407 | Error: 6.45 px
+ Train Step [150/200] | Loss: 0.3270 | Error: 3.81 px
+ Train Step [160/200] | Loss: 2.1320 | Error: 31.17 px
+ Train Step [170/200] | Loss: 2.5725 | Error: 38.26 px
+ Train Step [180/200] | Loss: 0.6243 | Error: 9.62 px
+ Train Step [190/200] | Loss: 2.6726 | Error: 40.62 px
+ Train Step [200/200] | Loss: 1.2979 | Error: 20.53 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2191 | Validation Mean Error: 1.52 px
+ Epoch 75/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.6165 | Error: 9.87 px
+ Train Step [20/200] | Loss: 1.0420 | Error: 17.81 px
+ Train Step [30/200] | Loss: 0.5685 | Error: 8.74 px
+ Train Step [40/200] | Loss: 0.9765 | Error: 15.11 px
+ Train Step [50/200] | Loss: 0.7054 | Error: 13.01 px
+ Train Step [60/200] | Loss: 0.7417 | Error: 12.74 px
+ Train Step [70/200] | Loss: 2.9099 | Error: 43.77 px
+ Train Step [80/200] | Loss: 1.6528 | Error: 27.47 px
+ Train Step [90/200] | Loss: 2.0947 | Error: 33.42 px
+ Train Step [100/200] | Loss: 1.7742 | Error: 30.22 px
+ Train Step [110/200] | Loss: 0.6450 | Error: 10.62 px
+ Train Step [120/200] | Loss: 0.3476 | Error: 5.17 px
+ Train Step [130/200] | Loss: 1.6564 | Error: 27.19 px
+ Train Step [140/200] | Loss: 2.0310 | Error: 32.95 px
+ Train Step [150/200] | Loss: 0.8154 | Error: 14.86 px
+ Train Step [160/200] | Loss: 2.8872 | Error: 42.30 px
+ Train Step [170/200] | Loss: 3.3391 | Error: 51.20 px
+ Train Step [180/200] | Loss: 1.4233 | Error: 23.53 px
+ Train Step [190/200] | Loss: 0.4517 | Error: 7.05 px
+ Train Step [200/200] | Loss: 0.9796 | Error: 15.96 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2256 | Validation Mean Error: 1.61 px
+debug
+ Epoch 76/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.2652 | Error: 4.13 px
+ Train Step [20/200] | Loss: 1.0196 | Error: 16.70 px
+ Train Step [30/200] | Loss: 0.7058 | Error: 12.16 px
+ Train Step [40/200] | Loss: 1.2112 | Error: 19.94 px
+ Train Step [50/200] | Loss: 1.6074 | Error: 25.83 px
+ Train Step [60/200] | Loss: 1.6513 | Error: 26.84 px
+ Train Step [70/200] | Loss: 0.9627 | Error: 15.46 px
+ Train Step [80/200] | Loss: 0.9080 | Error: 14.00 px
+ Train Step [90/200] | Loss: 0.9858 | Error: 15.40 px
+ Train Step [100/200] | Loss: 0.8471 | Error: 13.56 px
+ Train Step [110/200] | Loss: 1.0537 | Error: 16.95 px
+ Train Step [120/200] | Loss: 0.9192 | Error: 14.59 px
+ Train Step [130/200] | Loss: 1.0398 | Error: 17.25 px
+ Train Step [140/200] | Loss: 2.1023 | Error: 35.80 px
+ Train Step [150/200] | Loss: 0.5179 | Error: 8.93 px
+ Train Step [160/200] | Loss: 3.1926 | Error: 46.09 px
+ Train Step [170/200] | Loss: 0.6296 | Error: 8.92 px
+ Train Step [180/200] | Loss: 1.1311 | Error: 18.01 px
+ Train Step [190/200] | Loss: 0.6895 | Error: 11.40 px
+ Train Step [200/200] | Loss: 0.2648 | Error: 4.71 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2186 | Validation Mean Error: 1.51 px
+ Epoch 77/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.7011 | Error: 26.32 px
+ Train Step [20/200] | Loss: 2.1477 | Error: 34.92 px
+ Train Step [30/200] | Loss: 1.5479 | Error: 24.79 px
+ Train Step [40/200] | Loss: 1.3084 | Error: 22.70 px
+ Train Step [50/200] | Loss: 0.9704 | Error: 16.02 px
+ Train Step [60/200] | Loss: 0.5875 | Error: 8.75 px
+ Train Step [70/200] | Loss: 1.8594 | Error: 30.33 px
+ Train Step [80/200] | Loss: 1.5521 | Error: 25.61 px
+ Train Step [90/200] | Loss: 2.2120 | Error: 37.89 px
+ Train Step [100/200] | Loss: 2.1763 | Error: 35.42 px
+ Train Step [110/200] | Loss: 0.8100 | Error: 13.97 px
+ Train Step [120/200] | Loss: 1.3531 | Error: 21.07 px
+ Train Step [130/200] | Loss: 0.6752 | Error: 12.28 px
+ Train Step [140/200] | Loss: 0.7672 | Error: 12.74 px
+ Train Step [150/200] | Loss: 0.5087 | Error: 7.14 px
+ Train Step [160/200] | Loss: 1.3883 | Error: 23.25 px
+ Train Step [170/200] | Loss: 1.6282 | Error: 27.09 px
+ Train Step [180/200] | Loss: 0.7506 | Error: 12.78 px
+ Train Step [190/200] | Loss: 0.8174 | Error: 12.51 px
+ Train Step [200/200] | Loss: 0.7277 | Error: 10.92 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2154 | Validation Mean Error: 1.44 px
+ Epoch 78/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.3430 | Error: 5.83 px
+ Train Step [20/200] | Loss: 0.2957 | Error: 3.60 px
+ Train Step [30/200] | Loss: 1.2908 | Error: 20.25 px
+ Train Step [40/200] | Loss: 2.2679 | Error: 38.26 px
+ Train Step [50/200] | Loss: 0.3306 | Error: 5.81 px
+ Train Step [60/200] | Loss: 1.4777 | Error: 23.25 px
+ Train Step [70/200] | Loss: 1.0407 | Error: 18.12 px
+ Train Step [80/200] | Loss: 1.0645 | Error: 16.37 px
+ Train Step [90/200] | Loss: 2.5593 | Error: 38.87 px
+ Train Step [100/200] | Loss: 1.0245 | Error: 16.15 px
+ Train Step [110/200] | Loss: 1.0489 | Error: 15.39 px
+ Train Step [120/200] | Loss: 0.7279 | Error: 11.88 px
+ Train Step [130/200] | Loss: 0.6460 | Error: 10.91 px
+ Train Step [140/200] | Loss: 1.3701 | Error: 21.35 px
+ Train Step [150/200] | Loss: 2.3872 | Error: 34.26 px
+ Train Step [160/200] | Loss: 2.6729 | Error: 43.30 px
+ Train Step [170/200] | Loss: 1.7773 | Error: 27.97 px
+ Train Step [180/200] | Loss: 0.6150 | Error: 9.78 px
+ Train Step [190/200] | Loss: 0.5806 | Error: 8.97 px
+ Train Step [200/200] | Loss: 0.7690 | Error: 12.70 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2182 | Validation Mean Error: 1.49 px
+ Epoch 79/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.3674 | Error: 23.51 px
+ Train Step [20/200] | Loss: 1.5678 | Error: 23.57 px
+ Train Step [30/200] | Loss: 1.4287 | Error: 22.58 px
+ Train Step [40/200] | Loss: 1.7090 | Error: 30.44 px
+ Train Step [50/200] | Loss: 1.8285 | Error: 27.76 px
+ Train Step [60/200] | Loss: 1.5245 | Error: 25.65 px
+ Train Step [70/200] | Loss: 1.5220 | Error: 23.44 px
+ Train Step [80/200] | Loss: 0.8147 | Error: 14.57 px
+ Train Step [90/200] | Loss: 2.5322 | Error: 38.31 px
+ Train Step [100/200] | Loss: 1.3410 | Error: 22.02 px
+ Train Step [110/200] | Loss: 0.9764 | Error: 15.93 px
+ Train Step [120/200] | Loss: 1.7152 | Error: 27.30 px
+ Train Step [130/200] | Loss: 2.1509 | Error: 32.97 px
+ Train Step [140/200] | Loss: 1.6691 | Error: 26.08 px
+ Train Step [150/200] | Loss: 3.0168 | Error: 48.66 px
+ Train Step [160/200] | Loss: 0.3017 | Error: 4.11 px
+ Train Step [170/200] | Loss: 0.8369 | Error: 13.88 px
+ Train Step [180/200] | Loss: 1.3294 | Error: 22.37 px
+ Train Step [190/200] | Loss: 1.2503 | Error: 23.15 px
+ Train Step [200/200] | Loss: 1.5577 | Error: 22.99 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2187 | Validation Mean Error: 1.48 px
+ Epoch 80/100 | Phase: 2
+ Train Step [10/200] | Loss: 0.6668 | Error: 11.95 px
+ Train Step [20/200] | Loss: 1.1464 | Error: 16.18 px
+ Train Step [30/200] | Loss: 0.6621 | Error: 10.81 px
+ Train Step [40/200] | Loss: 0.6465 | Error: 10.34 px
+ Train Step [50/200] | Loss: 0.9173 | Error: 14.53 px
+ Train Step [60/200] | Loss: 1.3433 | Error: 21.26 px
+ Train Step [70/200] | Loss: 1.4466 | Error: 23.87 px
+ Train Step [80/200] | Loss: 1.8494 | Error: 30.53 px
+ Train Step [90/200] | Loss: 0.8708 | Error: 15.00 px
+ Train Step [100/200] | Loss: 0.6870 | Error: 11.19 px
+ Train Step [110/200] | Loss: 0.2045 | Error: 3.46 px
+ Train Step [120/200] | Loss: 0.9585 | Error: 13.83 px
+ Train Step [130/200] | Loss: 1.9369 | Error: 31.15 px
+ Train Step [140/200] | Loss: 1.1451 | Error: 18.25 px
+ Train Step [150/200] | Loss: 0.1950 | Error: 3.47 px
+ Train Step [160/200] | Loss: 2.1531 | Error: 31.28 px
+ Train Step [170/200] | Loss: 1.1003 | Error: 16.18 px
+ Train Step [180/200] | Loss: 2.5150 | Error: 39.45 px
+ Train Step [190/200] | Loss: 1.0972 | Error: 17.50 px
+ Train Step [200/200] | Loss: 1.4507 | Error: 21.61 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2171 | Validation Mean Error: 1.50 px
+debug
+ Epoch 81/100 | Phase: 2
+ Train Step [10/200] | Loss: 2.0792 | Error: 34.37 px
+ Train Step [20/200] | Loss: 1.7391 | Error: 29.04 px
+ Train Step [30/200] | Loss: 1.1796 | Error: 19.25 px
+ Train Step [40/200] | Loss: 1.3542 | Error: 24.12 px
+ Train Step [50/200] | Loss: 0.8887 | Error: 13.04 px
+ Train Step [60/200] | Loss: 0.7417 | Error: 12.49 px
+ Train Step [70/200] | Loss: 1.4237 | Error: 22.79 px
+ Train Step [80/200] | Loss: 0.2957 | Error: 4.96 px
+ Train Step [90/200] | Loss: 0.6691 | Error: 10.40 px
+ Train Step [100/200] | Loss: 0.9772 | Error: 17.15 px
+ Train Step [110/200] | Loss: 0.7685 | Error: 11.53 px
+ Train Step [120/200] | Loss: 1.5117 | Error: 24.27 px
+ Train Step [130/200] | Loss: 0.7545 | Error: 12.33 px
+ Train Step [140/200] | Loss: 2.0964 | Error: 35.52 px
+ Train Step [150/200] | Loss: 2.2992 | Error: 36.42 px
+ Train Step [160/200] | Loss: 1.0192 | Error: 16.88 px
+ Train Step [170/200] | Loss: 1.3075 | Error: 22.27 px
+ Train Step [180/200] | Loss: 1.7898 | Error: 32.18 px
+ Train Step [190/200] | Loss: 1.6879 | Error: 27.38 px
+ Train Step [200/200] | Loss: 1.3493 | Error: 21.40 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.2158 | Validation Mean Error: 1.45 px
+ Epoch 82/100 | Phase: 2
+ Train Step [10/200] | Loss: 1.3055 | Error: 21.70 px
+ Train Step [20/200] | Loss: 0.2772 | Error: 2.56 px
+ Train Step [30/200] | Loss: 1.7738 | Error: 28.62 px
+ Train Step [40/200] | Loss: 0.6215 | Error: 8.38 px
+ Train Step [50/200] | Loss: 0.9263 | Error: 15.84 px
+ Train Step [60/200] | Loss: 0.6349 | Error: 11.01 px
+ Train Step [70/200] | Loss: 2.0638 | Error: 36.44 px
+ Train Step [80/200] | Loss: 1.3978 | Error: 23.67 px
+ Train Step [90/200] | Loss: 0.3371 | Error: 5.73 px
+ Train Step [100/200] | Loss: 0.3766 | Error: 6.07 px
+ Train Step [110/200] | Loss: 0.6539 | Error: 10.20 px
+ Train Step [120/200] | Loss: 1.5869 | Error: 26.99 px
+ Train Step [130/200] | Loss: 1.5910 | Error: 27.77 px
+ Train Step [140/200] | Loss: 0.9778 | Error: 16.82 px
