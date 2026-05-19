@@ -89,10 +89,11 @@ for epk in epochs:
     for i in range(2):
         print(i)
 
-        model_name = 'tapnextpp_visible_head_only'
+        #model_name = 'tapnextpp_2lay_vishead_48frames_lightrollaug'
+        model_name = 'tapnextpp_2lay_noheads_48frames_lightrollaug'
 
         epoch = epk
-        ckpt_path = get_finetunning_weights_tapnext(model_name, epoch, layers = 'vishead_only')
+        ckpt_path = get_finetunning_weights_tapnext(model_name, epoch, layers = '2layers')
 
         epoch = 'BEST'
         ckpt_path = get_finetunning_weights_tapnext_best(model_name)
