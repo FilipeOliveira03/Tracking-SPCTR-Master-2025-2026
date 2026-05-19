@@ -21,9 +21,10 @@ for epk in epochs:
             'tapnextpp_2layers_48frames_lightaug',
             'tapnextpp_2layers_48frames_rollaug',
             'tapnextpp_adding_layer',#48 frames lightrollaug
+            'tapnextpp_visible_head_only',
         ]
 
-        model_name = models[10]
+        model_name = models[11]
 
         type_tumor_idx, video_idx = i, 1
 
