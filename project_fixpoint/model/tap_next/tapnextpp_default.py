@@ -83,7 +83,7 @@ video_information = {
 model_name = 'tapnextpp'
 ckpt_path = get_weights_tapnextpp()
 
-type_tumor_idx, video_idx = 0, 1
+type_tumor_idx, video_idx = 1, 1
 
 probe_frames_folder = get_raw_frames_path(type_tumor_idx, video_idx)
 

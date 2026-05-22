@@ -3,7 +3,7 @@ import numpy as np
 
 from paths.get_path import *
 
-epochs = [25,50,75,100, 'BEST']
+epochs = [25,50,75,100]
 
 for epk in epochs:
     for i in range(2):
@@ -24,9 +24,13 @@ for epk in epochs:
             'tapnextpp_visible_head_only',
             'tapnextpp_2lay_vishead_48frames_lightrollaug',
             'tapnextpp_2lay_noheads_48frames_lightrollaug',
+            'tapnextpp_3lay_vishead_48frames_lightrollaug',
+            'tapnextpp_10lay_vishead_48frames_lightrollaug',
+            'tapnextpp_4lay_vishead_48frames_lightrollaug',
+            'tapnextpp_5lay_vishead_48frames_lightrollaug',
         ]
 
-        model_name = models[13]
+        model_name = models[16]
 
         type_tumor_idx, video_idx = i, 1
 
@@ -36,7 +40,7 @@ for epk in epochs:
         ground_truth_path_csv = get_ground_truth_csv_path(type_tumor_idx, video_idx)
 
 
-        def evaluate_tracking(predict_path, ground_truth_path, thresholds_px=[16]):
+        def evaluate_tracking(predict_path, ground_truth_path, thresholds_px=[8, 16, 26]):
 
             df_pred = pd.read_csv(predict_path)
             df_gt = pd.read_csv(ground_truth_path)

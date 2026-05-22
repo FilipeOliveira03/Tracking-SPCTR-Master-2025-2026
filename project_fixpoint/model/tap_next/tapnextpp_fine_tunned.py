@@ -1,10 +1,16 @@
 import os
+import sys
+
 import cv2
 import pandas as pd
 import torch
 import numpy as np
 import tqdm
 from PIL import Image
+
+root_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
+if root_path not in sys.path:
+    sys.path.append(root_path)
 
 # TAPNet git repo imports
 from tapnet.tapnext.tapnext_torch import TAPNext
@@ -82,21 +88,20 @@ video_information = {
 }
 
 epochs = [25,50,75,100]
-epochs = ['BEST']
+#epochs = ['BEST']
 
 for epk in epochs:
     print(epk)
     for i in range(2):
         print(i)
 
-        #model_name = 'tapnextpp_2lay_vishead_48frames_lightrollaug'
-        model_name = 'tapnextpp_2lay_noheads_48frames_lightrollaug'
+        model_name = 'tapnextpp_5lay_vishead_48frames_lightrollaug'
 
         epoch = epk
-        ckpt_path = get_finetunning_weights_tapnext(model_name, epoch, layers = '2layers')
+        ckpt_path = get_finetunning_weights_tapnext(model_name, epoch, layers = '5_layers')
 
-        epoch = 'BEST'
-        ckpt_path = get_finetunning_weights_tapnext_best(model_name)
+        #epoch = 'BEST'
+        #ckpt_path = get_finetunning_weights_tapnext_best(model_name)
 
         type_tumor_idx, video_idx = i, 1
 
