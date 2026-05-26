@@ -76,8 +76,9 @@ models = [
     # 'tapnextpp_2lay_noheads_48frames_lightrollaug',
     # 'tapnextpp_3lay_vishead_48frames_lightrollaug',
     # 'tapnextpp_10lay_vishead_48frames_lightrollaug',
-    'tapnextpp_4lay_vishead_48frames_lightrollaug',
-    'tapnextpp_5lay_vishead_48frames_lightrollaug'
+    # 'tapnextpp_4lay_vishead_48frames_lightrollaug',
+    # 'tapnextpp_5lay_vishead_48frames_lightrollaug',
+    'train_tapnextpp_3lay_vis_head_48frames_lightrollaug',
 
 ]
 

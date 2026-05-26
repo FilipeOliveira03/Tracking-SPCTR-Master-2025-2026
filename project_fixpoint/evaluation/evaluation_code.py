@@ -28,9 +28,10 @@ for epk in epochs:
             'tapnextpp_10lay_vishead_48frames_lightrollaug',
             'tapnextpp_4lay_vishead_48frames_lightrollaug',
             'tapnextpp_5lay_vishead_48frames_lightrollaug',
+            'train_tapnextpp_3lay_vis_head_48frames_lightrollaug',
         ]
 
-        model_name = models[16]
+        model_name = models[18]
 
         type_tumor_idx, video_idx = i, 1
 

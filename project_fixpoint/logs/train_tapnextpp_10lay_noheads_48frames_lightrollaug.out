@@ -1,0 +1,46 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1779219563.100116  437431 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1779219564.541805  437431 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+ Epoch 1/100 | Phase: 2 Backbone Layers ONLY (Heads Frozen)
+ Train Step [10/200] | Loss: 0.8666 | Error: 5.92 px
+ Train Step [20/200] | Loss: 0.9881 | Error: 8.42 px
+ Train Step [30/200] | Loss: 1.2914 | Error: 12.30 px
+ Train Step [40/200] | Loss: 0.8601 | Error: 7.05 px
+ Train Step [50/200] | Loss: 1.3977 | Error: 13.42 px
+ Train Step [60/200] | Loss: 1.0687 | Error: 9.02 px
+ Train Step [70/200] | Loss: 0.8275 | Error: 6.87 px
+ Train Step [80/200] | Loss: 1.5127 | Error: 13.89 px
+ Train Step [90/200] | Loss: 0.9401 | Error: 9.23 px
+ Train Step [100/200] | Loss: 1.0363 | Error: 10.60 px
+ Train Step [110/200] | Loss: 1.1800 | Error: 14.98 px
+ Train Step [120/200] | Loss: 1.1907 | Error: 8.41 px
+ Train Step [130/200] | Loss: 0.8473 | Error: 7.21 px
+ Train Step [140/200] | Loss: 1.2432 | Error: 14.89 px
+ Train Step [150/200] | Loss: 1.0536 | Error: 10.94 px
+ Train Step [160/200] | Loss: 1.6325 | Error: 17.02 px
+ Train Step [170/200] | Loss: 1.2415 | Error: 14.64 px
+ Train Step [180/200] | Loss: 0.8908 | Error: 9.42 px
+ Train Step [190/200] | Loss: 0.9962 | Error: 9.38 px
+ Train Step [200/200] | Loss: 1.1697 | Error: 10.59 px
+
+--- Running Validation ---
+ -> Validation Loss: 0.5340 | Validation Mean Error: 1.41 px
+ *** NEW BEST MODEL SAVED! (Error: 1.41 px) ***
+ Epoch 2/100 | Phase: 2 Backbone Layers ONLY (Heads Frozen)
+ Train Step [10/200] | Loss: 0.9383 | Error: 8.21 px
+ Train Step [20/200] | Loss: 0.5647 | Error: 3.31 px
+ Train Step [30/200] | Loss: 1.1733 | Error: 10.73 px
+ Train Step [40/200] | Loss: 1.1610 | Error: 14.34 px
+ Train Step [50/200] | Loss: 0.7578 | Error: 7.08 px
+ Train Step [60/200] | Loss: 0.6806 | Error: 6.37 px
+ Train Step [70/200] | Loss: 0.5394 | Error: 4.23 px
+ Train Step [80/200] | Loss: 0.9392 | Error: 6.51 px
+ Train Step [90/200] | Loss: 0.6466 | Error: 4.23 px
+ Train Step [100/200] | Loss: 0.9238 | Error: 11.15 px
+ Train Step [110/200] | Loss: 0.6181 | Error: 4.79 px
+ Train Step [120/200] | Loss: 0.7143 | Error: 8.39 px
+ Train Step [130/200] | Loss: 0.8228 | Error: 9.73 px
+ Train Step [140/200] | Loss: 0.5772 | Error: 4.99 px
+ Train Step [150/200] | Loss: 0.8433 | Error: 8.85 px
+ Train Step [160/200] | Loss: 0.9291 | Error: 10.45 px

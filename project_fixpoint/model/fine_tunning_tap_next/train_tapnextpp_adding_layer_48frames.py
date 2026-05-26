@@ -206,25 +206,15 @@ class TAPDataset(Dataset):
         return frames_tensor, coords_tensor, visibility_tensor
 
 
-# ---------------------------------------------------------
-# NOVO FILTRO DE COORDENADAS
-# ---------------------------------------------------------
+
 class CoordinateFilter(nn.Module):
     def __init__(self):
         super().__init__()
-        # Recebe (x, y), expande para 16 dimensões e volta a colapsar para (x, y)
-        self.refine = nn.Sequential(
-            nn.Linear(2, 16),
-            nn.GELU(),
-            nn.Linear(16, 2)
-        )
-        # Inicializar a zero garante que na iteração 0 o output é exatamente o do modelo base
-        nn.init.zeros_(self.refine[-1].weight)
-        nn.init.zeros_(self.refine[-1].bias)
+        self.refine = nn.Linear(2, 2)
+        nn.init.zeros_(self.refine.weight)
+        nn.init.zeros_(self.refine.bias)
 
     def forward(self, coords):
-        # coords tem shape [batch, num_queries, time, 2]
-        # O self.refine atua perfeitamente sobre a última dimensão
         return coords + self.refine(coords)
 
 

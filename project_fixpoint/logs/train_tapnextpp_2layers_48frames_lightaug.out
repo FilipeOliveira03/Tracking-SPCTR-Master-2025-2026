@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/student/pythonproject_sem2/project_fixpoint/model/fine_tunning_tap_next/train_tapnextpp_2layers_48frames_lightaug.py", line 5, in <module>
+    import pandas as pd
+ModuleNotFoundError: No module named 'pandas'

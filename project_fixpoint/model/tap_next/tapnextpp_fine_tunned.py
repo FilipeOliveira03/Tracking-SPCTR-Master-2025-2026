@@ -87,7 +87,7 @@ video_information = {
 
 }
 
-epochs = [25,50,75,100]
+epochs = [25]#,50,75,100
 #epochs = ['BEST']
 
 for epk in epochs:
@@ -95,10 +95,10 @@ for epk in epochs:
     for i in range(2):
         print(i)
 
-        model_name = 'tapnextpp_5lay_vishead_48frames_lightrollaug'
+        model_name = 'train_tapnextpp_3lay_vis_head_48frames_lightrollaug'
 
         epoch = epk
-        ckpt_path = get_finetunning_weights_tapnext(model_name, epoch, layers = '5_layers')
+        ckpt_path = get_finetunning_weights_tapnext(model_name, epoch, layers = 'final')
 
         #epoch = 'BEST'
         #ckpt_path = get_finetunning_weights_tapnext_best(model_name)
