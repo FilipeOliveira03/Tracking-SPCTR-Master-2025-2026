@@ -15,6 +15,21 @@ from probe_tip.probe_tracker import ProbeTracker
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 
+import json
+
+
+
+def load_config():
+    config_path = PROJECT_ROOT / "config.json"
+    if not config_path.exists():
+        print("config.json was not found, using default config.")
+        return {
+            "input_dir": "/media/public_data/datasets/internal/image/tracking/FixPoint/unannotated_data/frames/small_specimen/raw_video_frames/1",
+            #"input_dir": "/media/public_data/datasets/internal/image/tracking/FixPoint/unannotated_data/frames/pork_belly/frames",
+            "max_frames": None,
+        }
+    with open(config_path, "r") as f:
+        return json.load(f)
 
 def get_model_path(folder_name, pattern):
     target = PROJECT_ROOT / folder_name
@@ -161,6 +176,15 @@ def render_video(folder_path, files, tracks, occluded, trail_tracks, trail_occlu
 
 
 if __name__ == "__main__":
+    config = load_config()
+    INPUT_DIR = config["input_dir"]
+    MAX_FRAMES = config.get("max_frames")
+
+    output_folder = PROJECT_ROOT / "output"
+    output_folder.mkdir(exist_ok=True)
+
+    OUTPUT_FILE = str(output_folder / "predictions_video.mp4")
+
     device = "cuda:0" if torch.cuda.is_available() else "cpu"
     os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
 

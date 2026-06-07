@@ -1,0 +1,11 @@
+common==0.1.2
+numpy==2.4.6
+onnxruntime_gpu==1.26.0
+opencv_python==4.13.0.92
+pandas==3.0.3
+Pillow==12.2.0
+tapnet==0.1.0
+tensorrt==11.0.0.114
+torch==2.6.0
+torchvision==0.27.0
+tqdm==4.67.1
