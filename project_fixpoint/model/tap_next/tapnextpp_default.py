@@ -113,7 +113,6 @@ def load_frames(folder_path, model_res, start_frame=0):
 
     frames_np = []
 
-    print("A carregar frames para memória (apenas baixa resolução para o modelo)...")
     for f in tqdm.tqdm(frame_files):
         img_path = os.path.join(folder_path, f)
 
@@ -127,7 +126,6 @@ def load_frames(folder_path, model_res, start_frame=0):
 
     video_tensor = torch.tensor(np.array(frames_np)).unsqueeze(0)
 
-    # Retornamos os nomes dos ficheiros em vez das matrizes originais
     return video_tensor, frame_files
 
 
@@ -138,7 +136,6 @@ def generate_first_single_query_point(y, x):
 
 
 def generate_multi_query_points(coords_list):
-    """Gera um tensor batchado com vários pontos para poupar passagens no modelo"""
     points = [[0.0, float(y), float(x)] for y, x in coords_list]
     return torch.tensor(points, dtype=torch.float32).unsqueeze(0)
 
@@ -157,7 +154,6 @@ def create_video(folder_path, frame_files, tracks, occluded, trail_tracks, trail
 
     print(f"Rendering video")
     for i in tqdm.tqdm(range(len(frame_files))):
-        # Lemos a imagem original apenas quando precisamos dela, poupando 18GB de RAM
         img_path = os.path.join(folder_path, frame_files[i])
         frame = cv2.imread(img_path)
         frame = cv2.resize(frame, output_res, interpolation=cv2.INTER_LINEAR)
@@ -208,7 +204,6 @@ def run_tracking_only(model, video_tensor, query_points, chunk_size=32):
         with torch.amp.autocast('cuda', dtype=torch.float16, enabled=True):
             total_frames = video_tensor.shape[1]
 
-            # 1. Processa o primeiro bloco (inicializa as queries)
             first_chunk_size = min(chunk_size, total_frames)
             pred_tracks, track_logits, visible_logits, tracking_state = model(
                 video=video_tensor[:, :first_chunk_size], query_points=query_points
@@ -236,7 +231,6 @@ def run_tracking_only(model, video_tensor, query_points, chunk_size=32):
                 out_tracks.append(curr_tracks.cpu())
                 out_visible.append(curr_visible.cpu())
 
-            # Junta todos os blocos processados no formato original
             tracks = torch.cat(out_tracks, dim=1).transpose(1, 2)
             visible = torch.cat(out_visible, dim=1).transpose(1, 2)
             occluded = ~(visible.squeeze(-1))
@@ -385,7 +379,6 @@ if __name__ == "__main__":
     df_preds = pd.DataFrame(results)
     df_preds.to_csv(csv_output_path, index=False)
     print(f"Predictions saved on: {csv_output_path}")
-
 
     create_video(probe_frames_folder, frame_files, final_tracks, final_occluded,
                  trail_tracks_list, trail_occl_list, trail_start_frames, trail_static_frames,

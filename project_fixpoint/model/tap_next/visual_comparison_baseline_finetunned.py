@@ -16,49 +16,17 @@ sys.path.append("/home/student/pythonproject_sem2/project_fixpoint")
 
 from paths.get_path import *
 
-type_tumor_list = get_type_tumor_list()
-number_video_list = get_number_video_list()
-
-video_information = {
-    f'{type_tumor_list[0]}_{number_video_list[1]}': {
-        'initial_frame': 980,
-        'initial_point_y': 897,
-        'initial_point_x': 1240,
-        'point_1': {'y': 1137.56, 'x': 1266.52},
-        'point_2': {'y': 927.75, 'x': 762.22},
-        'point_3': {'y': 744.90, 'x': 802.64},
-        'point_4': {'y': 644.81, 'x': 1124.08},
-        'point_5': {'y': 1109.26, 'x': 878.29},
-    },
-    f'{type_tumor_list[1]}_{number_video_list[1]}': {
-        'initial_frame': 413,
-        'initial_point_y': 636,
-        'initial_point_x': 1112,
-        'point_1': {'y': 540.87, 'x': 1289.04},
-        'point_2': {'y': 818.88, 'x': 1270.47},
-        'point_3': {'y': 732.74, 'x': 1000.44},
-        'point_4': {'y': 561.01, 'x': 982.81},
-        'point_5': {'y': 729.95, 'x': 1461.78},
-    },
-    f'{type_tumor_list[0]}_{number_video_list[2]}': {
-        'initial_frame': 67,
-        'initial_point_y': 676,
-        'initial_point_x': 2047,
-    },
-    f'{type_tumor_list[1]}_{number_video_list[2]}': {
-        'initial_frame': 9,
-        'initial_point_y': 160,
-        'initial_point_x': 1996,
-    },
-}
-
 
 def load_frames(folder_path, model_res, num_frames, start_frame=0):
     frame_files = sorted([f for f in os.listdir(folder_path) if f.lower().endswith('.jpg')])
-    frame_files = frame_files[start_frame:start_frame + num_frames]
+
+    available_frames = len(frame_files) - start_frame
+    actual_num_frames = min(num_frames, available_frames)
+
+    frame_files = frame_files[start_frame:start_frame + actual_num_frames]
     frames_np = []
 
-    print("Loading frames into memory...")
+    print(f"Loading {actual_num_frames} frames into memory...")
     for f in tqdm.tqdm(frame_files):
         img_path = os.path.join(folder_path, f)
         img = cv2.imread(img_path)
@@ -243,32 +211,28 @@ def load_tapnext_model(ckpt_path):
 def load_ground_truth(csv_path, initial_frame, num_frames):
     df = pd.read_csv(csv_path)
 
-    if 'point_id' in df.columns:
-        df = df[df['point_id'] == 0]
-
     gt_tracks = np.zeros((num_frames, 2))
     gt_occ = np.ones((num_frames,), dtype=bool)
 
     for i in range(num_frames):
         current_frame = initial_frame + i
-        row = df[df['frame'] == current_frame]
+        frame_name = f"image_{current_frame:05d}.jpg"
+        row = df[df['frame'] == frame_name]
 
         if not row.empty:
-            vis_value = row.iloc[0]['visibility']
-            is_visible = (vis_value == 2)
-
-            if is_visible:
-                gt_tracks[i, 0] = row.iloc[0]['x']
-                gt_tracks[i, 1] = row.iloc[0]['y']
+            is_detected = row.iloc[0]['detected']
+            if str(is_detected).strip().lower() == 'true':
+                gt_tracks[i, 0] = row.iloc[0]['tip_x']
+                gt_tracks[i, 1] = row.iloc[0]['tip_y']
                 gt_occ[i] = False
 
     return gt_tracks, gt_occ
 
 
-def draw_trails(frame, i, trail_starts, trail_statics, trail_tracks, trail_occluded, scale_x, scale_y, color_border,
+def draw_trails(frame, i, trail_starts, trail_statics, trail_tracks, trail_occluded, scale_x, scale_y, color_dot,
                 color_line, main_point):
     active_trail_points = []
-    radius = 5
+    radius = 3
 
     for t_idx in range(len(trail_starts)):
         drop_f, safe_f, static_x, static_y = trail_statics[t_idx]
@@ -276,18 +240,16 @@ def draw_trails(frame, i, trail_starts, trail_statics, trail_tracks, trail_occlu
         if drop_f <= i < safe_f:
             tx = int(static_x * scale_x)
             ty = int(static_y * scale_y)
-            cv2.circle(frame, (tx, ty), radius, (255, 255, 255), -1)
-            cv2.circle(frame, (tx, ty), radius, color_border, 2)
+            cv2.circle(frame, (tx, ty), radius, color_dot, -1)
             active_trail_points.append((tx, ty))
 
         elif i >= safe_f:
             rel_i = i - safe_f
             if trail_occluded[t_idx] is not None and rel_i < trail_occluded[t_idx].shape[1] and not \
-            trail_occluded[t_idx][0, rel_i]:
+                    trail_occluded[t_idx][0, rel_i]:
                 tx = int(trail_tracks[t_idx][0, rel_i, 0] * scale_x)
                 ty = int(trail_tracks[t_idx][0, rel_i, 1] * scale_y)
-                cv2.circle(frame, (tx, ty), radius, (255, 255, 255), -1)
-                cv2.circle(frame, (tx, ty), radius, color_border, 2)
+                cv2.circle(frame, (tx, ty), radius, color_dot, -1)
                 active_trail_points.append((tx, ty))
 
     if main_point is not None:
@@ -301,8 +263,8 @@ def draw_trails(frame, i, trail_starts, trail_statics, trail_tracks, trail_occlu
 
 def render_comparison_video(
         folder_path, frame_files, initial_frame, output_path, output_res,
-        tracks_A, occ_A, color_A, label_A,
-        tracks_B, occ_B, color_B, label_B,
+        tracks_A, occ_A, style_A, label_A,
+        tracks_B, occ_B, style_B, label_B,
         t_starts_A=None, t_statics_A=None, t_tracks_A=None, t_occl_A=None,
         t_starts_B=None, t_statics_B=None, t_tracks_B=None, t_occl_B=None,
         scale_x=1.0, scale_y=1.0, is_gt_comparison=False
@@ -318,18 +280,14 @@ def render_comparison_video(
         frame = cv2.imread(img_path)
         frame = cv2.resize(frame, output_res, interpolation=cv2.INTER_LINEAR)
 
-        cv2.putText(frame, f'Frame: {initial_frame + i}', (20, 50), cv2.FONT_HERSHEY_SIMPLEX, 1.2, (255, 255, 255), 3)
-        cv2.putText(frame, label_A, (20, 100), cv2.FONT_HERSHEY_SIMPLEX, 1.0, color_A, 3)
-        cv2.putText(frame, label_B, (20, 150), cv2.FONT_HERSHEY_SIMPLEX, 1.0, color_B, 3)
-        cv2.putText(frame, 'Drift', (20, 200), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (0, 255, 255), 2)
-
         main_pt_A, main_pt_B = None, None
 
         for p in range(num_points):
             x_A, y_A = None, None
             if not occ_A[p, i]:
                 x_A, y_A = int(tracks_A[p, i, 0] * scale_x), int(tracks_A[p, i, 1] * scale_y)
-                cv2.circle(frame, (x_A, y_A), 6, color_A, -1)
+                cv2.drawMarker(frame, (x_A, y_A), style_A['head'], markerType=cv2.MARKER_DIAMOND, markerSize=12,
+                               thickness=3)
                 if p == 0: main_pt_A = (x_A, y_A)
 
             x_B, y_B = None, None
@@ -341,19 +299,26 @@ def render_comparison_video(
                 scale_y_B = 1.0 if is_gt_comparison else scale_y
 
                 x_B, y_B = int(tracks_B[idx_B, i, 0] * scale_x_B), int(tracks_B[idx_B, i, 1] * scale_y_B)
-                cv2.circle(frame, (x_B, y_B), 6, color_B, -1)
+
+                if is_gt_comparison:
+                    cv2.drawMarker(frame, (x_B, y_B), style_B['head'], markerType=cv2.MARKER_CROSS, markerSize=14,
+                                   thickness=2)
+                else:
+                    cv2.drawMarker(frame, (x_B, y_B), style_B['head'], markerType=cv2.MARKER_DIAMOND, markerSize=12,
+                                   thickness=3)
+
                 if p == 0: main_pt_B = (x_B, y_B)
 
             if x_A is not None and x_B is not None:
                 cv2.line(frame, (x_A, y_A), (x_B, y_B), (0, 255, 255), 2)
 
         if t_starts_A is not None:
-            draw_trails(frame, i, t_starts_A, t_statics_A, t_tracks_A, t_occl_A, scale_x, scale_y, color_A, color_A,
-                        main_pt_A)
+            draw_trails(frame, i, t_starts_A, t_statics_A, t_tracks_A, t_occl_A, scale_x, scale_y, style_A['dot'],
+                        style_A['line'], main_pt_A)
 
         if t_starts_B is not None:
-            draw_trails(frame, i, t_starts_B, t_statics_B, t_tracks_B, t_occl_B, scale_x, scale_y, color_B, color_B,
-                        main_pt_B)
+            draw_trails(frame, i, t_starts_B, t_statics_B, t_tracks_B, t_occl_B, scale_x, scale_y, style_B['dot'],
+                        style_B['line'], main_pt_B)
 
         out.write(frame)
     out.release()
@@ -361,9 +326,9 @@ def render_comparison_video(
 
 def render_triple_comparison_tip_only(
         folder_path, frame_files, initial_frame, output_path, output_res,
-        tracks_base, occ_base, color_base, label_base,
-        tracks_ft, occ_ft, color_ft, label_ft,
-        tracks_gt, occ_gt, color_gt, label_gt,
+        tracks_base, occ_base, style_base, label_base,
+        tracks_ft, occ_ft, style_ft, label_ft,
+        tracks_gt, occ_gt, style_gt, label_gt,
         scale_x=1.0, scale_y=1.0
 ):
     w, h = output_res
@@ -375,25 +340,22 @@ def render_triple_comparison_tip_only(
         frame = cv2.imread(img_path)
         frame = cv2.resize(frame, output_res, interpolation=cv2.INTER_LINEAR)
 
-        cv2.putText(frame, f'Frame: {initial_frame + i}', (20, 50), cv2.FONT_HERSHEY_SIMPLEX, 1.2, (255, 255, 255), 3)
-        cv2.putText(frame, label_base, (20, 100), cv2.FONT_HERSHEY_SIMPLEX, 1.0, color_base, 3)
-        cv2.putText(frame, label_ft, (20, 150), cv2.FONT_HERSHEY_SIMPLEX, 1.0, color_ft, 3)
-        cv2.putText(frame, label_gt, (20, 200), cv2.FONT_HERSHEY_SIMPLEX, 1.0, color_gt, 3)
-
         x_b, y_b = None, None
         if not occ_base[0, i]:
             x_b, y_b = int(tracks_base[0, i, 0] * scale_x), int(tracks_base[0, i, 1] * scale_y)
-            cv2.circle(frame, (x_b, y_b), 6, color_base, -1)
+            cv2.drawMarker(frame, (x_b, y_b), style_base['head'], markerType=cv2.MARKER_DIAMOND, markerSize=12,
+                           thickness=3)
 
         x_f, y_f = None, None
         if not occ_ft[0, i]:
             x_f, y_f = int(tracks_ft[0, i, 0] * scale_x), int(tracks_ft[0, i, 1] * scale_y)
-            cv2.circle(frame, (x_f, y_f), 6, color_ft, -1)
+            cv2.drawMarker(frame, (x_f, y_f), style_ft['head'], markerType=cv2.MARKER_DIAMOND, markerSize=12,
+                           thickness=3)
 
         x_g, y_g = None, None
         if not occ_gt[0, i]:
             x_g, y_g = int(tracks_gt[0, i, 0]), int(tracks_gt[0, i, 1])
-            cv2.circle(frame, (x_g, y_g), 8, color_gt, -1)
+            cv2.drawMarker(frame, (x_g, y_g), style_gt['head'], markerType=cv2.MARKER_CROSS, markerSize=14, thickness=2)
 
         if x_g is not None and y_g is not None:
             if x_b is not None and y_b is not None:
@@ -405,136 +367,221 @@ def render_triple_comparison_tip_only(
     out.release()
 
 
+def render_trajectory_comparison(
+        folder_path, frame_files, initial_frame, output_path, output_res,
+        tracks_base, occ_base, style_base, label_base,
+        tracks_ft, occ_ft, style_ft, label_ft,
+        tracks_gt, occ_gt, style_gt, label_gt,
+        t_starts_b, t_statics_b, t_tracks_b, t_occl_b,
+        t_starts_ft, t_statics_ft, t_tracks_ft, t_occl_ft,
+        scale_x=1.0, scale_y=1.0
+):
+    w, h = output_res
+    fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+    out = cv2.VideoWriter(output_path, fourcc, 24, (w, h))
+
+    snapshot_dir = os.path.join(os.path.dirname(output_path), "snapshots_trajetoria")
+    os.makedirs(snapshot_dir, exist_ok=True)
+
+    for i in tqdm.tqdm(range(len(frame_files)), desc="Rendering Trajectory Comparison", leave=False):
+        img_path = os.path.join(folder_path, frame_files[i])
+        frame = cv2.imread(img_path)
+        frame = cv2.resize(frame, output_res, interpolation=cv2.INTER_LINEAR)
+
+        # Baseline
+        pt_base = None
+        if not occ_base[0, i]:
+            pt_base = (int(tracks_base[0, i, 0] * scale_x), int(tracks_base[0, i, 1] * scale_y))
+            cv2.drawMarker(frame, pt_base, style_base['head'], markerType=cv2.MARKER_DIAMOND, markerSize=12,
+                           thickness=3)
+
+        if t_starts_b is not None:
+            draw_trails(frame, i, t_starts_b, t_statics_b, t_tracks_b, t_occl_b, scale_x, scale_y, style_base['dot'],
+                        style_base['line'], pt_base)
+
+        # Fine-Tuned
+        pt_ft = None
+        if not occ_ft[0, i]:
+            pt_ft = (int(tracks_ft[0, i, 0] * scale_x), int(tracks_ft[0, i, 1] * scale_y))
+            cv2.drawMarker(frame, pt_ft, style_ft['head'], markerType=cv2.MARKER_DIAMOND, markerSize=12, thickness=3)
+
+        if t_starts_ft is not None:
+            draw_trails(frame, i, t_starts_ft, t_statics_ft, t_tracks_ft, t_occl_ft, scale_x, scale_y, style_ft['dot'],
+                        style_ft['line'], pt_ft)
+
+        # Ground Truth
+        if tracks_gt is not None:
+            last_valid_gt = None
+            for prev_i in range(i, -1, -1):
+                if not occ_gt[0, prev_i]:
+                    last_valid_gt = (int(tracks_gt[0, prev_i, 0]), int(tracks_gt[0, prev_i, 1]))
+                    break
+
+            if last_valid_gt is not None:
+                cv2.drawMarker(frame, last_valid_gt, style_gt['head'], markerType=cv2.MARKER_CROSS, markerSize=14,
+                               thickness=2)
+
+        out.write(frame)
+
+        if (i + 1) % 20 == 0:
+            snapshot_path = os.path.join(snapshot_dir, f"trajectory_snap_frame_{initial_frame + i}.jpg")
+            cv2.imwrite(snapshot_path, frame)
+
+    out.release()
+
+
 if __name__ == "__main__":
-    epochs = [25]
 
-    for epk in epochs:
-        for i in [1]:
-            print(f"\n--- Processing Epoch {epk}, Tumor idx {i} ---")
+    print(f"\n--- Processing Pork Belly Tracking ---")
 
-            model_name = 'tapnextpp_3lay_vishead_48frames_lightrollaug'
-            epoch = epk
+    ckpt_path_baseline = get_weights_tapnextpp()
+    ckpt_path_ft = '/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp_3lay_vishead_48frames_lightrollaug/tapnextpp_3_layers_25epochs_ckpt.pth'
 
-            ckpt_path_baseline = get_weights_tapnextpp()
-            ckpt_path_ft = get_finetunning_weights_tapnext(model_name, epoch, layers='3_layers')
+    probe_frames_folder = '/media/public_data/datasets/internal/image/tracking/FixPoint/unannotated_data/frames/pork_belly/frames'
+    base_output_path = get_videocomparison_baseline_finetunned_outputh_path('pork_belly')
 
-            type_tumor_idx, video_idx = i, 1
+    if not base_output_path.endswith('.mp4'):
+        base_output_path += '.mp4'
 
-            probe_frames_folder = get_raw_frames_path(type_tumor_idx, video_idx)
-            base_output_path = get_videocomparison_baseline_finetunned_outputh_path()
-            if not base_output_path.endswith('.mp4'):
-                base_output_path += '.mp4'
+    output_dir = os.path.dirname(base_output_path)
+    os.makedirs(output_dir, exist_ok=True)
 
-            output_dir = os.path.dirname(base_output_path)
-            os.makedirs(output_dir, exist_ok=True)
+    MODEL_RES = (256, 256)
+    OUTPUT_RES = (2048, 1536)
+    NUMBER_TOTAL_FRAMES = 300
+    window_size = 1024
+    step = window_size - 20
 
-            MODEL_RES = (256, 256)
-            OUTPUT_RES = (2048, 1536)
-            NUMBER_TOTAL_FRAMES = 1000
-            window_size = 1024
-            step = window_size - 20
+    INITIAL_FRAME = 2075
+    INITIAL_POINT_Y = 944.45
+    INITIAL_POINT_X = 732.73
 
-            v_info = video_information[f'{type_tumor_list[type_tumor_idx]}_{number_video_list[video_idx]}']
-            INITIAL_FRAME = v_info['initial_frame']
+    video_tensor, frame_files = load_frames(probe_frames_folder, MODEL_RES, NUMBER_TOTAL_FRAMES, INITIAL_FRAME)
+    video_tensor = video_tensor.cuda()
+    total_frames = video_tensor.shape[1]
 
-            video_tensor, frame_files = load_frames(probe_frames_folder, MODEL_RES, NUMBER_TOTAL_FRAMES, INITIAL_FRAME)
-            video_tensor = video_tensor.cuda()
-            total_frames = video_tensor.shape[1]
+    first_img_path = os.path.join(probe_frames_folder, frame_files[0])
+    with Image.open(first_img_path) as img:
+        orig_w, orig_h = img.size
 
-            first_img_path = os.path.join(probe_frames_folder, frame_files[0])
-            with Image.open(first_img_path) as img:
-                orig_w, orig_h = img.size
+    scale_y_model = MODEL_RES[0] / orig_h
+    scale_x_model = MODEL_RES[1] / orig_w
 
-            scale_y_model = MODEL_RES[0] / orig_h
-            scale_x_model = MODEL_RES[1] / orig_w
+    raw_points_to_track = [(INITIAL_POINT_Y, INITIAL_POINT_X)]
+    scaled_points = [(y * scale_y_model, x * scale_x_model) for y, x in raw_points_to_track]
 
-            raw_points_to_track = [(v_info['initial_point_y'], v_info['initial_point_x'])]
-            for k in range(1, 6):
-                pt_key = f'point_{k}'
-                if pt_key in v_info:
-                    raw_points_to_track.append((v_info[pt_key]['y'], v_info[pt_key]['x']))
+    scale_x_out = OUTPUT_RES[0] / MODEL_RES[0]
+    scale_y_out = OUTPUT_RES[1] / MODEL_RES[1]
 
-            scaled_points = [(y * scale_y_model, x * scale_x_model) for y, x in raw_points_to_track]
+    print("\n>> [1/2] Running full pipeline for BASELINE...")
+    model_base = load_tapnext_model(ckpt_path_baseline)
+    tracks_b, occ_b = run_sliding_window_tracking(model_base, video_tensor, scaled_points, window_size, step,
+                                                  total_frames)
+    t_tracks_b, t_occl_b, t_starts_b, t_statics_b = generate_and_track_trails(model_base, video_tensor, tracks_b, occ_b,
+                                                                              scale_x_out, scale_y_out)
 
-            scale_x_out = OUTPUT_RES[0] / MODEL_RES[0]
-            scale_y_out = OUTPUT_RES[1] / MODEL_RES[1]
+    del model_base
+    torch.cuda.empty_cache()
 
-            print("\n>> [1/2] Running full pipeline for BASELINE...")
-            model_base = load_tapnext_model(ckpt_path_baseline)
-            tracks_b, occ_b = run_sliding_window_tracking(model_base, video_tensor, scaled_points, window_size, step,
-                                                          total_frames)
-            t_tracks_b, t_occl_b, t_starts_b, t_statics_b = generate_and_track_trails(model_base, video_tensor,
-                                                                                      tracks_b, occ_b, scale_x_out,
-                                                                                      scale_y_out)
+    print("\n>> [2/2] Running full pipeline for FINE-TUNED...")
+    model_ft = load_tapnext_model(ckpt_path_ft)
+    tracks_ft, occ_ft = run_sliding_window_tracking(model_ft, video_tensor, scaled_points, window_size, step,
+                                                    total_frames)
+    t_tracks_ft, t_occl_ft, t_starts_ft, t_statics_ft = generate_and_track_trails(model_ft, video_tensor, tracks_ft,
+                                                                                  occ_ft, scale_x_out, scale_y_out)
 
-            del model_base
-            torch.cuda.empty_cache()
+    del model_ft
+    torch.cuda.empty_cache()
 
-            print("\n>> [2/2] Running full pipeline for FINE-TUNED...")
-            model_ft = load_tapnext_model(ckpt_path_ft)
-            tracks_ft, occ_ft = run_sliding_window_tracking(model_ft, video_tensor, scaled_points, window_size, step,
-                                                            total_frames)
-            t_tracks_ft, t_occl_ft, t_starts_ft, t_statics_ft = generate_and_track_trails(model_ft, video_tensor,
-                                                                                          tracks_ft, occ_ft,
-                                                                                          scale_x_out, scale_y_out)
+    gt_csv_path = '/home/student/pythonproject_sem2/project_fixpoint/data/video/pork_belly/frames_results.csv'
 
-            del model_ft
-            torch.cuda.empty_cache()
+    if os.path.exists(gt_csv_path):
+        gt_tracks, gt_occ = load_ground_truth(gt_csv_path, INITIAL_FRAME, total_frames)
+        gt_tracks = np.expand_dims(gt_tracks, axis=0)
+        gt_occ = np.expand_dims(gt_occ, axis=0)
+        has_gt = True
+    else:
+        print(f"\nWARNING: Ground Truth not found at {gt_csv_path}. Skipping GT videos.")
+        has_gt = False
+        gt_tracks, gt_occ = None, None
 
+    # -------------------------------------------------------------
+    # DICIONÁRIOS DE ESTILO (Ponta Amarela + Rastos Escuro/Florescente)
+    # -------------------------------------------------------------
+    COLOR_YELLOW = (0, 255, 255)  # Amarelo Brilhante (Ponta do Probe)
+    COLOR_DARK_BLUE = (150, 0, 0)  # Azul Escuro Sólido (Rasto Baseline)
+    COLOR_FLUORESCENT_GREEN = (0, 255, 64)  # Verde Florescente/Neon (Rasto Fine-Tuned)
 
-            gt_csv_path = get_ground_truth_csv_path(type_tumor_idx, video_idx)
+    # BASELINE: Ponta Amarela (Losango) e rasto Azul Escuro
+    STYLE_BASE = {
+        'head': COLOR_DARK_BLUE,
+        'dot': COLOR_DARK_BLUE,
+        'line': COLOR_DARK_BLUE
+    }
 
-            if os.path.exists(gt_csv_path):
-                gt_tracks, gt_occ = load_ground_truth(gt_csv_path, INITIAL_FRAME, total_frames)
-                gt_tracks = np.expand_dims(gt_tracks, axis=0)
-                gt_occ = np.expand_dims(gt_occ, axis=0)
-                has_gt = True
-            else:
-                print(f"\nWARNING: Ground Truth not found at {gt_csv_path}. Skipping GT videos.")
-                has_gt = False
+    # FINE-TUNED: Ponta Amarela (Losango) e rasto Verde Florescente
+    STYLE_FT = {
+        'head': COLOR_FLUORESCENT_GREEN,
+        'dot': COLOR_FLUORESCENT_GREEN,
+        'line': COLOR_FLUORESCENT_GREEN
+    }
 
-            COLOR_BASE = (0, 0, 255)
-            COLOR_FT = (0, 255, 0)
-            COLOR_GT = (255, 0, 0)
+    # GROUND TRUTH: Mantemos em Branco Puro (Cruz) para diferenciar dos modelos
+    STYLE_GT = {
+        'head': (255, 255, 255),
+        'dot': (255, 255, 255),
+        'line': (255, 255, 255)
+    }
 
-            if has_gt:
-                v1_path = base_output_path.replace('.mp4', 'Baseline_vs_GT.mp4')
-                render_comparison_video(
-                    probe_frames_folder, frame_files, INITIAL_FRAME, v1_path, OUTPUT_RES,
-                    tracks_b, occ_b, COLOR_BASE, "Baseline",
-                    gt_tracks, gt_occ, COLOR_GT, "Ground Truth",
-                    t_starts_A=t_starts_b, t_statics_A=t_statics_b, t_tracks_A=t_tracks_b, t_occl_A=t_occl_b,
-                    scale_x=scale_x_out, scale_y=scale_y_out, is_gt_comparison=True
-                )
+    if has_gt:
+        v1_path = base_output_path.replace('.mp4', '_Baseline_vs_GT.mp4')
+        render_comparison_video(
+            probe_frames_folder, frame_files, INITIAL_FRAME, v1_path, OUTPUT_RES,
+            tracks_b, occ_b, STYLE_BASE, "Baseline",
+            gt_tracks, gt_occ, STYLE_GT, "Ground Truth",
+            t_starts_A=t_starts_b, t_statics_A=t_statics_b, t_tracks_A=t_tracks_b, t_occl_A=t_occl_b,
+            scale_x=scale_x_out, scale_y=scale_y_out, is_gt_comparison=True
+        )
 
-            if has_gt:
-                v2_path = base_output_path.replace('.mp4', 'FineTuned_vs_GT.mp4')
-                render_comparison_video(
-                    probe_frames_folder, frame_files, INITIAL_FRAME, v2_path, OUTPUT_RES,
-                    tracks_ft, occ_ft, COLOR_FT, "Fine-Tuned",
-                    gt_tracks, gt_occ, COLOR_GT, "Ground Truth",
-                    t_starts_A=t_starts_ft, t_statics_A=t_statics_ft, t_tracks_A=t_tracks_ft, t_occl_A=t_occl_ft,
-                    scale_x=scale_x_out, scale_y=scale_y_out, is_gt_comparison=True
-                )
+        v2_path = base_output_path.replace('.mp4', '_FineTuned_vs_GT.mp4')
+        render_comparison_video(
+            probe_frames_folder, frame_files, INITIAL_FRAME, v2_path, OUTPUT_RES,
+            tracks_ft, occ_ft, STYLE_FT, "Fine-Tuned",
+            gt_tracks, gt_occ, STYLE_GT, "Ground Truth",
+            t_starts_A=t_starts_ft, t_statics_A=t_statics_ft, t_tracks_A=t_tracks_ft, t_occl_A=t_occl_ft,
+            scale_x=scale_x_out, scale_y=scale_y_out, is_gt_comparison=True
+        )
 
-            v3_path = base_output_path.replace('.mp4', 'Baseline_vs_FineTuned.mp4')
-            render_comparison_video(
-                probe_frames_folder, frame_files, INITIAL_FRAME, v3_path, OUTPUT_RES,
-                tracks_b, occ_b, COLOR_BASE, "Baseline",
-                tracks_ft, occ_ft, COLOR_FT, "Fine-Tuned",
-                t_starts_A=t_starts_b, t_statics_A=t_statics_b, t_tracks_A=t_tracks_b, t_occl_A=t_occl_b,
-                t_starts_B=t_starts_ft, t_statics_B=t_statics_ft, t_tracks_B=t_tracks_ft, t_occl_B=t_occl_ft,
-                scale_x=scale_x_out, scale_y=scale_y_out, is_gt_comparison=False
-            )
+    v3_path = base_output_path.replace('.mp4', '_Baseline_vs_FineTuned.mp4')
+    render_comparison_video(
+        probe_frames_folder, frame_files, INITIAL_FRAME, v3_path, OUTPUT_RES,
+        tracks_b, occ_b, STYLE_BASE, "Baseline",
+        tracks_ft, occ_ft, STYLE_FT, "Fine-Tuned",
+        t_starts_A=t_starts_b, t_statics_A=t_statics_b, t_tracks_A=t_tracks_b, t_occl_A=t_occl_b,
+        t_starts_B=t_starts_ft, t_statics_B=t_statics_ft, t_tracks_B=t_tracks_ft, t_occl_B=t_occl_ft,
+        scale_x=scale_x_out, scale_y=scale_y_out, is_gt_comparison=False
+    )
 
-            if has_gt:
-                v4_path = base_output_path.replace('.mp4', 'Triple_Comparison_Tip_Only.mp4')
-                render_triple_comparison_tip_only(
-                    probe_frames_folder, frame_files, INITIAL_FRAME, v4_path, OUTPUT_RES,
-                    tracks_b, occ_b, COLOR_BASE, "Baseline",
-                    tracks_ft, occ_ft, COLOR_FT, "Fine-Tuned",
-                    gt_tracks, gt_occ, COLOR_GT, "Ground Truth",
-                    scale_x=scale_x_out, scale_y=scale_y_out
-                )
+    if has_gt:
+        v4_path = base_output_path.replace('.mp4', '_Triple_Comparison_Tip_Only.mp4')
+        render_triple_comparison_tip_only(
+            probe_frames_folder, frame_files, INITIAL_FRAME, v4_path, OUTPUT_RES,
+            tracks_b, occ_b, STYLE_BASE, "Baseline",
+            tracks_ft, occ_ft, STYLE_FT, "Fine-Tuned",
+            gt_tracks, gt_occ, STYLE_GT, "Ground Truth",
+            scale_x=scale_x_out, scale_y=scale_y_out
+        )
 
-            print(f"\nDone! All files saved in: {output_dir}")
+    v5_path = base_output_path.replace('.mp4', '_Trajectory_Comparison.mp4')
+    render_trajectory_comparison(
+        folder_path=probe_frames_folder, frame_files=frame_files, initial_frame=INITIAL_FRAME,
+        output_path=v5_path, output_res=OUTPUT_RES,
+        tracks_base=tracks_b, occ_base=occ_b, style_base=STYLE_BASE, label_base="Baseline",
+        tracks_ft=tracks_ft, occ_ft=occ_ft, style_ft=STYLE_FT, label_ft="Fine-Tuned",
+        tracks_gt=gt_tracks, occ_gt=gt_occ, style_gt=STYLE_GT, label_gt="Ground Truth",
+        t_starts_b=t_starts_b, t_statics_b=t_statics_b, t_tracks_b=t_tracks_b, t_occl_b=t_occl_b,
+        t_starts_ft=t_starts_ft, t_statics_ft=t_statics_ft, t_tracks_ft=t_tracks_ft, t_occl_ft=t_occl_ft,
+        scale_x=scale_x_out, scale_y=scale_y_out
+    )
+
+    print(f"\nDone! All files saved in: {output_dir}")

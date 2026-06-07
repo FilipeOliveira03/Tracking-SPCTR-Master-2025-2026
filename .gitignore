@@ -1,3 +1,17 @@
 topics
 project_fixpoint/tapnet_repo_google
 .idea/PythonProject_Sem2.iml
+/project_fixpoint/probe_tracker_demo/
+/project_fixpoint/segmentation_model/
+/project_fixpoint/final_inference/segmentation/unet_segmentation_model_robert.pth
+/project_fixpoint/final_inference/segmentation/__init__.py
+/project_fixpoint/final_inference/segmentation/elements/
+/project_fixpoint/final_inference/segmentation/
+/project_fixpoint/final_inference/probe_tip/models/
+/project_fixpoint/final_inference/probe_tip/__init__.py
+/project_fixpoint/final_inference/probe_tip/CONFIDENTIAL.md
+/project_fixpoint/final_inference/probe_tip/demo.py
+/project_fixpoint/final_inference/probe_tip/probe_tracker.py
+/project_fixpoint/final_inference/probe_tip/README.md
+/project_fixpoint/final_inference/tapnext_model/__init__.py
+/project_fixpoint/final_inference/tapnext_model/tapnextpp_finetuned_ckpt.pth

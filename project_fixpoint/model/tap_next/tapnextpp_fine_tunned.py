@@ -133,7 +133,6 @@ for epk in epochs:
 
             frames_np = []
 
-            print("A carregar frames para memória (apenas baixa resolução para o modelo)...")
             for f in tqdm.tqdm(frame_files):
                 img_path = os.path.join(folder_path, f)
 
@@ -147,7 +146,6 @@ for epk in epochs:
 
             video_tensor = torch.tensor(np.array(frames_np)).unsqueeze(0)
 
-            # Retornamos os nomes dos ficheiros em vez das matrizes originais
             return video_tensor, frame_files
 
 
@@ -158,7 +156,6 @@ for epk in epochs:
 
 
         def generate_multi_query_points(coords_list):
-            """Gera um tensor batchado com vários pontos para poupar passagens no modelo"""
             points = [[0.0, float(y), float(x)] for y, x in coords_list]
             return torch.tensor(points, dtype=torch.float32).unsqueeze(0)
 
@@ -177,7 +174,6 @@ for epk in epochs:
 
             print(f"Rendering video")
             for i in tqdm.tqdm(range(len(frame_files))):
-                # Lemos a imagem original apenas quando precisamos dela, poupando 18GB de RAM
                 img_path = os.path.join(folder_path, frame_files[i])
                 frame = cv2.imread(img_path)
                 frame = cv2.resize(frame, output_res, interpolation=cv2.INTER_LINEAR)
@@ -228,7 +224,6 @@ for epk in epochs:
                 with torch.amp.autocast('cuda', dtype=torch.float16, enabled=True):
                     total_frames = video_tensor.shape[1]
 
-                    # 1. Processa o primeiro bloco (inicializa as queries)
                     first_chunk_size = min(chunk_size, total_frames)
                     pred_tracks, track_logits, visible_logits, tracking_state = model(
                         video=video_tensor[:, :first_chunk_size], query_points=query_points
@@ -256,7 +251,6 @@ for epk in epochs:
                         out_tracks.append(curr_tracks.cpu())
                         out_visible.append(curr_visible.cpu())
 
-                    # Junta todos os blocos processados no formato original
                     tracks = torch.cat(out_tracks, dim=1).transpose(1, 2)
                     visible = torch.cat(out_visible, dim=1).transpose(1, 2)
                     occluded = ~(visible.squeeze(-1))

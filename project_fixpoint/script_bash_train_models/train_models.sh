@@ -1,6 +1,6 @@
 #!/bin/bash
 
-echo "train_tapnextpp_3lay_vis_head_coordinate_head_with_best_48frames_lightrollaug"
-python -u /home/student/pythonproject_sem2/project_fixpoint/model/fine_tunning_tap_next/train_tapnextpp_3lay_vis_head_coordinate_head_with_best_48frames_lightrollaug.py > train_tapnextpp_3lay_vis_head_coordinate_head_with_best_48frames_lightrollaug.out 2>&1
+echo "train_tapnextpp_adding_layer_48frames"
+python -u /home/student/pythonproject_sem2/project_fixpoint/model/fine_tunning_tap_next/train_tapnextpp_adding_layer_48frames.py > train_tapnextpp_adding_layer_48frames.out 2>&1
 
 echo "All done"

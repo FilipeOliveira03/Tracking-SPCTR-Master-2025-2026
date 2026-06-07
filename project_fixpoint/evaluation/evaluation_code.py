@@ -31,7 +31,7 @@ for epk in epochs:
             'train_tapnextpp_3lay_vis_head_48frames_lightrollaug',
         ]
 
-        model_name = models[18]
+        model_name = models[10]
 
         type_tumor_idx, video_idx = i, 1
 

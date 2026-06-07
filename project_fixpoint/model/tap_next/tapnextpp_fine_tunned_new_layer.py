@@ -17,11 +17,7 @@ from paths.get_path import *
 class CoordinateFilter(nn.Module):
     def __init__(self):
         super().__init__()
-        self.refine = nn.Sequential(
-            nn.Linear(2, 16),
-            nn.GELU(),
-            nn.Linear(16, 2)
-        )
+        self.refine = nn.Linear(2, 2)
 
     def forward(self, coords):
         return coords + self.refine(coords)

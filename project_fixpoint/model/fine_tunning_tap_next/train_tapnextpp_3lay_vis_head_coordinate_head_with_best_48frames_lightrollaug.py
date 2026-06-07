@@ -13,7 +13,6 @@ from torch.optim import AdamW
 from torch.optim.lr_scheduler import CosineAnnealingLR
 from torch.utils.data import Dataset, DataLoader
 
-# Paths configuration
 root_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
 if root_path not in sys.path:
     sys.path.append(root_path)
@@ -105,7 +104,6 @@ def get_video_data(tumor_idx, video_idx):
 
 def apply_augmentations(frames, coords, visibility, light_aug=False, roll_aug=False, image_size=256):
     if light_aug:
-        # Temporal Inversion
         if random.random() < 0.5:
             frames = frames.flip(dims=[0])
             coords = coords.flip(dims=[0])
@@ -113,12 +111,10 @@ def apply_augmentations(frames, coords, visibility, light_aug=False, roll_aug=Fa
 
         frames_01 = (frames + 1.0) / 2.0
 
-        # Color Jitter
         if random.random() < 0.5:
             jitter = T.ColorJitter(brightness=0.3, contrast=0.3, saturation=0.3, hue=0.1)
             frames_01 = jitter(frames_01)
 
-        # Gaussian Blur
         if random.random() < 0.3:
             blur = T.GaussianBlur(kernel_size=(5, 5), sigma=(0.1, 1.5))
             frames_01 = blur(frames_01)
@@ -127,22 +123,22 @@ def apply_augmentations(frames, coords, visibility, light_aug=False, roll_aug=Fa
 
     if roll_aug:
         if random.random() < 0.5:
-            T_frames = frames.shape[0]
-            H, W = image_size, image_size
+            t_frames = frames.shape[0]
+            h, w = image_size, image_size
 
             vx = random.uniform(-4.0, 4.0)
             vy = random.uniform(-4.0, 4.0)
 
-            start_x = random.randint(0, W - 1)
-            start_y = random.randint(0, H - 1)
+            start_x = random.randint(0, w - 1)
+            start_y = random.randint(0, h - 1)
 
-            for t in range(T_frames):
-                shift_x = int(start_x + t * vx) % W
-                shift_y = int(start_y + t * vy) % H
+            for t in range(t_frames):
+                shift_x = int(start_x + t * vx) % w
+                shift_y = int(start_y + t * vy) % h
 
                 frames[t] = torch.roll(frames[t], shifts=(shift_y, shift_x), dims=(1, 2))
-                coords[t, :, 0] = (coords[t, :, 0] + shift_y) % H
-                coords[t, :, 1] = (coords[t, :, 1] + shift_x) % W
+                coords[t, :, 0] = (coords[t, :, 0] + shift_y) % h
+                coords[t, :, 1] = (coords[t, :, 1] + shift_x) % w
 
     return frames, coords, visibility
 
@@ -169,6 +165,7 @@ class TAPDataset(Dataset):
 
         self.type_tumor_list = get_type_tumor_list()
         self.number_video_list = get_number_video_list()
+
         if '1' in self.number_video_list:
             self.number_video_list.remove('1')
 
@@ -264,18 +261,11 @@ if __name__ == '__main__':
         param.requires_grad = False
 
     unfrozen_count = 0
-    print("\n--- CONFIGURING LAYERS ---")
+
     for name, param in model.named_parameters():
         if "coordinate_head.6" in name:
             param.requires_grad = True
             unfrozen_count += 1
-            print(f"Unfrozen layer: {name}")
-
-    if unfrozen_count == 0:
-        print("\nWARNING: No layers were unfrozen!")
-    else:
-        print(f"Success: {unfrozen_count} tensors unfrozen.")
-    print("---------------------------\n")
 
     model.to(device)
     model.train()
@@ -311,9 +301,8 @@ if __name__ == '__main__':
 
         torch.cuda.empty_cache()
 
-        print(f" Epoch {epoch + 1}/{epochs} | Phase: Coordinate Head Fine-tuning")
+        print(f" Epoch {epoch + 1}/{epochs}")
 
-        # Training phase
         model.train()
         accumulated_loss = 0.0
         accumulated_coord_loss = 0.0
@@ -343,6 +332,7 @@ if __name__ == '__main__':
                     sq_diff = (pred_coords - coords) ** 2
                     pixel_distance = torch.sqrt(sq_diff.sum(dim=-1))
                     mask = vis == 1.0
+
                     if mask.sum() > 0:
                         batch_pixel_error = pixel_distance[mask].mean().item()
                     else:
@@ -402,6 +392,7 @@ if __name__ == '__main__':
                     sq_diff = (v_pred_coords - v_coords) ** 2
                     pixel_distance = torch.sqrt(sq_diff.sum(dim=-1))
                     mask = v_vis == 1.0
+
                     if mask.sum() > 0:
                         val_pixel_error_total += pixel_distance[mask].mean().item()
 
@@ -410,15 +401,13 @@ if __name__ == '__main__':
         avg_val_loss = val_loss_total / val_iterations_per_epoch
         avg_val_error = val_pixel_error_total / val_iterations_per_epoch
 
-        print(f" -> Validation Loss: {avg_val_loss:.4f} | Validation Mean Error: {avg_val_error:.2f} px")
-
         if avg_val_error < best_val_error:
             best_val_error = avg_val_error
             best_save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/train_tapnextpp_3lay_vis_head_48frames_lightrollaug/tapnextpp_BEST_MODEL_EXP_FINAL.pth"
             save_dir = os.path.dirname(best_save_path)
             os.makedirs(save_dir, exist_ok=True)
             torch.save(model.state_dict(), best_save_path)
-            print(f" *** NEW BEST MODEL SAVED! (Error: {best_val_error:.2f} px) ***")
+            print(f"NEW BEST MODEL SAVED")
 
         if (epoch + 1) % 25 == 0:
             save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/train_tapnextpp_3lay_vis_head_48frames_lightrollaug/tapnextpp_final_{epoch + 1}epochs_ckpt.pth"

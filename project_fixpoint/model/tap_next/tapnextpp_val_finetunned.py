@@ -62,7 +62,7 @@ video_information = {
 models = [
     # 'bootstapnext',
     # 'tapnextpp',
-    # 'tapnextpp_adding_layer',
+    'tapnextpp_adding_layer',
     # 'tapnextpp_fine_tunned_10layers_48frames',
     # 'tapnextpp_fine_tunned_10layers_32frames',
     # 'tapnextpp_headsonly_48frames',
@@ -78,7 +78,7 @@ models = [
     # 'tapnextpp_10lay_vishead_48frames_lightrollaug',
     # 'tapnextpp_4lay_vishead_48frames_lightrollaug',
     # 'tapnextpp_5lay_vishead_48frames_lightrollaug',
-    'train_tapnextpp_3lay_vis_head_48frames_lightrollaug',
+    #'train_tapnextpp_3lay_vis_head_48frames_lightrollaug',
 
 ]
 
@@ -87,11 +87,7 @@ NUMBER_TOTAL_FRAMES = 250
 class CoordinateFilter(nn.Module):
     def __init__(self):
         super().__init__()
-        self.refine = nn.Sequential(
-            nn.Linear(2, 16),
-            nn.GELU(),
-            nn.Linear(16, 2)
-        )
+        self.refine = nn.Linear(2, 2)
 
     def forward(self, coords):
         return coords + self.refine(coords)

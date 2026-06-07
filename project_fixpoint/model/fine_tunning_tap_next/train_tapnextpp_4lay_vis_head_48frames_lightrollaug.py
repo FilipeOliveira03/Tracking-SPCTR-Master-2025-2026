@@ -13,7 +13,6 @@ from torch.optim import AdamW
 from torch.optim.lr_scheduler import CosineAnnealingLR
 from torch.utils.data import Dataset, DataLoader
 
-# Paths configuration
 root_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
 if root_path not in sys.path:
     sys.path.append(root_path)
@@ -105,7 +104,6 @@ def get_video_data(tumor_idx, video_idx):
 
 def apply_augmentations(frames, coords, visibility, light_aug=False, roll_aug=False, image_size=256):
     if light_aug:
-        # Inversão Temporal
         if random.random() < 0.5:
             frames = frames.flip(dims=[0])
             coords = coords.flip(dims=[0])
@@ -113,12 +111,10 @@ def apply_augmentations(frames, coords, visibility, light_aug=False, roll_aug=Fa
 
         frames_01 = (frames + 1.0) / 2.0
 
-        # Color Jitter
         if random.random() < 0.5:
             jitter = T.ColorJitter(brightness=0.3, contrast=0.3, saturation=0.3, hue=0.1)
             frames_01 = jitter(frames_01)
 
-        # Gaussian Blur
         if random.random() < 0.3:
             blur = T.GaussianBlur(kernel_size=(5, 5), sigma=(0.1, 1.5))
             frames_01 = blur(frames_01)
@@ -127,28 +123,27 @@ def apply_augmentations(frames, coords, visibility, light_aug=False, roll_aug=Fa
 
     if roll_aug:
         if random.random() < 0.5:
-            T_frames = frames.shape[0]
-            H, W = image_size, image_size
+            t_frames = frames.shape[0]
+            h, w = image_size, image_size
 
             vx = random.uniform(-4.0, 4.0)
             vy = random.uniform(-4.0, 4.0)
 
-            start_x = random.randint(0, W - 1)
-            start_y = random.randint(0, H - 1)
+            start_x = random.randint(0, w - 1)
+            start_y = random.randint(0, h - 1)
 
-            for t in range(T_frames):
-                shift_x = int(start_x + t * vx) % W
-                shift_y = int(start_y + t * vy) % H
+            for t in range(t_frames):
+                shift_x = int(start_x + t * vx) % w
+                shift_y = int(start_y + t * vy) % h
 
                 frames[t] = torch.roll(frames[t], shifts=(shift_y, shift_x), dims=(1, 2))
-                coords[t, :, 0] = (coords[t, :, 0] + shift_y) % H
-                coords[t, :, 1] = (coords[t, :, 1] + shift_x) % W
+                coords[t, :, 0] = (coords[t, :, 0] + shift_y) % h
+                coords[t, :, 1] = (coords[t, :, 1] + shift_x) % w
 
     return frames, coords, visibility
 
 
 def tapnext_loss(pred_coords, pred_vis_logits, target_coords, target_visibility):
-    # Usando a versão de loss presente no código 2 (peso 0.0 para invisível)
     huber_loss = F.huber_loss(pred_coords, target_coords, reduction='none').mean(dim=-1)
     weights = torch.where(target_visibility.squeeze(-1) == 1.0, 1.0, 0.0)
     visible_points = weights.sum() + 1e-6
@@ -170,6 +165,7 @@ class TAPDataset(Dataset):
 
         self.type_tumor_list = get_type_tumor_list()
         self.number_video_list = get_number_video_list()
+
         if '1' in self.number_video_list:
             self.number_video_list.remove('1')
 
@@ -270,6 +266,7 @@ if __name__ == '__main__':
 
     frozen_params = [name for name, param in model.named_parameters() if not param.requires_grad]
     modules_backbone = []
+
     for name in frozen_params:
         layer_name = name.rsplit('.', 1)[0] if '.' in name else name
         if layer_name not in modules_backbone:
@@ -283,7 +280,7 @@ if __name__ == '__main__':
 
     epochs = 100
     epoch_to_unfreeze = 15
-    layers_unfroze_phase2 = 4
+    layers_unfrozen_phase2 = 4
     iterations_per_epoch = 200
     val_iterations_per_epoch = 40
     window_size = 48
@@ -291,7 +288,6 @@ if __name__ == '__main__':
     batch_size = 1
     num_workers = 4
 
-    # Setup Otimizado dos DataLoaders
     train_dataset = TAPDataset(epoch_size=iterations_per_epoch, window_size=window_size, is_training=True,
                                is_validation=False)
     train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True, num_workers=num_workers,
@@ -304,7 +300,6 @@ if __name__ == '__main__':
     total_effective_steps_phase1 = epoch_to_unfreeze * (iterations_per_epoch // accumulation_steps)
     scheduler = CosineAnnealingLR(optimizer, T_max=total_effective_steps_phase1)
 
-    # --- ALTERAÇÃO: Inicializar a melhor Position Accuracy a 0 (queremos maximizar) ---
     best_val_pos_acc = 0.0
     thresholds_px = [8, 16, 26]
 
@@ -323,9 +318,8 @@ if __name__ == '__main__':
             save_dir = os.path.dirname(save_path_phase1)
             os.makedirs(save_dir, exist_ok=True)
             torch.save(model.state_dict(), save_path_phase1)
-            print(f"Phase 1 saved on: {save_path_phase1}")
 
-            target_modules = modules_backbone[-layers_unfroze_phase2:]
+            target_modules = modules_backbone[-layers_unfrozen_phase2:]
 
             for name, param in model.named_parameters():
                 layer_name = name.rsplit('.', 1)[0] if '.' in name else name
@@ -353,9 +347,8 @@ if __name__ == '__main__':
             scheduler = CosineAnnealingLR(optimizer, T_max=total_effective_steps_phase2)
 
         phase_name = '1' if epoch < epoch_to_unfreeze else '2'
-        print(f" Epoch {epoch + 1}/{epochs} | Phase: {phase_name}")
+        print(f" Epoch {epoch + 1}/{epochs}")
 
-        # training fase
         model.train()
         accumulated_loss = 0.0
         accumulated_coord_loss = 0.0
@@ -385,6 +378,7 @@ if __name__ == '__main__':
                     sq_diff = (pred_coords - coords) ** 2
                     pixel_distance = torch.sqrt(sq_diff.sum(dim=-1))
                     mask = vis == 1.0
+
                     if mask.sum() > 0:
                         batch_pixel_error = pixel_distance[mask].mean().item()
                     else:
@@ -416,7 +410,6 @@ if __name__ == '__main__':
                 accumulated_vis_loss = 0.0
                 accumulated_pixel_error = 0.0
 
-        # --- ALTERAÇÃO: Bloco de Validação a correr de 5 em 5 épocas ---
         if (epoch + 1) % 5 == 0:
             print("\n--- Running Validation ---")
             model.eval()
@@ -442,7 +435,6 @@ if __name__ == '__main__':
 
                         val_loss_total += (v_coord_loss + v_vis_loss).item()
 
-                        # --- CÁLCULO DA POSITION ACCURACY (Semelhante ao script de avaliação) ---
                         sq_diff = (v_pred_coords - v_coords) ** 2
                         pixel_distance = torch.sqrt(sq_diff.sum(dim=-1))
                         mask = v_vis == 1.0
@@ -459,22 +451,17 @@ if __name__ == '__main__':
             avg_val_loss = val_loss_total / val_iterations_per_epoch
             avg_val_pos_acc = val_pos_acc_total / valid_batches if valid_batches > 0 else 0.0
 
-            print(f" -> Validation Loss: {avg_val_loss:.4f} | Validation Pos_Acc: {avg_val_pos_acc:.2f}%")
-
-            # --- Guardar o Best Model se a Position Accuracy for superior ---
             if avg_val_pos_acc > best_val_pos_acc:
                 best_val_pos_acc = avg_val_pos_acc
                 best_save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp_4lay_vishead_48frames_lightrollaug/tapnextpp_BEST_MODEL.pth"
                 save_dir = os.path.dirname(best_save_path)
                 os.makedirs(save_dir, exist_ok=True)
                 torch.save(model.state_dict(), best_save_path)
-                print(f" *** NEW BEST MODEL SAVED! (Pos_Acc: {best_val_pos_acc:.2f}%) ***")
+                print(f"NEW BEST MODEL SAVED")
 
-        # --- Guardar Checkpoints regulares de 25 em 25 épocas ---
         if (epoch + 1) % 25 == 0:
-            num_layers_str = "0" if epoch < epoch_to_unfreeze else str(layers_unfroze_phase2)
+            num_layers_str = "0" if epoch < epoch_to_unfreeze else str(layers_unfrozen_phase2)
             save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/tapnextpp_4lay_vishead_48frames_lightrollaug/tapnextpp_{num_layers_str}_layers_{epoch + 1}epochs_ckpt.pth"
             save_dir = os.path.dirname(save_path)
             os.makedirs(save_dir, exist_ok=True)
             torch.save(model.state_dict(), save_path)
-            print(f" -> Checkpoint regular guardado: Época {epoch + 1}")

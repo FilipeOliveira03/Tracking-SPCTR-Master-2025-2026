@@ -13,7 +13,6 @@ from torch.optim import AdamW
 from torch.optim.lr_scheduler import CosineAnnealingLR
 from torch.utils.data import Dataset, DataLoader
 
-# Paths configuration
 root_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'))
 if root_path not in sys.path:
     sys.path.append(root_path)
@@ -105,7 +104,6 @@ def get_video_data(tumor_idx, video_idx):
 
 def apply_augmentations(frames, coords, visibility, light_aug=False, roll_aug=False, image_size=256):
     if light_aug:
-        # Inversão Temporal
         if random.random() < 0.5:
             frames = frames.flip(dims=[0])
             coords = coords.flip(dims=[0])
@@ -113,12 +111,10 @@ def apply_augmentations(frames, coords, visibility, light_aug=False, roll_aug=Fa
 
         frames_01 = (frames + 1.0) / 2.0
 
-        # Color Jitter
         if random.random() < 0.5:
             jitter = T.ColorJitter(brightness=0.3, contrast=0.3, saturation=0.3, hue=0.1)
             frames_01 = jitter(frames_01)
 
-        # Gaussian Blur
         if random.random() < 0.3:
             blur = T.GaussianBlur(kernel_size=(5, 5), sigma=(0.1, 1.5))
             frames_01 = blur(frames_01)
@@ -127,28 +123,27 @@ def apply_augmentations(frames, coords, visibility, light_aug=False, roll_aug=Fa
 
     if roll_aug:
         if random.random() < 0.5:
-            T_frames = frames.shape[0]
-            H, W = image_size, image_size
+            t_frames = frames.shape[0]
+            h, w = image_size, image_size
 
             vx = random.uniform(-4.0, 4.0)
             vy = random.uniform(-4.0, 4.0)
 
-            start_x = random.randint(0, W - 1)
-            start_y = random.randint(0, H - 1)
+            start_x = random.randint(0, w - 1)
+            start_y = random.randint(0, h - 1)
 
-            for t in range(T_frames):
-                shift_x = int(start_x + t * vx) % W
-                shift_y = int(start_y + t * vy) % H
+            for t in range(t_frames):
+                shift_x = int(start_x + t * vx) % w
+                shift_y = int(start_y + t * vy) % h
 
                 frames[t] = torch.roll(frames[t], shifts=(shift_y, shift_x), dims=(1, 2))
-                coords[t, :, 0] = (coords[t, :, 0] + shift_y) % H
-                coords[t, :, 1] = (coords[t, :, 1] + shift_x) % W
+                coords[t, :, 0] = (coords[t, :, 0] + shift_y) % h
+                coords[t, :, 1] = (coords[t, :, 1] + shift_x) % w
 
     return frames, coords, visibility
 
 
 def tapnext_loss(pred_coords, pred_vis_logits, target_coords, target_visibility):
-    # Usando a versão de loss presente no código 2 (peso 0.0 para invisível)
     huber_loss = F.huber_loss(pred_coords, target_coords, reduction='none').mean(dim=-1)
     weights = torch.where(target_visibility.squeeze(-1) == 1.0, 1.0, 0.0)
     visible_points = weights.sum() + 1e-6
@@ -170,6 +165,7 @@ class TAPDataset(Dataset):
 
         self.type_tumor_list = get_type_tumor_list()
         self.number_video_list = get_number_video_list()
+
         if '1' in self.number_video_list:
             self.number_video_list.remove('1')
 
@@ -270,6 +266,7 @@ if __name__ == '__main__':
 
     frozen_params = [name for name, param in model.named_parameters() if not param.requires_grad]
     modules_backbone = []
+
     for name in frozen_params:
         layer_name = name.rsplit('.', 1)[0] if '.' in name else name
         if layer_name not in modules_backbone:
@@ -283,7 +280,7 @@ if __name__ == '__main__':
 
     epochs = 100
     epoch_to_unfreeze = 15
-    layers_unfroze_phase2 = 2
+    layers_unfrozen_phase2 = 2
     iterations_per_epoch = 200
     val_iterations_per_epoch = 40
     window_size = 48
@@ -291,7 +288,6 @@ if __name__ == '__main__':
     batch_size = 1
     num_workers = 4
 
-    # Setup Otimizado dos DataLoaders
     train_dataset = TAPDataset(epoch_size=iterations_per_epoch, window_size=window_size, is_training=True,
                                is_validation=False)
     train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True, num_workers=num_workers,
@@ -307,7 +303,6 @@ if __name__ == '__main__':
     best_val_error = float('inf')
 
     for epoch in range(epochs):
-        # Controle de Data Augmentations nativo do seu Dataset
         if epoch >= 10:
             train_dataset.light_aug = False
             train_dataset.roll_aug = True
@@ -324,7 +319,7 @@ if __name__ == '__main__':
             torch.save(model.state_dict(), save_path_phase1)
             print(f"Phase 1 saved on: {save_path_phase1}")
 
-            target_modules = modules_backbone[-layers_unfroze_phase2:]
+            target_modules = modules_backbone[-layers_unfrozen_phase2:]
 
             for name, param in model.named_parameters():
                 layer_name = name.rsplit('.', 1)[0] if '.' in name else name
@@ -354,7 +349,6 @@ if __name__ == '__main__':
         phase_name = '1' if epoch < epoch_to_unfreeze else '2'
         print(f" Epoch {epoch + 1}/{epochs} | Phase: {phase_name}")
 
-        # training fase
         model.train()
         accumulated_loss = 0.0
         accumulated_coord_loss = 0.0
@@ -365,8 +359,7 @@ if __name__ == '__main__':
 
         for step, (frames, coords, vis) in enumerate(train_loader):
             if epoch == 0 and step == 0:
-                print('debug')
-                # show_debug_image(frames, coords, vis, title="DEBUG: Check if the Green point is correct")
+                print('Running initial debug step...')
 
             frames = frames.to(device, non_blocking=True).permute(0, 1, 3, 4, 2)
             coords = coords.to(device, non_blocking=True)
@@ -388,6 +381,7 @@ if __name__ == '__main__':
                     sq_diff = (pred_coords - coords) ** 2
                     pixel_distance = torch.sqrt(sq_diff.sum(dim=-1))
                     mask = vis == 1.0
+
                     if mask.sum() > 0:
                         batch_pixel_error = pixel_distance[mask].mean().item()
                     else:
@@ -425,7 +419,6 @@ if __name__ == '__main__':
         val_loss_total = 0.0
         val_pixel_error_total = 0.0
 
-        # Variáveis de debug guardadas localmente para desenhar após o loop
         debug_v_frames = None
         debug_v_coords = None
         debug_v_vis = None
@@ -433,7 +426,6 @@ if __name__ == '__main__':
 
         with torch.no_grad():
             for v_step, (v_frames, v_coords, v_vis) in enumerate(val_loader):
-
                 v_frames = v_frames.to(device, non_blocking=True).permute(0, 1, 3, 4, 2)
                 v_coords = v_coords.to(device, non_blocking=True)
                 v_vis = v_vis.to(device, non_blocking=True)
@@ -454,6 +446,7 @@ if __name__ == '__main__':
                     sq_diff = (v_pred_coords - v_coords) ** 2
                     pixel_distance = torch.sqrt(sq_diff.sum(dim=-1))
                     mask = v_vis == 1.0
+
                     if mask.sum() > 0:
                         val_pixel_error_total += pixel_distance[mask].mean().item()
 
@@ -468,25 +461,17 @@ if __name__ == '__main__':
         avg_val_loss = val_loss_total / val_iterations_per_epoch
         avg_val_error = val_pixel_error_total / val_iterations_per_epoch
 
-        print(f" -> Validation Loss: {avg_val_loss:.4f} | Validation Mean Error: {avg_val_error:.2f} px")
-
         if avg_val_error < best_val_error:
             best_val_error = avg_val_error
             best_save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/train_tapnextpp_2layers_48frames_rollaug/tapnextpp_BEST_MODEL.pth"
             save_dir = os.path.dirname(best_save_path)
             os.makedirs(save_dir, exist_ok=True)
             torch.save(model.state_dict(), best_save_path)
-            print(f" *** NEW BEST MODEL SAVED! (Error: {best_val_error:.2f} px) ***")
+            print(f"NEW BEST MODEL SAVED")
 
-        if (epoch + 1) % 5 == 0 or epoch == 0:
-            print(f"debug")
-            # if debug_v_frames is not None:
-            #     show_debug_image(debug_v_frames.permute(0, 1, 4, 2, 3), debug_v_coords, debug_v_vis,
-            #                      title=f"Val Predictions Epoch {epoch + 1}", is_pred=True,
-            #                      pred_coords=debug_v_pred_coords)
 
         if (epoch + 1) % 25 == 0:
-            num_layers_str = "0" if epoch < epoch_to_unfreeze else str(layers_unfroze_phase2)
+            num_layers_str = "0" if epoch < epoch_to_unfreeze else str(layers_unfrozen_phase2)
             save_path = f"/home/student/pythonproject_sem2/project_fixpoint/tapnet_repo_google/train_tapnextpp_2layers_48frames_rollaug/tapnextpp_{num_layers_str}_layers_{epoch + 1}epochs_ckpt.pth"
             save_dir = os.path.dirname(save_path)
             os.makedirs(save_dir, exist_ok=True)
