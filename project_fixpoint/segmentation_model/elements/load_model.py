@@ -1,6 +1,6 @@
 import os
 
-from typing import Iterable, Union, Set, Any, Optional, Any, Callable, Sized
+from typing import Any
 
 import torch
 import torch.utils
@@ -10,11 +10,11 @@ NoneType = type(None)
 
 from common import get_logger
 
-from common.elements.model.basic import dynamic_load_weights_pt
+from final_inference.segmentation.elements.basic import dynamic_load_weights_pt
 logger = get_logger('notebook_logs')
 
 
-from third_party.model_wrappers.unet import UNet
+from final_inference.segmentation.elements.unet import UNet
 
 def create_unet_pt(num_classes: int, num_channels: int, depth=5, start_filters=64) -> UNet:
     """

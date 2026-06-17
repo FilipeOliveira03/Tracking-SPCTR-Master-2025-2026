@@ -1,4 +1,5 @@
-from typing import Iterable, Union, Set, Any, Optional, Any, Callable, Sized
+import logging
+from typing import Union
 
 import torch
 import torch.utils
@@ -6,11 +7,12 @@ import torch.utils.data
 
 NoneType = type(None)
 
-from common import get_logger, deprecated, DevNull
+# 1. Substituímos o 'common' pela biblioteca nativa do Python
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+logger = logging.getLogger('notebook_logs')
 
-logger = get_logger('notebook_logs')
-
-from third_party.model_wrappers.unet import UNet
+# 2. Corrigido o import para ser relativo, tal como no load_model.py
+from .unet import UNet
 
 def predict_segmentation_pt(model: torch.nn.Module, input_data: Union[torch.Tensor, list[torch.Tensor], list[dict[str, torch.Tensor]]]) -> torch.Tensor:
     """

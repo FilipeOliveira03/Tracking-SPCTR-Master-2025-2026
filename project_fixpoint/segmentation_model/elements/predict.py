@@ -1,4 +1,4 @@
-from typing import Iterable, Union, Set, Any, Optional, Any, Callable, Sized
+from typing import Union
 
 import torch
 import torch.utils
@@ -6,11 +6,11 @@ import torch.utils.data
 
 NoneType = type(None)
 
-from common import get_logger, deprecated, DevNull
+from common import get_logger
 
 logger = get_logger('notebook_logs')
 
-from third_party.model_wrappers.unet import UNet
+from final_inference.segmentation.elements.unet import UNet
 
 def predict_segmentation_pt(model: torch.nn.Module, input_data: Union[torch.Tensor, list[torch.Tensor], list[dict[str, torch.Tensor]]]) -> torch.Tensor:
     """
