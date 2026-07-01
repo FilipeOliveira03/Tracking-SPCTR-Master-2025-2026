@@ -12,7 +12,7 @@ for i in range(2):
         'tapnextpp',
     ]
 
-    model_name = models[1]
+    model_name = models[0]
 
     type_tumor_idx, video_idx = i, 1
 
@@ -21,8 +21,10 @@ for i in range(2):
 
     ground_truth_path_csv = get_ground_truth_csv_path(type_tumor_idx, video_idx)
 
+    thresholds_large = [8, 16, 32]
+    thresholds_small = [12, 24, 48]
 
-    def evaluate_tracking(predict_path, ground_truth_path, thresholds_px=[8, 16, 26]):
+    def evaluate_tracking(predict_path, ground_truth_path, thresholds_px):
 
         df_pred = pd.read_csv(predict_path)
         df_gt = pd.read_csv(ground_truth_path)
@@ -74,5 +76,7 @@ for i in range(2):
 
         return df_eval
 
-
-    evaluate_tracking(predictions_path_csv, ground_truth_path_csv)
+    if i == 0:
+        evaluate_tracking(predictions_path_csv, ground_truth_path_csv, thresholds_small)
+    elif i == 1:
+        evaluate_tracking(predictions_path_csv, ground_truth_path_csv, thresholds_large)

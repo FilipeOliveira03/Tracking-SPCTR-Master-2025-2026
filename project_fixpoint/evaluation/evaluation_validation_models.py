@@ -47,7 +47,7 @@ def get_predictions_csv_val_path(model: str, epoch: str):
     return None
 
 
-def evaluate_tracking(predict_path, ground_truth_path, thresholds_px=[8, 16, 26]):
+def evaluate_tracking(predict_path, ground_truth_path, thresholds_px=[8, 16, 32]):
     if not predict_path or not os.path.exists(predict_path) or not os.path.exists(ground_truth_path):
         return None
 
@@ -98,7 +98,7 @@ video_idx = 0
 for model_name in models:
     for epoch in epochs:
         predictions_path_csv = get_predictions_csv_val_path(model_name, str(epoch))
-        ground_truth_path_csv = get_ground_truth_csv_path(type_tumor_idx, video_idx)
+        ground_truth_path_csv = get_annotaions_validation_csv_path(type_tumor_idx, video_idx)
 
         metrics = evaluate_tracking(predictions_path_csv, ground_truth_path_csv)
 

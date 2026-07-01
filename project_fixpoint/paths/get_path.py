@@ -47,8 +47,12 @@ def get_predictions_csv_path(model: str, type_tumor_idx: int,video_idx: int, epo
     return f'/home/student/pythonproject_sem2/project_fixpoint/data/video/tracking_output/{model}/{get_type_tumor_list()[type_tumor_idx]}/{get_number_video_list()[video_idx]}/tracking_{get_type_tumor_list()[type_tumor_idx]}_{get_number_video_list()[video_idx]}_predictions.csv'
 
 
-def get_ground_truth_csv_path(type_tumor_idx: int,video_idx: int):
+def get_annotaions_validation_csv_path(type_tumor_idx: int,video_idx: int):
     return f'/media/public_data/datasets/internal/image/tracking/FixPoint/unannotated_data/spctr_stenden_auto_annotations/{get_type_tumor_list()[type_tumor_idx]}/{get_number_video_list()[video_idx]}/tracking_points.csv'
+
+
+def get_ground_truth_csv_path(type_tumor_idx: int,video_idx: int):
+    return f'/media/public_data/datasets/internal/image/tracking/FixPoint/unannotated_data/spctr_stenden_auto_annotations/{get_type_tumor_list()[type_tumor_idx]}/{get_number_video_list()[video_idx]}/ground_truth_validated.csv'
 
 def get_videocomparison_baseline_finetunned_outputh_path(tissue):
     return f'/home/student/pythonproject_sem2/project_fixpoint/data/video/compatison_baseline_finetunned/{tissue}'

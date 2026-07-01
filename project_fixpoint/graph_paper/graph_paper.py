@@ -2,12 +2,12 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
 
-path_small_gt = '/media/public_data/datasets/internal/image/tracking/FixPoint/unannotated_data/spctr_stenden_auto_annotations/small_specimen/1/tracking_points.csv'
+path_small_gt = '/media/public_data/datasets/internal/image/tracking/FixPoint/unannotated_data/spctr_stenden_auto_annotations/small_specimen/1/ground_truth_validated.csv'
 path_small_base = '/home/student/pythonproject_sem2/project_fixpoint/data/video/tracking_output/tapnextpp/small_specimen/1/tracking_small_specimen_1_predictions.csv'
 path_small_fine = '/home/student/pythonproject_sem2/project_fixpoint/data/video/tracking_output/tapnextpp_3lay_vishead_48frames_lightrollaug/25/small_specimen/1/tracking_small_specimen_1_predictions.csv'
 
 
-path_large_gt = '/media/public_data/datasets/internal/image/tracking/FixPoint/unannotated_data/spctr_stenden_auto_annotations/large_round_specimen/1/tracking_points.csv'
+path_large_gt = '/media/public_data/datasets/internal/image/tracking/FixPoint/unannotated_data/spctr_stenden_auto_annotations/large_round_specimen/1/ground_truth_validated.csv'
 path_large_base = '/home/student/pythonproject_sem2/project_fixpoint/data/video/tracking_output/tapnextpp/large_round_specimen/1/tracking_large_round_specimen_1_predictions.csv'
 path_large_fine = '/home/student/pythonproject_sem2/project_fixpoint/data/video/tracking_output/tapnextpp_3lay_vishead_48frames_lightrollaug/25/large_round_specimen/1/tracking_large_round_specimen_1_predictions.csv'
 
@@ -74,8 +74,8 @@ def plot_small_specimen():
 def plot_large_specimen():
     print("A gerar Gráfico 2: Large Specimen (Clean Version)...")
 
-    START_FRAME = 1300
-    END_FRAME = START_FRAME + 65
+    START_FRAME = 1295
+    END_FRAME = START_FRAME + 70
 
     df_gt = pd.read_csv(path_large_gt)
     df_base = pd.read_csv(path_large_base)
@@ -116,5 +116,5 @@ def plot_large_specimen():
 
 
 if __name__ == "__main__":
-    #plot_small_specimen()
+    plot_small_specimen()
     plot_large_specimen()
